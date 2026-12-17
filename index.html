@@ -77,6 +77,10 @@
       <button data-main="industry" onclick="switchTab('industry')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🏭 Industri RI</button>
       <button data-main="technology" onclick="switchTab('technology')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🛰️ Teknologi</button>
       <button data-main="alliances" onclick="switchTab('alliances')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🤝 Aliansi</button>
+
+      <button data-main="equipment" onclick="switchTab('equipment')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🛠️ Database Alutsista</button>
+      <button data-main="history" onclick="switchTab('history')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🏛️ Arsip Sejarah Dunia</button>
+      <button data-main="biographies" onclick="switchTab('biographies')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🎖️ Tokoh & Jenderal</button>
       <button data-main="gallery" onclick="switchTab('gallery')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🖼️ Galeri</button>
     </div>
   </header>
@@ -305,6 +309,53 @@
         <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Bedakan aliansi pertahanan formal, forum dialog, dan kemitraan keamanan. Tidak semua kerja sama berarti kewajiban saling berperang.</p>
       </div>
       <div id="alliances-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+
+    <!-- ================= ADD-ON: DATABASE ALUTSISTA ================= -->
+    <section id="tab-equipment" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
+        <h2 class="text-base sm:text-lg font-bold text-white">🛠️ Database Alutsista Dunia</h2>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Katalog lintas matra: sejarah pengembangan, negara asal, produsen, peran, varian, spesifikasi umum, operator, dan rujukan. Angka yang berbeda antarvarian tidak disatukan menjadi satu klaim.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input id="equipment-search" oninput="renderEquipment()" placeholder="Cari nama, negara, produsen..." class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100" />
+        <select id="equipment-category" onchange="renderEquipment()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100"><option value="all">Semua kategori</option></select>
+        <select id="equipment-country" onchange="renderEquipment()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100"><option value="all">Semua negara</option></select>
+      </div>
+      <p id="equipment-count" class="text-[10px] text-zinc-500 font-mono-tech"></p>
+      <div id="equipment-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <p class="text-[10px] text-zinc-500">Catatan: “operator” menunjukkan negara yang diketahui mengoperasikan atau memiliki program terkait, bukan jaminan jumlah unit aktif. Status ekspor, kontrak, pengiriman, dan kesiapan operasional adalah hal berbeda.</p>
+    </section>
+
+    <!-- ================= ADD-ON: ARSIP SEJARAH DUNIA ================= -->
+    <section id="tab-history" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
+        <h2 class="text-base sm:text-lg font-bold text-white">🏛️ Arsip Sejarah Militer Dunia</h2>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Dari dunia kuno hingga konflik kontemporer. Setiap arsip memisahkan latar belakang, konteks, dampak, dan sumber untuk pembacaan lintas perspektif.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="history-search" oninput="renderHistoryArchive()" placeholder="Cari perang, periode, wilayah..." class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100" />
+        <select id="history-category" onchange="renderHistoryArchive()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100"><option value="all">Semua periode/kategori</option></select>
+      </div>
+      <p id="history-count" class="text-[10px] text-zinc-500 font-mono-tech"></p>
+      <div id="history-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <p class="text-[10px] text-zinc-500">Arsip sejarah bukan daftar lengkap seluruh perang yang pernah terjadi. Peristiwa dengan historiografi yang diperdebatkan diberi catatan dan perlu dibaca melalui beberapa sumber.</p>
+    </section>
+
+    <!-- ================= ADD-ON: BIOGRAFI TOKOH DAN JENDERAL ================= -->
+    <section id="tab-biographies" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
+        <h2 class="text-base sm:text-lg font-bold text-white">🎖️ Ensiklopedia Tokoh & Jenderal</h2>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Biografi tokoh militer, pemimpin negara, ahli strategi, dan figur intelijen. Profil mencakup asal-usul, pendidikan, perjalanan karier, peran sejarah, warisan, serta kontroversi yang relevan.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="biography-search" oninput="renderBiographies()" placeholder="Cari nama tokoh, negara, jabatan..." class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100" />
+        <select id="biography-country" onchange="renderBiographies()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100"><option value="all">Semua negara</option></select>
+      </div>
+      <p id="biography-count" class="text-[10px] text-zinc-500 font-mono-tech"></p>
+      <div id="biographies-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <p class="text-[10px] text-zinc-500">Catatan: profil tokoh yang masih hidup hanya memuat riwayat publik sampai tanggal pembaruan file. Penilaian politik, tuduhan, dan kontroversi dipisahkan dari fakta jabatan yang terdokumentasi.</p>
     </section>
 
     <!-- ================= ADD-ON: GALERI ================= -->
@@ -2221,7 +2272,7 @@
     };
 
     window.switchTab = (tab) => {
-      ["archive", "stories", "sim", "compare", "chokepoints", "timeline", "glossary", "quiz", "geopolitics", "countries", "industry", "technology", "alliances", "gallery"].forEach((t) => {
+      ["archive", "stories", "sim", "compare", "chokepoints", "timeline", "glossary", "quiz", "geopolitics", "countries", "industry", "technology", "alliances", "gallery", "equipment", "history", "biographies"].forEach((t) => {
         const el = document.getElementById(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
@@ -2727,14 +2778,3307 @@
       {id:'g-satellite',title:'Military satellite',wiki:'Military_satellite',type:'Antariksa'}
     ];
 
+
+    // === DATABASE ALUTSISTA, ARSIP SEJARAH, DAN BIOGRAFI TOKOH ===
+    const EQUIPMENT_DATABASE = [
+  {
+    "id": "eq-f35a",
+    "name": "F-35A Lightning II",
+    "category": "Pesawat tempur",
+    "country": "Amerika Serikat",
+    "manufacturer": "Lockheed Martin",
+    "introduced": "Masuk layanan USAF 2016",
+    "role": "Pesawat tempur multirole generasi kelima dengan kemampuan low-observable dan sensor terintegrasi.",
+    "history": "Program Joint Strike Fighter dibentuk untuk menghasilkan keluarga pesawat bagi beberapa matra dan negara mitra. F-35A adalah varian lepas landas dan mendarat konvensional. Pengembangan berfokus pada integrasi sensor, fusi data, dan interoperabilitas; kemampuan aktual berbeda menurut blok perangkat lunak dan paket modernisasi.",
+    "specs": [
+      "Mesin: 1 Pratt & Whitney F135",
+      "Kru: 1",
+      "Varian keluarga: F-35A, F-35B STOVL, F-35C kapal induk",
+      "Kategori: generasi kelima, multirole"
+    ],
+    "operators": "Amerika Serikat dan sejumlah negara mitra/pengguna ekspor",
+    "wiki": "Lockheed_Martin_F-35_Lightning_II",
+    "sources": [
+      [
+        "USAF Aircraft Fact Sheets",
+        "https://www.af.mil/About-Us/Fact-Sheets/Aircraft-Factsheets/"
+      ],
+      [
+        "Lockheed Martin F-35",
+        "https://www.lockheedmartin.com/en-us/products/f-35.html"
+      ]
+    ],
+    "notes": "Spesifikasi performa dan muatan bergantung varian, blok perangkat lunak, konfigurasi, serta aturan ekspor."
+  },
+  {
+    "id": "eq-f22",
+    "name": "F-22 Raptor",
+    "category": "Pesawat tempur",
+    "country": "Amerika Serikat",
+    "manufacturer": "Lockheed Martin / Boeing",
+    "introduced": "Masuk layanan 2005",
+    "role": "Pesawat tempur superioritas udara generasi kelima.",
+    "history": "F-22 dikembangkan sebagai penerus konsep superioritas udara USAF pasca-Perang Dingin. Pesawat ini menggabungkan karakteristik low-observable, supercruise, manuver, dan avionik terintegrasi. Produksi berakhir pada 2011; pesawat ini tidak diekspor.",
+    "specs": [
+      "Mesin: 2 Pratt & Whitney F119",
+      "Kru: 1",
+      "Peran utama: superioritas udara; kemampuan serang darat terbatas",
+      "Status: digunakan USAF"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Lockheed_Martin_F-22_Raptor",
+    "sources": [
+      [
+        "USAF F-22 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104506/f-22-raptor/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-f16",
+    "name": "F-16 Fighting Falcon",
+    "category": "Pesawat tempur",
+    "country": "Amerika Serikat",
+    "manufacturer": "General Dynamics (kini Lockheed Martin)",
+    "introduced": "Penerbangan perdana 1974; operasional 1979",
+    "role": "Pesawat tempur ringan multirole yang dipakai luas oleh banyak angkatan udara.",
+    "history": "F-16 lahir dari program Lightweight Fighter pada 1970-an. Desainnya berkembang dari pesawat tempur siang menjadi platform multirole dengan banyak peningkatan radar, avionik, struktur, dan persenjataan. Berbagai blok dan modernisasi membuat kemampuan antaroperator tidak identik.",
+    "specs": [
+      "Mesin: 1 turbofan",
+      "Kru: 1 atau 2 menurut varian",
+      "Varian: A/B, C/D, E/F dan modernisasi nasional",
+      "Peran: udara-ke-udara dan udara-ke-permukaan"
+    ],
+    "operators": "Amerika Serikat dan banyak negara pengguna",
+    "wiki": "General_Dynamics_F-16_Fighting_Falcon",
+    "sources": [
+      [
+        "USAF F-16 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-f15e",
+    "name": "F-15E Strike Eagle",
+    "category": "Pesawat tempur",
+    "country": "Amerika Serikat",
+    "manufacturer": "McDonnell Douglas / Boeing",
+    "introduced": "Masuk layanan 1989",
+    "role": "Pesawat tempur serang jarak jauh dua awak dengan kemampuan udara-ke-udara dan udara-ke-darat.",
+    "history": "F-15E dikembangkan dari keluarga F-15 untuk memenuhi kebutuhan serangan presisi jarak jauh tanpa melepaskan kemampuan mempertahankan diri di udara. Dua awak membagi tugas penerbangan dan pengelolaan sistem misi. F-15EX merupakan pengembangan berbeda dan tidak boleh disamakan dengan F-15E.",
+    "specs": [
+      "Mesin: 2 turbofan",
+      "Kru: 2",
+      "Peran: multirole/strike",
+      "Keluarga: F-15 Eagle"
+    ],
+    "operators": "Amerika Serikat, Arab Saudi, Korea Selatan, Singapura, Qatar (varian berbeda)",
+    "wiki": "McDonnell_Douglas_F-15E_Strike_Eagle",
+    "sources": [
+      [
+        "USAF F-15 Fact Sheets",
+        "https://www.af.mil/About-Us/Fact-Sheets/Indextitle/F/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-rafale",
+    "name": "Dassault Rafale",
+    "category": "Pesawat tempur",
+    "country": "Prancis",
+    "manufacturer": "Dassault Aviation",
+    "introduced": "Masuk layanan 2001 (Angkatan Laut); 2006 (Angkatan Udara)",
+    "role": "Pesawat tempur multirole yang dirancang untuk operasi dari pangkalan darat dan kapal induk.",
+    "history": "Rafale muncul setelah Prancis mengembangkan kebutuhan pesawat tempur nasional yang tidak sepenuhnya mengikuti program Eurofighter. Keluarga ini memiliki varian satu dan dua awak serta varian M untuk kapal induk. Standar F1 hingga F4 menandai peningkatan bertahap sistem misi.",
+    "specs": [
+      "Mesin: 2 turbofan Snecma M88",
+      "Kru: 1 atau 2",
+      "Varian: Rafale C, B, M",
+      "Peran: pertahanan udara, serang, pengintaian, operasi kapal induk"
+    ],
+    "operators": "Prancis, Mesir, Qatar, India, Yunani, Kroasia, Indonesia (kontrak/pengiriman bertahap sesuai jadwal)",
+    "wiki": "Dassault_Rafale",
+    "sources": [
+      [
+        "Dassault Aviation",
+        "https://www.dassault-aviation.com/en/defense/rafale/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-typhoon",
+    "name": "Eurofighter Typhoon",
+    "category": "Pesawat tempur",
+    "country": "Konsorsium Eropa",
+    "manufacturer": "Eurofighter GmbH",
+    "introduced": "Masuk layanan 2003",
+    "role": "Pesawat tempur multirole dengan desain delta-canard.",
+    "history": "Typhoon merupakan proyek kolaborasi Inggris, Jerman, Italia, dan Spanyol. Perkembangannya bergerak dari fokus superioritas udara menuju kemampuan multirole melalui peningkatan radar, perangkat lunak, dan integrasi persenjataan.",
+    "specs": [
+      "Mesin: 2 Eurojet EJ200",
+      "Kru: 1 atau 2 menurut varian",
+      "Peran: superioritas udara dan multirole"
+    ],
+    "operators": "Empat negara mitra dan sejumlah operator ekspor",
+    "wiki": "Eurofighter_Typhoon",
+    "sources": [
+      [
+        "Eurofighter",
+        "https://www.eurofighter.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-gripen",
+    "name": "JAS 39 Gripen",
+    "category": "Pesawat tempur",
+    "country": "Swedia",
+    "manufacturer": "Saab",
+    "introduced": "Masuk layanan 1996",
+    "role": "Pesawat tempur multirole ringan yang dirancang untuk kebutuhan pertahanan Swedia dan operasi dari infrastruktur tersebar.",
+    "history": "Gripen dirancang agar relatif mudah dirawat dan dapat beroperasi dari landasan pendek yang disiapkan. Versi C/D dan E/F memiliki perbedaan besar dalam mesin, radar, avionik, dan kapasitas bahan bakar.",
+    "specs": [
+      "Mesin: 1 turbofan (Gripen E memakai GE F414G)",
+      "Kru: 1 atau 2",
+      "Varian utama: A/B, C/D, E/F"
+    ],
+    "operators": "Swedia, Ceko, Hungaria, Afrika Selatan, Thailand, Brasil",
+    "wiki": "Saab_JAS_39_Gripen",
+    "sources": [
+      [
+        "Saab Gripen",
+        "https://www.saab.com/products/gripen"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-su30",
+    "name": "Sukhoi Su-30",
+    "category": "Pesawat tempur",
+    "country": "Rusia",
+    "manufacturer": "Sukhoi / United Aircraft Corporation",
+    "introduced": "Masuk layanan 1990-an",
+    "role": "Pesawat tempur multirole jarak jauh dua awak dari keluarga Flanker.",
+    "history": "Su-30 berkembang dari Su-27UB dengan kemampuan misi multirole dan jangkauan yang diperluas. Banyak negara mengoperasikan subvarian berbeda, seperti MKI, MKM, MK2, dan varian Rusia; avionik serta persenjataan tidak seragam. Indonesia mengoperasikan Su-30MK2 bersama Su-27SKM.",
+    "specs": [
+      "Mesin: 2 turbofan AL-31-series (bergantung varian)",
+      "Kru: 2",
+      "Varian ekspor sangat beragam",
+      "Peran: superioritas udara dan multirole"
+    ],
+    "operators": "Rusia, India, Tiongkok, Indonesia, Malaysia, Aljazair, Vietnam, dan lainnya",
+    "wiki": "Sukhoi_Su-30",
+    "sources": [
+      [
+        "UAC – Aircraft",
+        "https://uacrussia.ru/en/aircraft/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-su35",
+    "name": "Sukhoi Su-35S",
+    "category": "Pesawat tempur",
+    "country": "Rusia",
+    "manufacturer": "Sukhoi / UAC",
+    "introduced": "Masuk layanan Rusia 2014",
+    "role": "Pesawat tempur multirole berat generasi 4++ yang merupakan pengembangan mendalam keluarga Su-27.",
+    "history": "Su-35S memperbarui mesin, radar, avionik, dan kendali penerbangan dibandingkan varian Flanker awal. Label generasi 4++ adalah klasifikasi industri/negara, bukan kategori teknis universal yang disepakati semua pihak.",
+    "specs": [
+      "Mesin: 2 AL-41F1S",
+      "Kru: 1",
+      "Peran: superioritas udara dan multirole"
+    ],
+    "operators": "Rusia; Tiongkok menerima batch ekspor",
+    "wiki": "Sukhoi_Su-35",
+    "sources": [
+      [
+        "UAC – Aircraft",
+        "https://uacrussia.ru/en/aircraft/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-su57",
+    "name": "Sukhoi Su-57",
+    "category": "Pesawat tempur",
+    "country": "Rusia",
+    "manufacturer": "Sukhoi / UAC",
+    "introduced": "Masuk layanan awal Rusia 2020-an; program masih berkembang",
+    "role": "Pesawat tempur generasi kelima Rusia.",
+    "history": "Program PAK FA dimulai pada 2000-an untuk menghasilkan pesawat tempur generasi baru. Su-57 dirancang dengan karakteristik low-observable, sensor terintegrasi, dan kemampuan multirole. Jumlah produksi, kesiapan armada, dan konfigurasi operasional perlu dibaca hati-hati karena informasi publik terbatas.",
+    "specs": [
+      "Mesin: 2 turbofan; konfigurasi mesin berkembang",
+      "Kru: 1",
+      "Peran: multirole generasi kelima"
+    ],
+    "operators": "Rusia",
+    "wiki": "Sukhoi_Su-57",
+    "sources": [
+      [
+        "UAC – Su-57",
+        "https://uacrussia.ru/en/aircraft/"
+      ]
+    ],
+    "notes": "Informasi rinci dan jumlah operasional tidak seluruhnya tersedia secara independen."
+  },
+  {
+    "id": "eq-j20",
+    "name": "Chengdu J-20",
+    "category": "Pesawat tempur",
+    "country": "Tiongkok",
+    "manufacturer": "Chengdu Aerospace Corporation",
+    "introduced": "Masuk layanan PLA Air Force 2017",
+    "role": "Pesawat tempur low-observable jarak jauh generasi kelima.",
+    "history": "J-20 dikembangkan sebagai bagian dari modernisasi kemampuan udara PLA. Fokus desainnya sering dikaitkan dengan misi superioritas udara dan intersepsi jarak jauh. Informasi performa, radar, dan jumlah operasional yang terbuka tetap terbatas dan sebagian besar bersumber dari pernyataan resmi atau analisis citra.",
+    "specs": [
+      "Mesin: konfigurasi dan tipe mesin berubah antarbatch",
+      "Kru: 1",
+      "Peran: pesawat tempur generasi kelima"
+    ],
+    "operators": "Tiongkok",
+    "wiki": "Chengdu_J-20",
+    "sources": [
+      [
+        "China Ministry of National Defense",
+        "http://eng.mod.gov.cn/"
+      ]
+    ],
+    "notes": "Angka performa dan jumlah armada tidak dicantumkan karena data terbuka tidak konsisten."
+  },
+  {
+    "id": "eq-kf21",
+    "name": "KAI KF-21 Boramae",
+    "category": "Pesawat tempur",
+    "country": "Korea Selatan",
+    "manufacturer": "Korea Aerospace Industries",
+    "introduced": "Penerbangan perdana 2022; program pengembangan berlanjut",
+    "role": "Pesawat tempur multirole generasi 4.5 yang dikembangkan Korea Selatan dengan kerja sama Indonesia.",
+    "history": "Program KF-21 dimaksudkan untuk memperkuat industri dirgantara Korea Selatan dan menggantikan pesawat generasi lama. Indonesia menjadi mitra program, namun porsi pendanaan, jadwal, dan bentuk kerja sama mengalami perubahan serta perlu dirujuk pada pernyataan resmi terbaru.",
+    "specs": [
+      "Mesin: 2 General Electric F414 (produksi berlisensi/kemitraan)",
+      "Kru: 1 atau 2",
+      "Status: pengembangan, uji dan produksi awal bertahap"
+    ],
+    "operators": "Korea Selatan; Indonesia sebagai mitra program",
+    "wiki": "KAI_KF-21_Boramae",
+    "sources": [
+      [
+        "KAI",
+        "https://www.koreaaero.com/"
+      ]
+    ],
+    "notes": "Belum boleh diperlakukan sebagai armada operasional matang sebelum jadwal penerimaan dan IOC resmi."
+  },
+  {
+    "id": "eq-a10",
+    "name": "A-10 Thunderbolt II",
+    "category": "Pesawat serang",
+    "country": "Amerika Serikat",
+    "manufacturer": "Fairchild Republic",
+    "introduced": "Masuk layanan 1977",
+    "role": "Pesawat serang khusus dukungan udara dekat (CAS).",
+    "history": "A-10 dirancang untuk mendukung pasukan darat, dengan fokus pada daya tahan, visibilitas pilot, dan kemampuan beroperasi dari pangkalan yang relatif sederhana. Rencana pensiun dan struktur armada berubah melalui keputusan anggaran tahunan.",
+    "specs": [
+      "Mesin: 2 turbofan General Electric TF34",
+      "Kru: 1",
+      "Peran: close air support"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Fairchild_Republic_A-10_Thunderbolt_II",
+    "sources": [
+      [
+        "USAF A-10 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-b52",
+    "name": "B-52H Stratofortress",
+    "category": "Pengebom strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan 1961 (varian H)",
+    "role": "Pengebom jarak jauh yang dapat membawa muatan konvensional dan nuklir sesuai kebijakan serta sertifikasi.",
+    "history": "B-52 dirancang pada awal era jet dan terus diperbarui selama beberapa dekade. Umur layanan panjangnya ditopang modernisasi mesin, avionik, komunikasi, dan integrasi persenjataan.",
+    "specs": [
+      "Mesin: 8 turbofan pada varian H",
+      "Kru: 5 (konfigurasi historis; dapat berubah menurut standar)",
+      "Peran: pengebom jarak jauh"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Boeing_B-52_Stratofortress",
+    "sources": [
+      [
+        "USAF B-52 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-b2",
+    "name": "B-2 Spirit",
+    "category": "Pengebom strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Northrop Grumman",
+    "introduced": "Masuk layanan 1997",
+    "role": "Pengebom sayap terbang low-observable untuk misi strategis.",
+    "history": "B-2 dikembangkan selama Perang Dingin untuk menembus sistem pertahanan udara yang kuat. Setelah Perang Dingin, misi konvensionalnya juga berkembang. Armada kecil dan biaya perawatan tinggi menjadikannya platform khusus.",
+    "specs": [
+      "Mesin: 4 turbofan",
+      "Kru: 2",
+      "Peran: pengebom strategis konvensional/nuklir sesuai sertifikasi"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Northrop_Grumman_B-2_Spirit",
+    "sources": [
+      [
+        "USAF B-2 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-c130",
+    "name": "C-130 Hercules",
+    "category": "Pesawat angkut",
+    "country": "Amerika Serikat",
+    "manufacturer": "Lockheed Martin",
+    "introduced": "Masuk layanan 1956",
+    "role": "Pesawat angkut taktis multiguna untuk logistik, bantuan kemanusiaan, dan berbagai misi khusus.",
+    "history": "C-130 menjadi salah satu keluarga pesawat angkut paling lama diproduksi. Desain turboprop dan kemampuan menggunakan landasan terbatas menjadikannya populer di banyak negara. Varian J dan varian misi khusus memiliki konfigurasi berbeda.",
+    "specs": [
+      "Mesin: 4 turboprop",
+      "Kru: bervariasi menurut varian",
+      "Peran: angkut taktis, SAR, tanker, misi khusus"
+    ],
+    "operators": "Puluhan negara, termasuk Indonesia",
+    "wiki": "Lockheed_C-130_Hercules",
+    "sources": [
+      [
+        "Lockheed Martin C-130",
+        "https://www.lockheedmartin.com/en-us/products/c130.html"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-ah64",
+    "name": "AH-64 Apache",
+    "category": "Helikopter serang",
+    "country": "Amerika Serikat",
+    "manufacturer": "Hughes / McDonnell Douglas / Boeing",
+    "introduced": "Masuk layanan 1986",
+    "role": "Helikopter serang untuk dukungan pasukan darat dan misi anti-kendaraan lapis baja.",
+    "history": "Apache dikembangkan setelah pengalaman perang Vietnam dan kebutuhan helikopter serang khusus. Varian AH-64E memperbarui sensor, konektivitas, dan sistem penerbangan. Konfigurasi serta senjata yang tersedia bergantung negara pengguna.",
+    "specs": [
+      "Mesin: 2 turboshaft",
+      "Kru: 2",
+      "Varian: A, D, E dan modifikasi nasional"
+    ],
+    "operators": "Amerika Serikat, Inggris, Israel, India, Jepang, dan lainnya",
+    "wiki": "Boeing_AH-64_Apache",
+    "sources": [
+      [
+        "Boeing AH-64",
+        "https://www.boeing.com/defense/ah-64-apache"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-uh60",
+    "name": "UH-60 Black Hawk",
+    "category": "Helikopter angkut multiguna",
+    "country": "Amerika Serikat",
+    "manufacturer": "Sikorsky / Lockheed Martin",
+    "introduced": "Masuk layanan 1979",
+    "role": "Helikopter medium untuk angkut pasukan, evakuasi medis, dan dukungan logistik.",
+    "history": "Black Hawk dipilih sebagai pengganti keluarga UH-1 dalam Angkatan Darat AS. Keluarga ini memiliki banyak varian khusus untuk angkatan darat, laut, udara, dan operator internasional.",
+    "specs": [
+      "Mesin: 2 turboshaft",
+      "Kru: 2 pilot; kapasitas penumpang bergantung konfigurasi",
+      "Peran: utility, SAR, medevac, angkut"
+    ],
+    "operators": "Amerika Serikat dan banyak negara",
+    "wiki": "Sikorsky_UH-60_Black_Hawk",
+    "sources": [
+      [
+        "Lockheed Martin Black Hawk",
+        "https://www.lockheedmartin.com/en-us/products/sikorsky-black-hawk-helicopter.html"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-ch47",
+    "name": "CH-47 Chinook",
+    "category": "Helikopter angkut berat",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan 1962",
+    "role": "Helikopter tandem-rotor untuk angkut berat, logistik, dan bantuan bencana.",
+    "history": "Chinook telah mengalami modernisasi berulang dari CH-47A hingga CH-47F. Konfigurasi tandem-rotor memberikan kapasitas angkut besar dan menjadi ciri khas keluarga ini.",
+    "specs": [
+      "Rotor: tandem dua rotor utama",
+      "Kru: umumnya 3",
+      "Peran: heavy-lift, logistik, SAR"
+    ],
+    "operators": "Amerika Serikat, Inggris, Belanda, Jepang, Australia, dan lainnya",
+    "wiki": "Boeing_CH-47_Chinook",
+    "sources": [
+      [
+        "Boeing CH-47",
+        "https://www.boeing.com/defense/ch-47-chinook"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-m1",
+    "name": "M1A2 Abrams",
+    "category": "Tank tempur utama",
+    "country": "Amerika Serikat",
+    "manufacturer": "General Dynamics Land Systems",
+    "introduced": "Keluarga M1 masuk layanan 1980; M1A2 1992",
+    "role": "Tank tempur utama dengan fokus perlindungan, daya tembak, dan mobilitas.",
+    "history": "M1 Abrams dikembangkan setelah pengalaman Perang Dingin dan menggantikan M60. M1A2 membawa peningkatan sistem kendali tembak dan kesadaran situasional; varian SEPv2/SEPv3 memiliki pembaruan berbeda.",
+    "specs": [
+      "Meriam utama: 120 mm smoothbore pada varian utama",
+      "Mesin: turbin gas Honeywell AGT1500 pada konfigurasi standar",
+      "Awak: 4",
+      "Varian: M1, M1A1, M1A2 dan paket SEPv3"
+    ],
+    "operators": "Amerika Serikat, Mesir, Kuwait, Arab Saudi, Australia, Polandia (varian berbeda)",
+    "wiki": "M1_Abrams",
+    "sources": [
+      [
+        "U.S. Army equipment overview",
+        "https://www.army.mil/equipment/"
+      ],
+      [
+        "GDLS",
+        "https://www.gdls.com/"
+      ]
+    ],
+    "notes": "Bobot dan perlindungan berubah antarvarian; angka tunggal tanpa menyebut varian dapat menyesatkan."
+  },
+  {
+    "id": "eq-leo2",
+    "name": "Leopard 2",
+    "category": "Tank tempur utama",
+    "country": "Jerman",
+    "manufacturer": "Krauss-Maffei Wegmann / KNDS",
+    "introduced": "Masuk layanan 1979",
+    "role": "Tank tempur utama Jerman yang berkembang menjadi berbagai varian ekspor.",
+    "history": "Leopard 2 dirancang untuk kebutuhan pertahanan Eropa Barat selama Perang Dingin. Modernisasi A4, A5, A6, A7 dan varian nasional mencakup perlindungan, optik, meriam, dan sistem komunikasi.",
+    "specs": [
+      "Meriam utama: 120 mm smoothbore",
+      "Awak: 4",
+      "Mesin: diesel MTU pada keluarga utama",
+      "Varian: A4 hingga A8 dan varian nasional"
+    ],
+    "operators": "Jerman dan banyak negara Eropa serta pengguna ekspor",
+    "wiki": "Leopard_2",
+    "sources": [
+      [
+        "KNDS",
+        "https://www.knds.de/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-t90",
+    "name": "T-90M",
+    "category": "Tank tempur utama",
+    "country": "Rusia",
+    "manufacturer": "Uralvagonzavod",
+    "introduced": "Masuk layanan dalam jumlah terbatas 2020-an; keluarga T-90 sejak 1990-an",
+    "role": "Tank tempur utama Rusia, modernisasi mendalam dari keluarga T-90.",
+    "history": "T-90 berakar pada pengembangan T-72B dan menggabungkan sejumlah sistem dari keluarga T-80. T-90M memperbarui turret, sensor, proteksi, dan sistem kendali tembak. Data konfigurasi lapangan dapat berbeda dari spesifikasi pabrik.",
+    "specs": [
+      "Meriam utama: 125 mm smoothbore",
+      "Awak: 3 dengan autoloader",
+      "Mesin: diesel; tipe/daya bergantung batch",
+      "Varian: T-90, T-90A, T-90M"
+    ],
+    "operators": "Rusia; keluarga T-90 juga diekspor ke sejumlah negara",
+    "wiki": "T-90",
+    "sources": [
+      [
+        "Uralvagonzavod",
+        "https://uralvagonzavod.ru/"
+      ]
+    ],
+    "notes": "Klaim perlindungan dan performa tempur perlu dibandingkan dengan bukti independen, bukan brosur saja."
+  },
+  {
+    "id": "eq-k2",
+    "name": "K2 Black Panther",
+    "category": "Tank tempur utama",
+    "country": "Korea Selatan",
+    "manufacturer": "Hyundai Rotem",
+    "introduced": "Masuk layanan 2014",
+    "role": "Tank tempur utama generasi modern yang dikembangkan untuk kebutuhan Korea Selatan.",
+    "history": "K2 dirancang untuk medan Semenanjung Korea dan mengintegrasikan sistem kendali tembak digital, suspensi hidropneumatik, serta meriam 120 mm. Program ekspor ke Polandia memperluas keluarga varian.",
+    "specs": [
+      "Meriam utama: 120 mm L/55",
+      "Awak: 3",
+      "Mesin: diesel; paket propulsi berbeda menurut batch",
+      "Sistem: autoloader dan suspensi hidropneumatik"
+    ],
+    "operators": "Korea Selatan, Polandia (varian dan batch berbeda)",
+    "wiki": "K2_Black_Panther",
+    "sources": [
+      [
+        "Hyundai Rotem",
+        "https://www.hyundai-rotem.co.kr/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-type99",
+    "name": "Type 99A",
+    "category": "Tank tempur utama",
+    "country": "Tiongkok",
+    "manufacturer": "Norinco",
+    "introduced": "Masuk layanan 2000-an; varian A pada 2010-an",
+    "role": "Tank tempur utama modern PLA.",
+    "history": "Type 99 merupakan pengembangan tank domestik Tiongkok yang menggabungkan pengalaman desain Soviet/Rusia dengan sistem kendali dan sensor lokal. Type 99A adalah varian yang diperbarui. Informasi detail performa tidak seluruhnya terbuka.",
+    "specs": [
+      "Meriam utama: 125 mm",
+      "Awak: 3",
+      "Mesin: diesel",
+      "Varian: Type 99 dan Type 99A"
+    ],
+    "operators": "Tiongkok",
+    "wiki": "Type_99_tank",
+    "sources": [
+      [
+        "China Ministry of National Defense",
+        "http://eng.mod.gov.cn/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-harimau",
+    "name": "Harimau / Kaplan MT",
+    "category": "Tank medium",
+    "country": "Indonesia–Turki",
+    "manufacturer": "PT Pindad dan FNSS",
+    "introduced": "Program dikembangkan sejak 2010-an; produksi/pengadaan mengikuti kontrak",
+    "role": "Kendaraan tempur medium dengan meriam 105 mm untuk kebutuhan taktis tertentu.",
+    "history": "Harimau dikembangkan melalui kerja sama Pindad dan FNSS, dengan basis desain Kaplan MT. Program ini menandai kolaborasi industri pertahanan Indonesia-Turki. Jumlah unit dan status penyerahan harus merujuk kontrak dan keterangan resmi terbaru.",
+    "specs": [
+      "Meriam: 105 mm pada konfigurasi yang dipamerkan",
+      "Awak: umumnya 3; konfigurasi bergantung turret",
+      "Bobot: kelas medium; nilai final berbeda menurut konfigurasi",
+      "Peran: dukungan tembakan langsung dan manuver"
+    ],
+    "operators": "Indonesia; Turki memiliki platform dasar Kaplan MT",
+    "wiki": "Kaplan_MT",
+    "sources": [
+      [
+        "PT Pindad",
+        "https://www.pindad.com/"
+      ],
+      [
+        "FNSS",
+        "https://www.fnss.com.tr/en"
+      ]
+    ],
+    "notes": "Jangan menyamakan prototipe pameran, kendaraan uji, dan unit yang sudah diterima pengguna."
+  },
+  {
+    "id": "eq-anoa",
+    "name": "Pindad Anoa 6×6",
+    "category": "Kendaraan lapis baja",
+    "country": "Indonesia",
+    "manufacturer": "PT Pindad",
+    "introduced": "Diperkenalkan 2006; produksi dan varian berlanjut",
+    "role": "Pengangkut personel lapis baja 6×6 untuk mobilitas pasukan.",
+    "history": "Anoa dikembangkan sebagai kendaraan taktis lapis baja nasional dan diproduksi dalam beberapa konfigurasi, termasuk APC, komando, ambulans, dan varian khusus. Konfigurasi persenjataan bergantung kebutuhan pengguna.",
+    "specs": [
+      "Konfigurasi: roda 6×6",
+      "Peran: APC dan varian pendukung",
+      "Persenjataan: bergantung varian/turret"
+    ],
+    "operators": "Indonesia dan pengguna ekspor tertentu",
+    "wiki": "Pindad_Anoa",
+    "sources": [
+      [
+        "PT Pindad",
+        "https://www.pindad.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-maung",
+    "name": "Pindad Maung",
+    "category": "Kendaraan taktis ringan",
+    "country": "Indonesia",
+    "manufacturer": "PT Pindad",
+    "introduced": "Diperkenalkan 2020",
+    "role": "Kendaraan taktis ringan untuk mobilitas personel dan dukungan operasional.",
+    "history": "Maung dikembangkan sebagai kendaraan taktis ringan nasional. Keluarga ini mencakup beberapa konfigurasi dan versi sipil/khusus; spesifikasi mesin, proteksi, dan perlengkapan dapat berbeda antarversi.",
+    "specs": [
+      "Konfigurasi: 4×4",
+      "Peran: mobilitas taktis dan utility",
+      "Varian: MV1/MV2 dan pengembangan berikutnya"
+    ],
+    "operators": "Indonesia",
+    "wiki": "Pindad_Maung",
+    "sources": [
+      [
+        "PT Pindad",
+        "https://www.pindad.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-bradley",
+    "name": "M2 Bradley",
+    "category": "Kendaraan tempur infanteri",
+    "country": "Amerika Serikat",
+    "manufacturer": "BAE Systems",
+    "introduced": "Masuk layanan 1981",
+    "role": "Infantry Fighting Vehicle untuk membawa pasukan dan memberi dukungan tembakan.",
+    "history": "Bradley dikembangkan untuk mendukung tank Abrams dan menghadapi kendaraan lapis baja lawan. Keluarga M2 membawa pasukan; M3 Cavalry Fighting Vehicle memiliki tata ruang dan tugas berbeda.",
+    "specs": [
+      "Meriam otomatis: 25 mm pada varian standar",
+      "Awak: 3 ditambah personel yang dibawa",
+      "Varian: M2 IFV dan M3 CFV"
+    ],
+    "operators": "Amerika Serikat dan sejumlah pengguna ekspor/hibah",
+    "wiki": "M2_Bradley",
+    "sources": [
+      [
+        "U.S. Army",
+        "https://www.army.mil/equipment/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-stryker",
+    "name": "Stryker 8×8",
+    "category": "Kendaraan tempur lapis baja",
+    "country": "Amerika Serikat",
+    "manufacturer": "General Dynamics Land Systems",
+    "introduced": "Masuk layanan 2002",
+    "role": "Keluarga kendaraan roda 8×8 untuk brigade mobilitas menengah.",
+    "history": "Stryker dikembangkan dari kebutuhan kendaraan beroda yang dapat dipindahkan cepat dan memiliki banyak varian misi. Platform ini bukan tank tempur utama; perlindungan dan persenjataannya berbeda menurut varian.",
+    "specs": [
+      "Konfigurasi: 8×8",
+      "Varian: ICV, MGS (dipensiunkan), mortar, medis, komando, rekognisi",
+      "Peran: mobilitas, perlindungan, dan dukungan pasukan"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Stryker",
+    "sources": [
+      [
+        "GDLS",
+        "https://www.gdls.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-arleigh",
+    "name": "Arleigh Burke-class",
+    "category": "Destroyer berpeluru kendali",
+    "country": "Amerika Serikat",
+    "manufacturer": "Bath Iron Works / Ingalls Shipbuilding",
+    "introduced": "Kapal pertama masuk dinas 1991",
+    "role": "Destroyer multirole dengan sistem tempur Aegis.",
+    "history": "Kelas ini dikembangkan untuk pertahanan udara armada, peperangan anti-kapal selam, dan serangan darat. Banyak flight dan modernisasi membuat sensor, sistem tempur, serta konfigurasi kapal berbeda.",
+    "specs": [
+      "Propulsi: turbin gas",
+      "Kecepatan: lebih dari 30 knot menurut lembar fakta US Navy",
+      "Sistem tempur: Aegis",
+      "Persenjataan: VLS dan sistem pertahanan jarak dekat; konfigurasi bervariasi"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Arleigh_Burke-class_destroyer",
+    "sources": [
+      [
+        "US Navy Fact File",
+        "https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169871/destroyers-ddg-51/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-type055",
+    "name": "Type 055 Renhai",
+    "category": "Destroyer besar / cruiser menurut klasifikasi berbeda",
+    "country": "Tiongkok",
+    "manufacturer": "Jiangnan Shipyard / Dalian Shipbuilding",
+    "introduced": "Masuk layanan 2020",
+    "role": "Kapal kombatan permukaan besar PLA Navy dengan sistem peluncur vertikal multiguna.",
+    "history": "Type 055 merupakan bagian dari modernisasi armada permukaan Tiongkok. Klasifikasi sebagai destroyer atau cruiser berbeda menurut negara dan sumber. Data sensor serta persenjataan rinci sebagian tidak terbuka.",
+    "specs": [
+      "Peran: pertahanan udara armada, anti-kapal selam, dan serangan permukaan",
+      "Peluncur vertikal: sistem multi-misi; jumlah sel yang dilaporkan publik perlu diverifikasi menurut kapal",
+      "Propulsi: gas-turbine/diesel kombinasi menurut analisis terbuka"
+    ],
+    "operators": "Tiongkok",
+    "wiki": "Type_055_destroyer",
+    "sources": [
+      [
+        "China Ministry of National Defense",
+        "http://eng.mod.gov.cn/"
+      ]
+    ],
+    "notes": "Spesifikasi rinci sebagian berasal dari estimasi intelijen sumber terbuka."
+  },
+  {
+    "id": "eq-fremm",
+    "name": "FREMM",
+    "category": "Frigat multirole",
+    "country": "Prancis–Italia",
+    "manufacturer": "Naval Group dan Fincantieri",
+    "introduced": "Kapal pertama masuk dinas 2012",
+    "role": "Keluarga frigat multirole untuk misi anti-kapal selam, pertahanan udara, dan permukaan.",
+    "history": "FREMM merupakan program kerja sama Prancis dan Italia. Kedua negara mengembangkan varian dengan konfigurasi berbeda; varian ekspor juga disesuaikan dengan kebutuhan pelanggan.",
+    "specs": [
+      "Kelas: frigat multirole",
+      "Varian nasional: Prancis dan Italia; varian ekspor",
+      "Misi: ASW, pertahanan udara, anti-permukaan"
+    ],
+    "operators": "Prancis, Italia, Mesir, Maroko, Indonesia (kontrak varian FREMM/derivatif terkait)",
+    "wiki": "FREMM_multipurpose_frigate",
+    "sources": [
+      [
+        "Naval Group",
+        "https://www.naval-group.com/en"
+      ],
+      [
+        "Fincantieri",
+        "https://www.fincantieri.com/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-mogami",
+    "name": "Mogami-class",
+    "category": "Frigat multirole",
+    "country": "Jepang",
+    "manufacturer": "Mitsubishi Heavy Industries",
+    "introduced": "Masuk layanan 2022",
+    "role": "Frigat modern Jepang yang mengutamakan otomasi dan kemampuan misi modular.",
+    "history": "Kelas Mogami dikembangkan untuk memperbarui armada pengawal Jepang. Desainnya menggabungkan sistem tempur modern, kemampuan anti-kapal selam, dan ruang untuk misi tambahan. Rencana ekspor dan batch lanjutan perlu dibedakan dari konfigurasi awal.",
+    "specs": [
+      "Kelas: frigat siluman multirole",
+      "Awak: sekitar 90 menurut keterangan publik",
+      "Misi: pengawalan, ASW, peperangan ranjau"
+    ],
+    "operators": "Jepang",
+    "wiki": "Mogami-class_frigate",
+    "sources": [
+      [
+        "Japan Ministry of Defense",
+        "https://www.mod.go.jp/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-martadinata",
+    "name": "SIGMA 10514 / Martadinata-class",
+    "category": "Frigat",
+    "country": "Indonesia–Belanda",
+    "manufacturer": "Damen Schelde Naval Shipbuilding",
+    "introduced": "KRI R.E. Martadinata masuk dinas 2017",
+    "role": "Frigat TNI AL hasil kerja sama desain Damen SIGMA dan industri galangan Indonesia.",
+    "history": "Dua kapal kelas Martadinata dibangun dalam kerja sama Damen dan PT PAL. Kapal ini menjadi salah satu unsur kombatan permukaan utama TNI AL. Persenjataan dan sensor harus ditulis sesuai konfigurasi kapal, karena integrasi dan pembaruan dapat berubah.",
+    "specs": [
+      "Panjang: sekitar 105 m menurut desain SIGMA 10514",
+      "Peran: frigat multirole",
+      "Sistem tempur: konfigurasi nasional dan integrasi sistem"
+    ],
+    "operators": "Indonesia",
+    "wiki": "KRI_Raden_Eddy_Martadinata",
+    "sources": [
+      [
+        "PT PAL",
+        "https://www.pal.co.id/"
+      ],
+      [
+        "Damen SIGMA",
+        "https://www.damen.com/"
+      ]
+    ],
+    "notes": "Jumlah kapal kelas ini adalah dua; status kesiapan harian tidak disimpulkan dari katalog."
+  },
+  {
+    "id": "eq-bungtomo",
+    "name": "Bung Tomo-class",
+    "category": "Korvet multirole",
+    "country": "Inggris / Indonesia",
+    "manufacturer": "BAE Systems (desain awal); dukungan industri dan integrasi berbeda",
+    "introduced": "Masuk layanan TNI AL 2014",
+    "role": "Korvet yang dibangun awalnya untuk Brunei dan kemudian dioperasikan Indonesia.",
+    "history": "Tiga kapal kelas ini awalnya dibangun sebagai Nakhoda Ragam-class untuk Brunei, kemudian diakuisisi Indonesia dan diberi nama Bung Tomo, John Lie, dan Usman Harun. Sistem senjata telah mengalami integrasi dan penyesuaian.",
+    "specs": [
+      "Jumlah kapal: 3",
+      "Peran: patroli kombatan dan pertahanan permukaan/udara sesuai konfigurasi",
+      "Konfigurasi senjata: berubah melalui modernisasi"
+    ],
+    "operators": "Indonesia",
+    "wiki": "Bung_Tomo-class_corvette",
+    "sources": [
+      [
+        "TNI AL",
+        "https://www.tnial.mil.id/"
+      ],
+      [
+        "BAE Systems",
+        "https://www.baesystems.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-nagapasa",
+    "name": "Nagapasa-class / DSME 209/1400",
+    "category": "Kapal selam diesel-elektrik",
+    "country": "Indonesia–Korea Selatan",
+    "manufacturer": "Daewoo Shipbuilding & Marine Engineering (kini Hanwha Ocean) dan PT PAL",
+    "introduced": "KRI Nagapasa masuk dinas 2017",
+    "role": "Kapal selam konvensional untuk patroli dan pertahanan laut.",
+    "history": "Program Nagapasa melibatkan pembangunan di Korea Selatan dan transfer/kerja sama industri dengan PT PAL. Kelas ini didasarkan pada keluarga desain Type 209 yang dikembangkan untuk kebutuhan Indonesia. Status kapal dan pemeliharaan harus dibedakan dari jumlah kontrak.",
+    "specs": [
+      "Propulsi: diesel-elektrik",
+      "Jumlah kontrak awal: 3 kapal",
+      "Peran: patroli bawah laut dan pertahanan maritim"
+    ],
+    "operators": "Indonesia",
+    "wiki": "Nagapasa-class_submarine",
+    "sources": [
+      [
+        "PT PAL",
+        "https://www.pal.co.id/"
+      ],
+      [
+        "TNI AL",
+        "https://www.tnial.mil.id/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-scorpene",
+    "name": "Scorpène-class",
+    "category": "Kapal selam diesel-elektrik",
+    "country": "Prancis",
+    "manufacturer": "Naval Group",
+    "introduced": "Masuk layanan pertama 2000-an",
+    "role": "Keluarga kapal selam konvensional untuk misi anti-kapal dan pengawasan maritim.",
+    "history": "Scorpène dikembangkan Naval Group untuk pasar ekspor. Desain dan sistem dapat disesuaikan menurut kontrak; beberapa pengguna memilih sistem AIP, sementara yang lain tidak.",
+    "specs": [
+      "Propulsi: diesel-elektrik; AIP opsional menurut konfigurasi",
+      "Awak: bergantung varian",
+      "Peran: patroli, anti-kapal, ISR maritim"
+    ],
+    "operators": "Chile, Malaysia, India, Brasil (konfigurasi berbeda)",
+    "wiki": "Scorpene-class_submarine",
+    "sources": [
+      [
+        "Naval Group Scorpène",
+        "https://www.naval-group.com/en"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-virginia",
+    "name": "Virginia-class",
+    "category": "Kapal selam serang nuklir (SSN)",
+    "country": "Amerika Serikat",
+    "manufacturer": "General Dynamics Electric Boat / HII Newport News",
+    "introduced": "Masuk layanan 2004",
+    "role": "Kapal selam serang bertenaga nuklir untuk misi anti-kapal selam, anti-kapal permukaan, ISR, dan dukungan operasi khusus.",
+    "history": "Kelas Virginia menggantikan sebagian kapal selam Los Angeles-class dan dirancang dengan sistem modular serta kemampuan operasi di laut dangkal maupun dalam. Block V memperkenalkan Virginia Payload Module pada kapal yang memenuhi konfigurasi tersebut.",
+    "specs": [
+      "Propulsi: reaktor nuklir",
+      "Peran: SSN multirole",
+      "Block: I–V; konfigurasi berbeda"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Virginia-class_submarine",
+    "sources": [
+      [
+        "US Navy Submarine Force",
+        "https://www.csp.navy.mil/SUBPAC-Commands/Submarines/Attack-Submarines/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-type212",
+    "name": "Type 212A",
+    "category": "Kapal selam diesel-elektrik dengan AIP",
+    "country": "Jerman–Italia",
+    "manufacturer": "TKMS / Fincantieri",
+    "introduced": "Masuk layanan 2005",
+    "role": "Kapal selam konvensional dengan sistem propulsi udara-independen fuel cell pada varian awal.",
+    "history": "Type 212 dikembangkan untuk operasi perairan Eropa dan kebutuhan laut pesisir. Sistem fuel-cell AIP memungkinkan durasi menyelam lebih lama dibanding kapal diesel-elektrik konvensional tanpa AIP.",
+    "specs": [
+      "Propulsi: diesel-elektrik dengan fuel-cell AIP",
+      "Peran: patroli dan anti-kapal selam",
+      "Varian: 212A dan pengembangan 212CD"
+    ],
+    "operators": "Jerman, Italia, dan varian terkait di negara lain",
+    "wiki": "Type_212_submarine",
+    "sources": [
+      [
+        "TKMS",
+        "https://www.thyssenkrupp-marinesystems.com/en"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-nimitz",
+    "name": "Nimitz-class",
+    "category": "Kapal induk bertenaga nuklir",
+    "country": "Amerika Serikat",
+    "manufacturer": "Newport News Shipbuilding / HII",
+    "introduced": "Kapal pertama masuk dinas 1975",
+    "role": "Kapal induk besar sebagai pangkalan udara bergerak untuk operasi armada.",
+    "history": "Kelas Nimitz menjadi tulang punggung kapal induk AS selama beberapa dekade. Kapal-kapalnya menjalani modernisasi dan perawatan besar, dan secara bertahap akan digantikan kelas Ford.",
+    "specs": [
+      "Propulsi: dua reaktor nuklir",
+      "Panjang: sekitar 333 m",
+      "Kapasitas pesawat: bergantung air wing dan konfigurasi",
+      "Kapal pertama: USS Nimitz (CVN-68)"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Nimitz-class_aircraft_carrier",
+    "sources": [
+      [
+        "US Navy Nimitz Fact File",
+        "https://www.navy.mil/Resources/Fact-Files/Display/Article/218703/nimitz-class-carrier/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-ford",
+    "name": "Gerald R. Ford-class",
+    "category": "Kapal induk bertenaga nuklir",
+    "country": "Amerika Serikat",
+    "manufacturer": "HII Newport News Shipbuilding",
+    "introduced": "USS Gerald R. Ford masuk dinas 2017",
+    "role": "Kapal induk generasi baru dengan sistem peluncuran elektromagnetik dan otomasi yang ditingkatkan.",
+    "history": "Kelas Ford dirancang sebagai penerus Nimitz. Perubahan mencakup sistem peluncuran pesawat EMALS, Advanced Arresting Gear, radar, dan tata letak internal. Program pengembangan menghadapi tantangan teknis dan biaya.",
+    "specs": [
+      "Propulsi: dua reaktor nuklir",
+      "Panjang: sekitar 333 m",
+      "Sistem peluncuran: EMALS",
+      "Kapal pertama: CVN-78"
+    ],
+    "operators": "Amerika Serikat",
+    "wiki": "Gerald_R._Ford-class_aircraft_carrier",
+    "sources": [
+      [
+        "US Navy",
+        "https://www.navy.mil/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-himars",
+    "name": "M142 HIMARS",
+    "category": "Artileri roket bergerak",
+    "country": "Amerika Serikat",
+    "manufacturer": "Lockheed Martin",
+    "introduced": "Masuk layanan 2005",
+    "role": "Peluncur roket bergerak ringan pada sasis truk 6×6.",
+    "history": "HIMARS dikembangkan sebagai sistem artileri roket yang lebih mudah dipindahkan secara strategis dibanding M270. Jenis amunisi yang kompatibel bergantung konfigurasi, sertifikasi, dan kebijakan ekspor.",
+    "specs": [
+      "Sasis: truk 6×6",
+      "Kru: 3 (konfigurasi standar)",
+      "Amunisi: keluarga roket berpemandu dan ATACMS/PrSM sesuai integrasi"
+    ],
+    "operators": "Amerika Serikat, sejumlah negara NATO dan mitra",
+    "wiki": "M142_HIMARS",
+    "sources": [
+      [
+        "Lockheed Martin HIMARS",
+        "https://www.lockheedmartin.com/en-us/products/himars.html"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-k9",
+    "name": "K9 Thunder",
+    "category": "Howitzer gerak sendiri",
+    "country": "Korea Selatan",
+    "manufacturer": "Hanwha Aerospace",
+    "introduced": "Masuk layanan 1999",
+    "role": "Artileri swagerak 155 mm untuk dukungan tembakan tidak langsung.",
+    "history": "K9 dikembangkan untuk meningkatkan mobilitas dan daya tembak artileri Korea Selatan. Keluarga K9 diekspor dan diproduksi/dirakit dalam konfigurasi lokal di beberapa negara.",
+    "specs": [
+      "Kaliber: 155 mm",
+      "Sasis: rantai (tracked)",
+      "Kru: 5 pada konfigurasi standar; sistem otomatisasi berbeda pada varian",
+      "Varian: K9, K9A1, K9A2 (pengembangan)"
+    ],
+    "operators": "Korea Selatan, Turki (T-155), Polandia, Finlandia, Norwegia, Estonia, Australia, Mesir",
+    "wiki": "K9_Thunder",
+    "sources": [
+      [
+        "Hanwha Aerospace",
+        "https://www.hanwhaaerospace.com/eng/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-pzh",
+    "name": "Panzerhaubitze 2000",
+    "category": "Howitzer gerak sendiri",
+    "country": "Jerman",
+    "manufacturer": "KMW / KNDS",
+    "introduced": "Masuk layanan 1998",
+    "role": "Artileri swagerak 155 mm dengan sistem pemuatan otomatis.",
+    "history": "PzH 2000 dikembangkan untuk menggantikan sistem artileri lama Bundeswehr. Platform ini digunakan beberapa negara dan mengalami modernisasi serta dukungan industri sesuai kebutuhan operator.",
+    "specs": [
+      "Kaliber: 155 mm",
+      "Sasis: tracked",
+      "Kru: sekitar 5",
+      "Peran: artileri medan"
+    ],
+    "operators": "Jerman, Italia, Belanda, Yunani, Kroasia, Lithuania, Ukraina (donasi)",
+    "wiki": "Panzerhaubitze_2000",
+    "sources": [
+      [
+        "KNDS",
+        "https://www.knds.de/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-patriot",
+    "name": "MIM-104 Patriot",
+    "category": "Sistem pertahanan udara dan rudal",
+    "country": "Amerika Serikat",
+    "manufacturer": "Raytheon / RTX",
+    "introduced": "Masuk layanan 1980-an",
+    "role": "Sistem pertahanan udara yang dikembangkan dan ditingkatkan untuk menghadapi pesawat serta rudal tertentu.",
+    "history": "Patriot mengalami evolusi besar dari sistem pertahanan udara awal menjadi keluarga PAC-2 dan PAC-3. Kemampuan pencegatan bergantung jenis rudal pencegat, radar, perangkat lunak, dan konfigurasi baterai.",
+    "specs": [
+      "Komponen: radar, pusat kendali, peluncur, dan rudal pencegat",
+      "Varian: PAC-2, PAC-3 dan peningkatan",
+      "Misi: pertahanan udara dan pertahanan rudal tertentu"
+    ],
+    "operators": "Amerika Serikat dan sejumlah sekutu/mitra",
+    "wiki": "MIM-104_Patriot",
+    "sources": [
+      [
+        "RTX Patriot",
+        "https://www.rtx.com/raytheon/what-we-do/integrated-air-and-missile-defense"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-thaad",
+    "name": "THAAD",
+    "category": "Pertahanan rudal balistik terminal",
+    "country": "Amerika Serikat",
+    "manufacturer": "Lockheed Martin",
+    "introduced": "Masuk layanan 2008",
+    "role": "Sistem pencegat rudal balistik pada fase terminal di luar atau di dalam atmosfer.",
+    "history": "THAAD dirancang sebagai salah satu lapisan dalam arsitektur pertahanan rudal berlapis. Sistem ini berbeda dari Patriot dalam ketinggian dan jenis ancaman yang menjadi fokusnya; keduanya dapat saling melengkapi.",
+    "specs": [
+      "Komponen: radar AN/TPY-2, peluncur, pencegat, kendali tembak",
+      "Misi: pencegatan rudal balistik terminal"
+    ],
+    "operators": "Amerika Serikat, Uni Emirat Arab, Korea Selatan",
+    "wiki": "Terminal_High_Altitude_Area_Defense",
+    "sources": [
+      [
+        "Lockheed Martin THAAD",
+        "https://www.lockheedmartin.com/en-us/products/thaad.html"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-s400",
+    "name": "S-400 Triumf",
+    "category": "Sistem pertahanan udara jarak jauh",
+    "country": "Rusia",
+    "manufacturer": "Almaz-Antey",
+    "introduced": "Masuk layanan 2007",
+    "role": "Sistem pertahanan udara berlapis yang dirancang menghadapi beragam sasaran udara.",
+    "history": "S-400 merupakan pengembangan keluarga S-300 dengan radar, komando, dan pilihan rudal yang lebih luas. Klaim jangkauan maksimum yang dipublikasikan bergantung pada rudal dan kondisi sasaran, sehingga tidak tepat dipakai sebagai angka jaminan operasional.",
+    "specs": [
+      "Sistem: radar, pusat komando, peluncur, beberapa tipe rudal",
+      "Misi: pertahanan udara jarak jauh dan menengah"
+    ],
+    "operators": "Rusia, Tiongkok, India, Turki (status dan konfigurasi berbeda)",
+    "wiki": "S-400_missile_system",
+    "sources": [
+      [
+        "Almaz-Antey",
+        "https://www.almaz-antey.ru/en/"
+      ]
+    ],
+    "notes": "Angka jangkauan maksimum bukan jaminan terhadap semua jenis sasaran."
+  },
+  {
+    "id": "eq-nasams",
+    "name": "NASAMS",
+    "category": "Pertahanan udara jarak menengah",
+    "country": "Norwegia–Amerika Serikat",
+    "manufacturer": "Kongsberg Defence & Aerospace / Raytheon",
+    "introduced": "Masuk layanan 1990-an",
+    "role": "Sistem pertahanan udara modular yang menggunakan rudal dari keluarga AMRAAM dan pilihan lain sesuai konfigurasi.",
+    "history": "NASAMS dikembangkan sebagai sistem jaringan pertahanan udara yang menggabungkan radar, pusat kendali, dan peluncur terdistribusi. Sistem ini dapat diintegrasikan dengan sensor dan efektor lain.",
+    "specs": [
+      "Arsitektur: modular dan terdistribusi",
+      "Rudal: AMRAAM dan pilihan integrasi lain menurut konfigurasi",
+      "Misi: pertahanan udara jarak pendek-menengah"
+    ],
+    "operators": "Norwegia, Amerika Serikat, Spanyol, Finlandia, Lithuania, Indonesia (kontrak/pengadaan diumumkan)",
+    "wiki": "NASAMS",
+    "sources": [
+      [
+        "Kongsberg NASAMS",
+        "https://www.kongsberg.com/kda/what-we-do/defence-and-security/integrated-air-defence/nasams/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-irist",
+    "name": "IRIS-T SLM",
+    "category": "Pertahanan udara jarak menengah",
+    "country": "Jerman",
+    "manufacturer": "Diehl Defence",
+    "introduced": "Masuk layanan 2020-an",
+    "role": "Sistem pertahanan udara berbasis rudal IRIS-T yang diadaptasi untuk peluncuran darat.",
+    "history": "IRIS-T SLM mengembangkan rudal udara-ke-udara IRIS-T menjadi sistem pertahanan udara darat dengan radar dan pusat kendali. Konfigurasi sistem dan jangkauan yang dinyatakan pabrikan bergantung varian rudal.",
+    "specs": [
+      "Komponen: radar, pusat kendali, peluncur, rudal",
+      "Misi: pertahanan udara jarak menengah"
+    ],
+    "operators": "Jerman, Mesir, Ukraina dan pengguna lain",
+    "wiki": "IRIS-T_SLM",
+    "sources": [
+      [
+        "Diehl Defence",
+        "https://www.diehl.com/defence/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-tb2",
+    "name": "Bayraktar TB2",
+    "category": "Drone MALE bersenjata",
+    "country": "Turki",
+    "manufacturer": "Baykar",
+    "introduced": "Masuk layanan 2014",
+    "role": "UAV medium-altitude long-endurance untuk pengawasan dan misi serang sesuai aturan pengguna.",
+    "history": "TB2 menjadi salah satu drone ekspor Turki yang paling dikenal. Pengalaman operasionalnya banyak dibahas, namun hasil di medan perang sangat dipengaruhi pertahanan udara, peperangan elektronik, kondisi cuaca, dan taktik lawan.",
+    "specs": [
+      "Kategori: MALE UAV",
+      "Kendali: jarak jauh dengan sistem komunikasi line-of-sight/satelit menurut varian",
+      "Muatan: sensor elektro-optik dan opsi persenjataan"
+    ],
+    "operators": "Turki, Ukraina, Azerbaijan, sejumlah negara lain",
+    "wiki": "Bayraktar_TB2",
+    "sources": [
+      [
+        "Baykar",
+        "https://www.baykartech.com/en/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-mq9",
+    "name": "MQ-9 Reaper",
+    "category": "Drone MALE",
+    "country": "Amerika Serikat",
+    "manufacturer": "General Atomics Aeronautical Systems",
+    "introduced": "Masuk layanan 2007",
+    "role": "UAV jarak lama untuk pengawasan dan misi serang sesuai konfigurasi.",
+    "history": "MQ-9 dikembangkan dari keluarga Predator dengan kapasitas muatan dan daya tahan lebih besar. Sistem digunakan untuk ISR dan misi serang; kebijakan penggunaan, aturan hukum, dan pengawasan menjadi bagian penting evaluasinya.",
+    "specs": [
+      "Kategori: MALE remotely piloted aircraft",
+      "Mesin: turboprop",
+      "Misi: ISR dan strike sesuai konfigurasi"
+    ],
+    "operators": "Amerika Serikat, Inggris, Italia, Prancis dan operator lain",
+    "wiki": "General_Atomics_MQ-9_Reaper",
+    "sources": [
+      [
+        "USAF MQ-9 Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-shahed",
+    "name": "Shahed-136 / Geran-2",
+    "category": "Munisi jelajah satu arah",
+    "country": "Iran (asal desain yang dilaporkan luas)",
+    "manufacturer": "HESA / industri terkait (atribusi publik)",
+    "introduced": "Teridentifikasi digunakan pada 2020-an",
+    "role": "Sistem udara tanpa awak satu arah yang dirancang untuk terbang menuju sasaran dan meledak saat tumbukan.",
+    "history": "Shahed-136 menjadi sorotan dalam konflik Ukraina dan Timur Tengah. Atribusi, produksi, dan penamaan Geran-2 dibahas dalam berbagai laporan pemerintah dan riset independen. Ini berbeda dari UAV yang kembali ke pangkalan.",
+    "specs": [
+      "Kategori: one-way attack UAV / loitering munition",
+      "Sistem: mesin piston dan navigasi otonom (gambaran umum sumber terbuka)",
+      "Status: digunakan dalam konflik modern"
+    ],
+    "operators": "Iran; Rusia menggunakan sistem yang disebut Geran-2",
+    "wiki": "HESA_Shahed_136",
+    "sources": [
+      [
+        "Conflict Armament Research",
+        "https://www.conflictarm.com/"
+      ],
+      [
+        "RUSI",
+        "https://www.rusi.org/"
+      ]
+    ],
+    "notes": "Spesifikasi rinci dan rantai pasok harus merujuk investigasi independen; tidak semua klaim pihak berkonflik terverifikasi."
+  },
+  {
+    "id": "eq-ak47",
+    "name": "AK-47 / AKM",
+    "category": "Senapan serbu",
+    "country": "Uni Soviet / Rusia",
+    "manufacturer": "Mikhail Kalashnikov; Izhmash dan produsen lisensi",
+    "introduced": "AK-47 mulai diadopsi 1949; AKM 1959",
+    "role": "Senapan serbu 7,62×39 mm yang menjadi salah satu desain senjata ringan paling tersebar di dunia.",
+    "history": "AK-47 dikembangkan setelah Perang Dunia II dan kemudian disederhanakan menjadi AKM. Produksi berlisensi dan tiruan membuat banyak varian berbeda dalam material, kualitas, dan komponen.",
+    "specs": [
+      "Kaliber: 7,62×39 mm",
+      "Mekanisme: gas-operated, rotating bolt",
+      "Varian keluarga: AK-47, AKM, AK-103 dan banyak turunan"
+    ],
+    "operators": "Banyak negara dan organisasi bersenjata; status dan varian perlu ditelusuri per negara",
+    "wiki": "AK-47",
+    "sources": [
+      [
+        "Kalashnikov Concern",
+        "https://kalashnikovgroup.ru/en/"
+      ]
+    ],
+    "notes": "Desain yang dikenal sebagai “AK-47” sering merujuk keluarga yang luas; jangan menyamakan semua tiruan dan varian."
+  },
+  {
+    "id": "eq-m4",
+    "name": "M4 / M4A1 Carbine",
+    "category": "Senapan karabin",
+    "country": "Amerika Serikat",
+    "manufacturer": "Colt; kini diproduksi beberapa pemasok",
+    "introduced": "Masuk layanan 1990-an",
+    "role": "Karabin 5,56 mm yang digunakan luas oleh Angkatan Bersenjata AS dan sejumlah mitra.",
+    "history": "M4 dikembangkan dari keluarga M16 untuk memberikan senjata yang lebih ringkas. M4A1 memiliki kemampuan tembakan otomatis penuh; varian dan konfigurasi aksesori berubah sesuai unit serta kontrak.",
+    "specs": [
+      "Kaliber: 5,56×45 mm NATO",
+      "Mekanisme: gas-operated",
+      "Varian: M4, M4A1 dan konfigurasi modernisasi"
+    ],
+    "operators": "Amerika Serikat dan banyak negara mitra",
+    "wiki": "M4_carbine",
+    "sources": [
+      [
+        "U.S. Army",
+        "https://www.army.mil/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-hk416",
+    "name": "HK416",
+    "category": "Senapan serbu",
+    "country": "Jerman",
+    "manufacturer": "Heckler & Koch",
+    "introduced": "Diperkenalkan awal 2000-an",
+    "role": "Senapan serbu modular yang dikembangkan dari pengalaman desain keluarga AR-15 dengan sistem gas piston pendek.",
+    "history": "HK416 dikembangkan untuk memenuhi kebutuhan pengguna yang menginginkan ergonomi platform AR dengan sistem operasi berbeda. Tersedia dalam beberapa panjang laras dan varian, termasuk keluarga HK416 A5.",
+    "specs": [
+      "Kaliber utama: 5,56×45 mm NATO",
+      "Mekanisme: short-stroke gas piston",
+      "Varian: HK416, HK416A5 dan konfigurasi lain"
+    ],
+    "operators": "Jerman, Norwegia, Prancis, dan pengguna lain",
+    "wiki": "Heckler_%26_Koch_HK416",
+    "sources": [
+      [
+        "Heckler & Koch",
+        "https://www.heckler-koch.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-scar",
+    "name": "FN SCAR",
+    "category": "Senapan modular",
+    "country": "Belgia",
+    "manufacturer": "FN Herstal",
+    "introduced": "Diperkenalkan akhir 2000-an",
+    "role": "Keluarga senapan modular untuk kebutuhan berbagai konfigurasi infanteri.",
+    "history": "SCAR dikembangkan FN Herstal melalui program kebutuhan pasukan khusus AS. Keluarga ini mencakup varian kaliber berbeda dan konfigurasi laras yang berbeda; pengadaan tiap negara tidak selalu sama.",
+    "specs": [
+      "Keluarga: SCAR-L (5,56 mm) dan SCAR-H (7,62 mm)",
+      "Mekanisme: gas-operated",
+      "Konfigurasi: modular menurut varian"
+    ],
+    "operators": "Amerika Serikat (pengguna tertentu), Belgia, dan pengguna ekspor",
+    "wiki": "FN_SCAR",
+    "sources": [
+      [
+        "FN Herstal",
+        "https://fnherstal.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-ss2",
+    "name": "Pindad SS2",
+    "category": "Senapan serbu",
+    "country": "Indonesia",
+    "manufacturer": "PT Pindad",
+    "introduced": "Diperkenalkan 2000-an",
+    "role": "Keluarga senapan serbu buatan Indonesia untuk kebutuhan TNI dan Polri.",
+    "history": "SS2 merupakan pengembangan dari keluarga SS1 dengan sejumlah perubahan ergonomi dan desain. Keluarga SS2 memiliki beberapa varian untuk kebutuhan berbeda. Data konfigurasi perlu merujuk versi yang dimaksud.",
+    "specs": [
+      "Kaliber: 5,56×45 mm NATO",
+      "Keluarga: SS2-V1, V2, V4 dan varian lain",
+      "Produsen: PT Pindad"
+    ],
+    "operators": "Indonesia",
+    "wiki": "Pindad_SS2",
+    "sources": [
+      [
+        "PT Pindad",
+        "https://www.pindad.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-javelin",
+    "name": "FGM-148 Javelin",
+    "category": "Rudal antitank berpemandu",
+    "country": "Amerika Serikat",
+    "manufacturer": "Raytheon dan Lockheed Martin",
+    "introduced": "Masuk layanan 1996",
+    "role": "Sistem rudal antitank portabel yang menggunakan pemandu pencari inframerah.",
+    "history": "Javelin dikembangkan untuk menggantikan sistem antitank generasi sebelumnya. Sistem terdiri dari rudal dan unit peluncur/perintah; varian serta dukungan logistik berkembang sepanjang masa layanan.",
+    "specs": [
+      "Kategori: guided anti-tank missile",
+      "Pemandu: imaging infrared seeker",
+      "Sistem: command launch unit dan rudal"
+    ],
+    "operators": "Amerika Serikat dan sejumlah negara sekutu/mitra",
+    "wiki": "FGM-148_Javelin",
+    "sources": [
+      [
+        "Lockheed Martin Javelin",
+        "https://www.lockheedmartin.com/en-us/products/javelin.html"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-spike",
+    "name": "Spike missile family",
+    "category": "Rudal antitank multiguna",
+    "country": "Israel",
+    "manufacturer": "Rafael Advanced Defense Systems",
+    "introduced": "Diperkenalkan 1990-an; keluarga terus berkembang",
+    "role": "Keluarga rudal berpemandu untuk beberapa jenis platform dan jarak penggunaan.",
+    "history": "Spike dikembangkan dalam beberapa varian, mulai dari sistem portabel hingga integrasi pada kendaraan dan helikopter. Jangkauan, sensor, dan metode kendali berbeda menurut varian; nama keluarga tidak menunjuk satu konfigurasi tunggal.",
+    "specs": [
+      "Keluarga: Spike-SR, MR, LR, ER dan varian lain",
+      "Pemandu: elektro-optik/infrared menurut varian",
+      "Platform: infanteri, kendaraan, helikopter"
+    ],
+    "operators": "Israel dan sejumlah negara pengguna ekspor",
+    "wiki": "Spike_(missile)",
+    "sources": [
+      [
+        "Rafael",
+        "https://www.rafael.co.il/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-tomahawk",
+    "name": "BGM-109 Tomahawk",
+    "category": "Rudal jelajah",
+    "country": "Amerika Serikat",
+    "manufacturer": "Raytheon / RTX",
+    "introduced": "Masuk layanan 1980-an",
+    "role": "Rudal jelajah jarak jauh untuk peluncuran dari kapal permukaan dan kapal selam.",
+    "history": "Tomahawk dikembangkan sebagai sistem serang konvensional dan memiliki sejarah panjang modernisasi navigasi serta komunikasi. Varian dan blok produksi berbeda; muatan nuklir historis tidak berarti semua varian saat ini memiliki fungsi tersebut.",
+    "specs": [
+      "Kategori: subsonic cruise missile",
+      "Platform: kapal permukaan dan kapal selam yang kompatibel",
+      "Varian: land-attack dan konfigurasi lain menurut blok"
+    ],
+    "operators": "Amerika Serikat dan Inggris (integrasi pada platform tertentu)",
+    "wiki": "BGM-109_Tomahawk",
+    "sources": [
+      [
+        "U.S. Navy",
+        "https://www.navy.mil/"
+      ],
+      [
+        "RTX",
+        "https://www.rtx.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-exocet",
+    "name": "MBDA Exocet",
+    "category": "Rudal antikapal",
+    "country": "Prancis",
+    "manufacturer": "Aérospatiale; kini MBDA",
+    "introduced": "Masuk layanan 1970-an",
+    "role": "Keluarga rudal antikapal yang tersedia untuk platform udara, kapal, dan peluncur pantai.",
+    "history": "Exocet menjadi terkenal setelah digunakan dalam konflik Falkland 1982. Keluarga MM, AM, SM dan varian lainnya berbeda menurut platform, pemandu, serta periode produksi.",
+    "specs": [
+      "Keluarga: MM38, AM39, MM40 dan SM39",
+      "Platform: kapal, pesawat, kapal selam, peluncur pantai menurut varian",
+      "Peran: anti-surface warfare"
+    ],
+    "operators": "Prancis dan sejumlah operator internasional",
+    "wiki": "Exocet",
+    "sources": [
+      [
+        "MBDA",
+        "https://www.mbda-systems.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-brahmos",
+    "name": "BrahMos",
+    "category": "Rudal jelajah supersonik",
+    "country": "India–Rusia",
+    "manufacturer": "BrahMos Aerospace",
+    "introduced": "Uji terbang pertama 2001; masuk layanan 2000-an",
+    "role": "Rudal jelajah supersonik hasil kerja sama India dan Rusia untuk beberapa platform.",
+    "history": "BrahMos dikembangkan melalui perusahaan patungan BrahMos Aerospace. Varian darat, laut, dan udara memiliki integrasi berbeda. Pengembangan BrahMos-NG merupakan program terpisah yang tidak boleh dianggap sudah tersedia pada semua pengguna.",
+    "specs": [
+      "Kategori: supersonic cruise missile",
+      "Platform: darat, kapal, pesawat menurut varian",
+      "Program: BrahMos dan pengembangan lanjutan"
+    ],
+    "operators": "India; kerja sama ekspor dengan beberapa negara diumumkan",
+    "wiki": "BrahMos",
+    "sources": [
+      [
+        "BrahMos Aerospace",
+        "https://brahmos.com/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-df21d",
+    "name": "DF-21D",
+    "category": "Rudal balistik antikapal (klaim peran dan kemampuan perlu konteks)",
+    "country": "Tiongkok",
+    "manufacturer": "CASC / industri pertahanan Tiongkok",
+    "introduced": "Dikenal publik pada 2000-an; status operasional dilaporkan pada 2010-an",
+    "role": "Varian dari keluarga rudal balistik jarak menengah yang sering disebut sebagai sistem antikapal.",
+    "history": "DF-21D menjadi perhatian dalam kajian A2/AD dan keamanan maritim. Rincian kemampuan pencari terminal, akurasi, dan efektivitas terhadap kapal bergerak tidak terbuka sepenuhnya; analisis harus membedakan pernyataan resmi, estimasi, dan bukti demonstrasi.",
+    "specs": [
+      "Kategori: rudal balistik jarak menengah; varian D dikaitkan dengan misi antikapal",
+      "Status: dilaporkan masuk inventaris PLA Rocket Force",
+      "Data performa: tidak dipublikasikan secara lengkap"
+    ],
+    "operators": "Tiongkok",
+    "wiki": "DF-21",
+    "sources": [
+      [
+        "U.S. DoD China Military Power Report",
+        "https://www.defense.gov/"
+      ]
+    ],
+    "notes": "Klaim kemampuan terhadap sasaran bergerak tidak dapat dipastikan hanya dari brosur atau pernyataan pihak terkait."
+  },
+  {
+    "id": "eq-e3",
+    "name": "E-3 Sentry AWACS",
+    "category": "Pesawat peringatan dini dan kendali udara",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan 1977",
+    "role": "Pesawat komando dan pengawasan udara dengan radar berputar di atas badan pesawat.",
+    "history": "E-3 dikembangkan dari Boeing 707 dan digunakan untuk memperluas gambaran situasional udara serta koordinasi operasi. Banyak pesawat telah menjalani modernisasi; armada beberapa operator memasuki fase penggantian.",
+    "specs": [
+      "Platform: Boeing 707 yang dimodifikasi",
+      "Kru: misi besar dengan awak penerbangan dan operator sistem",
+      "Peran: airborne early warning and control"
+    ],
+    "operators": "Amerika Serikat, NATO, Prancis, Arab Saudi (armada dan status bervariasi)",
+    "wiki": "Boeing_E-3_Sentry",
+    "sources": [
+      [
+        "USAF Fact Sheets",
+        "https://www.af.mil/About-Us/Fact-Sheets/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-p8",
+    "name": "P-8 Poseidon",
+    "category": "Pesawat patroli maritim",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan US Navy 2013",
+    "role": "Pesawat patroli maritim dan anti-kapal selam berbasis pesawat komersial 737.",
+    "history": "P-8 dikembangkan untuk menggantikan P-3 Orion pada US Navy. Sistemnya mendukung pengawasan maritim, pencarian, dan misi anti-kapal selam. Konfigurasi sensor serta persenjataan bergantung operator dan paket integrasi.",
+    "specs": [
+      "Platform: turunan Boeing 737-800ERX",
+      "Mesin: 2 turbofan",
+      "Peran: patroli maritim, ASW, ISR"
+    ],
+    "operators": "Amerika Serikat, India, Australia, Inggris, Norwegia, Korea Selatan, Selandia Baru",
+    "wiki": "Boeing_P-8_Poseidon",
+    "sources": [
+      [
+        "Boeing P-8",
+        "https://www.boeing.com/defense/p-8-poseidon"
+      ]
+    ],
+    "notes": ""
+  }
+];
+    const WORLD_HISTORY_ARCHIVE = [
+  {
+    "id": "hist-peloponnesian",
+    "title": "Perang Peloponnesos",
+    "period": "431–404 SM",
+    "region": "Yunani Kuno",
+    "category": "Kuno",
+    "wiki": "Peloponnesian_War",
+    "summary": "Konflik panjang antara Liga Delos yang dipimpin Athena dan Liga Peloponnesos yang dipimpin Sparta. Perang ini mengubah keseimbangan kekuasaan di dunia Yunani.",
+    "context": "Persaingan kekuatan laut Athena dan kekuatan darat Sparta diperparah perselisihan sekutu, epidemi, serta perubahan kepemimpinan. Catatan Thucydides menjadi salah satu sumber sejarah perang paling berpengaruh.",
+    "legacy": "Perang ini memperlihatkan bagaimana konflik berkepanjangan dapat melemahkan semua pihak dan membuka jalan bagi dominasi Makedonia.",
+    "sources": [
+      [
+        "Encyclopaedia Britannica",
+        "https://www.britannica.com/event/Peloponnesian-War"
+      ]
+    ]
+  },
+  {
+    "id": "hist-alexander",
+    "title": "Penaklukan Aleksander Agung",
+    "period": "334–323 SM",
+    "region": "Mediterania Timur hingga Asia",
+    "category": "Kuno",
+    "wiki": "Wars_of_Alexander_the_Great",
+    "summary": "Aleksander III dari Makedonia menaklukkan Kekaisaran Persia Akhemeniyah dan membangun wilayah kekuasaan luas hingga Asia Tengah dan India barat laut.",
+    "context": "Keberhasilan kampanye berkaitan dengan organisasi pasukan Makedonia, diplomasi, kepemimpinan pribadi, serta pemanfaatan struktur pemerintahan Persia setelah penaklukan.",
+    "legacy": "Periode Helenistik menyebarkan bahasa dan budaya Yunani, sekaligus membentuk kerajaan-kerajaan penerus setelah kematian Aleksander.",
+    "sources": [
+      [
+        "Britannica – Alexander the Great",
+        "https://www.britannica.com/biography/Alexander-the-Great"
+      ]
+    ]
+  },
+  {
+    "id": "hist-punic",
+    "title": "Perang Punisia",
+    "period": "264–146 SM",
+    "region": "Mediterania",
+    "category": "Kuno",
+    "wiki": "Punic_Wars",
+    "summary": "Serangkaian tiga perang antara Republik Romawi dan Kartago untuk menguasai pengaruh di Mediterania barat.",
+    "context": "Konflik ini melibatkan kekuatan laut, perdagangan, aliansi lokal, dan kampanye darat lintas wilayah. Hannibal Barca menjadi tokoh paling terkenal dari pihak Kartago, sementara Roma menunjukkan kemampuan mobilisasi jangka panjang.",
+    "legacy": "Kemenangan Roma mengubahnya dari kekuatan regional Italia menjadi kekuatan dominan Mediterania.",
+    "sources": [
+      [
+        "Britannica – Punic Wars",
+        "https://www.britannica.com/event/Punic-Wars"
+      ]
+    ]
+  },
+  {
+    "id": "hist-mongol",
+    "title": "Ekspansi Kekaisaran Mongol",
+    "period": "abad ke-13",
+    "region": "Asia dan Eropa",
+    "category": "Abad Pertengahan",
+    "wiki": "Mongol_conquests",
+    "summary": "Kekaisaran Mongol berkembang menjadi kekaisaran daratan terbesar yang berkesinambungan dalam sejarah.",
+    "context": "Ekspansi dipengaruhi organisasi politik dan militer, mobilitas berkuda, komunikasi antarpasukan, diplomasi, dan penggunaan jaringan administrasi. Penaklukan juga disertai kehancuran kota dan penderitaan penduduk sipil.",
+    "legacy": "Jaringan perdagangan Eurasia berubah; pertukaran teknologi, penyakit, manusia, dan gagasan meningkat dalam skala luas.",
+    "sources": [
+      [
+        "Britannica – Mongol Empire",
+        "https://www.britannica.com/place/Mongol-empire"
+      ]
+    ]
+  },
+  {
+    "id": "hist-crusades",
+    "title": "Perang Salib",
+    "period": "1096–1291 (gelombang utama)",
+    "region": "Mediterania Timur",
+    "category": "Abad Pertengahan",
+    "wiki": "Crusades",
+    "summary": "Serangkaian ekspedisi militer dan politik yang melibatkan kekuatan Kristen Latin Eropa, kekuatan Muslim, dan komunitas lokal di kawasan Mediterania Timur.",
+    "context": "Perang Salib tidak merupakan satu perang tunggal; motif keagamaan berkelindan dengan politik, perdagangan, kekuasaan dinasti, dan kepentingan lokal. Narasi dari berbagai komunitas memberi gambaran yang berbeda tentang peristiwa-peristiwanya.",
+    "legacy": "Peristiwa ini membentuk hubungan lintas kawasan selama berabad-abad dan meninggalkan memori sejarah yang kompleks.",
+    "sources": [
+      [
+        "Britannica – Crusades",
+        "https://www.britannica.com/event/Crusades"
+      ]
+    ]
+  },
+  {
+    "id": "hist-hundred",
+    "title": "Perang Seratus Tahun",
+    "period": "1337–1453",
+    "region": "Prancis dan Inggris",
+    "category": "Abad Pertengahan",
+    "wiki": "Hundred_Years%27_War",
+    "summary": "Konflik dinasti berkepanjangan antara kerajaan Inggris dan Prancis mengenai klaim takhta serta wilayah.",
+    "context": "Perang ini mencakup beberapa fase, perubahan aliansi, pengepungan, dan perkembangan organisasi negara. Joan of Arc menjadi simbol penting fase akhir konflik bagi Prancis.",
+    "legacy": "Konflik ikut mendorong penguatan monarki, identitas politik, dan perubahan sistem militer di Eropa Barat.",
+    "sources": [
+      [
+        "Britannica – Hundred Years’ War",
+        "https://www.britannica.com/event/Hundred-Years-War"
+      ]
+    ]
+  },
+  {
+    "id": "hist-napoleonic",
+    "title": "Perang Napoleon",
+    "period": "1803–1815",
+    "region": "Eropa dan Atlantik",
+    "category": "Era Modern Awal",
+    "wiki": "Napoleonic_Wars",
+    "summary": "Serangkaian perang antara Prancis Napoleon dan berbagai koalisi negara Eropa.",
+    "context": "Perang ini berkaitan dengan perubahan politik pasca-Revolusi Prancis, mobilisasi massa, reformasi administrasi, dan koalisi yang terus berubah. Konflik berakhir setelah kekalahan Napoleon dan penyusunan ulang tatanan Eropa di Kongres Wina.",
+    "legacy": "Warisan utamanya mencakup perubahan hukum dan administrasi, nasionalisme, serta evolusi organisasi tentara modern.",
+    "sources": [
+      [
+        "Britannica – Napoleonic Wars",
+        "https://www.britannica.com/event/Napoleonic-Wars"
+      ]
+    ]
+  },
+  {
+    "id": "hist-american",
+    "title": "Revolusi Amerika",
+    "period": "1775–1783",
+    "region": "Amerika Utara dan Atlantik",
+    "category": "Era Modern Awal",
+    "wiki": "American_Revolutionary_War",
+    "summary": "Perang kemerdekaan Tiga Belas Koloni melawan Britania Raya yang menghasilkan lahirnya Amerika Serikat.",
+    "context": "Konflik memadukan pertempuran, dukungan internasional, diplomasi, dan perang politik. Prancis menjadi sekutu penting kaum revolusioner setelah perang berkembang.",
+    "legacy": "Deklarasi kemerdekaan dan Perjanjian Paris mengubah peta politik Atlantik serta memberi pengaruh pada gerakan revolusioner lain.",
+    "sources": [
+      [
+        "U.S. National Archives",
+        "https://www.archives.gov/founding-docs/declaration-transcript"
+      ]
+    ]
+  },
+  {
+    "id": "hist-civil",
+    "title": "Perang Saudara Amerika",
+    "period": "1861–1865",
+    "region": "Amerika Serikat",
+    "category": "Abad ke-19",
+    "wiki": "American_Civil_War",
+    "summary": "Perang antara Union dan Konfederasi yang berakar terutama pada perbudakan, konflik politik, dan pemisahan negara bagian.",
+    "context": "Perang memperlihatkan skala mobilisasi industri, kereta api, telegraf, dan perubahan teknologi persenjataan. Proklamasi Emansipasi mengubah tujuan perang dan membuka jalan bagi penghapusan perbudakan secara konstitusional.",
+    "legacy": "Amandemen ke-13 menghapus perbudakan, sementara rekonstruksi dan perjuangan hak sipil terus membentuk sejarah Amerika.",
+    "sources": [
+      [
+        "U.S. National Archives",
+        "https://www.archives.gov/research/military/civil-war"
+      ]
+    ]
+  },
+  {
+    "id": "hist-russo-japanese",
+    "title": "Perang Rusia–Jepang",
+    "period": "1904–1905",
+    "region": "Asia Timur",
+    "category": "Abad ke-20 awal",
+    "wiki": "Russo-Japanese_War",
+    "summary": "Perang antara Kekaisaran Rusia dan Jepang atas pengaruh di Manchuria dan Korea.",
+    "context": "Perang ini melibatkan operasi darat dan laut modern, logistik lintas benua, serta persaingan imperium. Kekalahan Rusia mengguncang legitimasi rezim Tsar dan memperkuat posisi Jepang sebagai kekuatan besar.",
+    "legacy": "Perang ini menjadi salah satu konflik awal yang memperlihatkan dampak teknologi industri modern terhadap peperangan.",
+    "sources": [
+      [
+        "Britannica – Russo-Japanese War",
+        "https://www.britannica.com/event/Russo-Japanese-War"
+      ]
+    ]
+  },
+  {
+    "id": "hist-ww1",
+    "title": "Perang Dunia I",
+    "period": "1914–1918",
+    "region": "Eropa, Timur Tengah, Afrika, Asia",
+    "category": "Perang Dunia",
+    "wiki": "World_War_I",
+    "summary": "Perang global yang melibatkan Blok Sentral dan Sekutu, dipicu krisis diplomatik setelah pembunuhan Franz Ferdinand dan diperluas oleh sistem aliansi serta persaingan imperium.",
+    "context": "Perang parit, artileri industri, kapal selam, pesawat, tank awal, dan mobilisasi masyarakat sipil mengubah skala perang. Pengalaman perang juga mempercepat perubahan politik dan sosial di banyak negara.",
+    "legacy": "Kekaisaran besar runtuh, perbatasan berubah, Liga Bangsa-Bangsa dibentuk, dan penyelesaian pascaperang meninggalkan ketegangan yang ikut memengaruhi 1939.",
+    "sources": [
+      [
+        "Imperial War Museums",
+        "https://www.iwm.org.uk/history/first-world-war"
+      ]
+    ]
+  },
+  {
+    "id": "hist-russian-rev",
+    "title": "Revolusi Rusia dan Perang Saudara",
+    "period": "1917–1922",
+    "region": "Rusia dan bekas Kekaisaran Rusia",
+    "category": "Revolusi",
+    "wiki": "Russian_Revolution",
+    "summary": "Revolusi 1917 menggulingkan monarki dan membawa Bolshevik berkuasa; perang saudara kemudian melibatkan Tentara Merah, gerakan Putih, dan berbagai kekuatan lokal maupun asing.",
+    "context": "Perang dan krisis ekonomi memperlemah pemerintahan Tsar. Revolusi Februari dan Oktober memiliki aktor serta tujuan berbeda. Perang saudara menghasilkan konsolidasi kekuasaan Bolshevik.",
+    "legacy": "Uni Soviet berdiri pada 1922 dan menjadi salah satu aktor utama geopolitik abad ke-20.",
+    "sources": [
+      [
+        "Britannica – Russian Revolution",
+        "https://www.britannica.com/event/Russian-Revolution"
+      ]
+    ]
+  },
+  {
+    "id": "hist-ww2",
+    "title": "Perang Dunia II",
+    "period": "1939–1945",
+    "region": "Eropa, Asia-Pasifik, Afrika, Atlantik",
+    "category": "Perang Dunia",
+    "wiki": "World_War_II",
+    "summary": "Perang global antara Sekutu dan Poros yang melibatkan mobilisasi industri, militer, dan masyarakat sipil dalam skala sangat luas.",
+    "context": "Perang berkembang dari agresi ekspansionis di Eropa dan Asia. Holocaust, pendudukan, perang total, pengeboman strategis, dan penggunaan senjata nuklir merupakan bagian penting dari sejarah dan dampak perang.",
+    "legacy": "Kekalahan Poros mengubah tatanan internasional, mempercepat dekolonisasi, membentuk PBB, dan membuka era Perang Dingin.",
+    "sources": [
+      [
+        "U.S. National Archives WWII",
+        "https://www.archives.gov/research/military/ww2"
+      ],
+      [
+        "Imperial War Museums",
+        "https://www.iwm.org.uk/history"
+      ]
+    ]
+  },
+  {
+    "id": "hist-pacific",
+    "title": "Perang Pasifik",
+    "period": "1941–1945",
+    "region": "Asia Timur dan Pasifik",
+    "category": "Perang Dunia II",
+    "wiki": "Pacific_War",
+    "summary": "Teater Perang Dunia II antara Jepang dan Sekutu di Asia-Pasifik.",
+    "context": "Konflik mencakup perang laut dan udara, kampanye pulau, pendudukan, perlawanan, serta perang di Tiongkok dan Asia Tenggara. Penduduk sipil mengalami pendudukan, kerja paksa, kelaparan, dan kekerasan.",
+    "legacy": "Kekalahan Jepang mengakhiri imperium militernya dan membuka perubahan besar dalam politik Asia serta proses kemerdekaan di kawasan.",
+    "sources": [
+      [
+        "U.S. Naval History and Heritage Command",
+        "https://www.history.navy.mil/"
+      ],
+      [
+        "Australian War Memorial",
+        "https://www.awm.gov.au/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-holocaust",
+    "title": "Holocaust",
+    "period": "1933–1945",
+    "region": "Eropa",
+    "category": "Kejahatan Perang dan Genosida",
+    "wiki": "The_Holocaust",
+    "summary": "Genosida sistematis yang dilakukan rezim Nazi dan kolaboratornya terhadap enam juta orang Yahudi serta penganiayaan dan pembunuhan kelompok lain.",
+    "context": "Holocaust berakar pada antisemitisme negara, kebijakan rasial, perang, deportasi, ghetto, dan pusat pembunuhan. Dokumentasi arsip dan kesaksian korban menjadi sumber penting untuk memahami kejahatan tersebut.",
+    "legacy": "Pengadilan pascaperang, pendidikan Holocaust, dan hukum internasional tentang genosida berkembang sebagai bagian dari respons dunia.",
+    "sources": [
+      [
+        "United States Holocaust Memorial Museum",
+        "https://encyclopedia.ushmm.org/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-korea",
+    "title": "Perang Korea",
+    "period": "1950–1953",
+    "region": "Semenanjung Korea",
+    "category": "Perang Dingin",
+    "wiki": "Korean_War",
+    "summary": "Perang antara Korea Utara dan Korea Selatan yang berkembang menjadi konflik internasional dengan keterlibatan pasukan PBB pimpinan AS dan dukungan Tiongkok terhadap Korea Utara.",
+    "context": "Pembagian Korea setelah 1945 dan ketegangan Perang Dingin menciptakan kondisi konflik. Gencatan senjata 1953 menghentikan pertempuran besar, tetapi perjanjian damai formal belum ditandatangani.",
+    "legacy": "Demilitarized Zone dan pembagian semenanjung tetap menjadi isu utama keamanan Asia Timur.",
+    "sources": [
+      [
+        "U.S. Army Center of Military History",
+        "https://history.army.mil/Research/Research-by-Conflict-and-Time-Period/"
+      ],
+      [
+        "Britannica",
+        "https://www.britannica.com/event/Korean-War"
+      ]
+    ]
+  },
+  {
+    "id": "hist-berlin",
+    "title": "Blokade Berlin dan Berlin Airlift",
+    "period": "1948–1949",
+    "region": "Jerman",
+    "category": "Perang Dingin",
+    "wiki": "Berlin_Blockade",
+    "summary": "Uni Soviet membatasi akses darat ke sektor Berlin Barat; negara-negara Barat merespons dengan operasi pengangkutan udara untuk memasok kota.",
+    "context": "Krisis muncul dalam konteks perbedaan kebijakan pendudukan dan masa depan Jerman pascaperang. Airlift menunjukkan penggunaan logistik udara sebagai instrumen politik dan kemanusiaan.",
+    "legacy": "Krisis memperkeras pembelahan Eropa dan mempercepat konsolidasi blok Barat.",
+    "sources": [
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/milestones/all"
+      ]
+    ]
+  },
+  {
+    "id": "hist-vietnam",
+    "title": "Perang Vietnam",
+    "period": "1955–1975",
+    "region": "Vietnam, Laos, Kamboja",
+    "category": "Perang Dingin",
+    "wiki": "Vietnam_War",
+    "summary": "Konflik panjang yang melibatkan Vietnam Utara dan sekutunya melawan Vietnam Selatan serta dukungan besar Amerika Serikat dan negara lain.",
+    "context": "Perang berakar pada kolonialisme Prancis, pembagian Vietnam, nasionalisme, dan persaingan Perang Dingin. Dampaknya meluas ke Laos dan Kamboja serta menimbulkan penderitaan besar bagi masyarakat.",
+    "legacy": "Penyatuan Vietnam pada 1975 menjadi salah satu titik balik Perang Dingin dan memengaruhi kebijakan luar negeri AS.",
+    "sources": [
+      [
+        "U.S. Army CMH",
+        "https://history.army.mil/Research/Research-by-Conflict-and-Time-Period/"
+      ],
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/milestones/all"
+      ]
+    ]
+  },
+  {
+    "id": "hist-suez",
+    "title": "Krisis Suez",
+    "period": "1956",
+    "region": "Mesir dan Terusan Suez",
+    "category": "Perang Dingin",
+    "wiki": "Suez_Crisis",
+    "summary": "Krisis internasional setelah Presiden Mesir Gamal Abdel Nasser menasionalisasi Terusan Suez; Inggris, Prancis, dan Israel melancarkan intervensi militer.",
+    "context": "Tekanan diplomatik Amerika Serikat, Uni Soviet, dan PBB mendorong penghentian operasi dan penarikan pasukan. Krisis menunjukkan menurunnya dominasi kolonial Eropa dan meningkatnya pengaruh negara pascakolonial.",
+    "legacy": "Mesir mempertahankan kendali atas terusan; krisis mempercepat perubahan hubungan kekuatan di Timur Tengah.",
+    "sources": [
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/milestones/all"
+      ]
+    ]
+  },
+  {
+    "id": "hist-sixday",
+    "title": "Perang Enam Hari",
+    "period": "1967",
+    "region": "Timur Tengah",
+    "category": "Konflik Regional",
+    "wiki": "Six-Day_War",
+    "summary": "Perang antara Israel dan koalisi negara Arab yang mengubah peta wilayah dan politik Timur Tengah.",
+    "context": "Akar konflik mencakup ketegangan perbatasan, krisis diplomatik, mobilisasi militer, dan rivalitas regional. Setelah perang, pendudukan wilayah dan persoalan pengungsi menjadi isu jangka panjang.",
+    "legacy": "Resolusi Dewan Keamanan PBB 242 menjadi kerangka diplomatik penting, meski penyelesaian konflik tetap belum tercapai.",
+    "sources": [
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/milestones/all"
+      ],
+      [
+        "UN Security Council Resolution 242",
+        "https://digitallibrary.un.org/record/90717"
+      ]
+    ]
+  },
+  {
+    "id": "hist-yom",
+    "title": "Perang Yom Kippur",
+    "period": "1973",
+    "region": "Mesir, Suriah, Israel",
+    "category": "Konflik Regional",
+    "wiki": "Yom_Kippur_War",
+    "summary": "Perang Arab-Israel yang dimulai saat Mesir dan Suriah melancarkan serangan pada hari raya Yom Kippur.",
+    "context": "Perang memperlihatkan perubahan kemampuan militer dan dampak sistem rudal pertahanan udara terhadap operasi udara. Krisis diplomatik dan risiko eskalasi kekuatan besar kemudian mendorong upaya gencatan senjata.",
+    "legacy": "Perang menjadi latar bagi diplomasi setelahnya, termasuk perjanjian damai Mesir-Israel.",
+    "sources": [
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/milestones/all"
+      ]
+    ]
+  },
+  {
+    "id": "hist-afghanistan",
+    "title": "Perang Soviet–Afghanistan",
+    "period": "1979–1989",
+    "region": "Afghanistan",
+    "category": "Perang Dingin",
+    "wiki": "Soviet–Afghan_War",
+    "summary": "Intervensi militer Uni Soviet mendukung pemerintahan sekutunya menghadapi kelompok-kelompok perlawanan Afghanistan.",
+    "context": "Konflik melibatkan dukungan eksternal kepada berbagai pihak, pengungsian besar, dan kehancuran sosial-ekonomi. Penarikan Soviet tidak langsung mengakhiri perang saudara di Afghanistan.",
+    "legacy": "Perang memengaruhi politik Soviet, keamanan Asia Tengah, dan dinamika kelompok bersenjata transnasional pada dekade berikutnya.",
+    "sources": [
+      [
+        "Britannica – Soviet-Afghan War",
+        "https://www.britannica.com/event/Soviet-invasion-of-Afghanistan"
+      ]
+    ]
+  },
+  {
+    "id": "hist-falklands",
+    "title": "Perang Falkland/Malvinas",
+    "period": "1982",
+    "region": "Atlantik Selatan",
+    "category": "Konflik Regional",
+    "wiki": "Falklands_War",
+    "summary": "Konflik antara Argentina dan Britania Raya mengenai kedaulatan Kepulauan Falkland/Malvinas.",
+    "context": "Perang memperlihatkan pentingnya logistik jarak jauh, kekuatan laut, dan operasi udara di lingkungan maritim terpencil. Sengketa kedaulatan tetap memiliki dimensi diplomatik setelah konflik.",
+    "legacy": "Kekalahan Argentina mempercepat krisis junta militer; Inggris mempertahankan administrasi pulau dan sengketa kedaulatan berlanjut.",
+    "sources": [
+      [
+        "Imperial War Museums",
+        "https://www.iwm.org.uk/history"
+      ],
+      [
+        "Britannica",
+        "https://www.britannica.com/event/Falkland-Islands-War"
+      ]
+    ]
+  },
+  {
+    "id": "hist-gulf",
+    "title": "Perang Teluk",
+    "period": "1990–1991",
+    "region": "Kuwait dan Irak",
+    "category": "Konflik Modern",
+    "wiki": "Gulf_War",
+    "summary": "Koalisi internasional yang dipimpin Amerika Serikat mengusir pasukan Irak dari Kuwait setelah invasi Irak pada 1990.",
+    "context": "Operasi koalisi didukung mandat Dewan Keamanan PBB dan memperlihatkan penggunaan sistem pengintaian, komando gabungan, serta senjata presisi yang berkembang. Dampak politik dan kemanusiaan berlanjut setelah gencatan senjata.",
+    "legacy": "Perang mengubah keamanan Teluk, hubungan AS dengan kawasan, dan perdebatan tentang intervensi internasional.",
+    "sources": [
+      [
+        "U.S. Army CMH",
+        "https://history.army.mil/Research/Research-by-Conflict-and-Time-Period/"
+      ],
+      [
+        "UN Security Council Resolution 678",
+        "https://digitallibrary.un.org/record/102245"
+      ]
+    ]
+  },
+  {
+    "id": "hist-bosnia",
+    "title": "Perang Bosnia",
+    "period": "1992–1995",
+    "region": "Balkan",
+    "category": "Konflik Modern",
+    "wiki": "Bosnian_War",
+    "summary": "Konflik di Bosnia dan Herzegovina setelah pecahnya Yugoslavia, ditandai pengepungan, pengusiran paksa, dan kejahatan perang.",
+    "context": "Perang melibatkan kelompok etnonasionalis dan intervensi diplomatik serta militer internasional. Pengadilan internasional kemudian memeriksa kejahatan perang dan genosida, termasuk pembantaian Srebrenica.",
+    "legacy": "Perjanjian Dayton mengakhiri perang dan membentuk struktur politik Bosnia-Herzegovina pascakonflik.",
+    "sources": [
+      [
+        "ICTY / IRMCT",
+        "https://www.irmct.org/"
+      ],
+      [
+        "UN",
+        "https://www.un.org/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-iraq",
+    "title": "Perang Irak",
+    "period": "2003–2011 (pendudukan utama)",
+    "region": "Irak",
+    "category": "Konflik Modern",
+    "wiki": "Iraq_War",
+    "summary": "Invasi pimpinan Amerika Serikat dan Inggris menggulingkan pemerintahan Saddam Hussein pada 2003, diikuti pendudukan, pemberontakan, dan konflik sektarian.",
+    "context": "Perang memicu perdebatan besar mengenai dasar hukum invasi, intelijen senjata pemusnah massal, rekonstruksi negara, serta dampak terhadap warga sipil. Kekerasan dan instabilitas berlanjut dalam bentuk berbeda setelah penarikan pasukan AS.",
+    "legacy": "Perang memengaruhi keseimbangan Timur Tengah dan menjadi studi penting tentang konsekuensi pascakonflik.",
+    "sources": [
+      [
+        "Iraq Inquiry",
+        "https://www.iraqinquiry.org.uk/"
+      ],
+      [
+        "U.S. National Archives",
+        "https://www.archives.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-afghanistan2001",
+    "title": "Perang Afghanistan pasca-2001",
+    "period": "2001–2021",
+    "region": "Afghanistan",
+    "category": "Konflik Modern",
+    "wiki": "War_in_Afghanistan_(2001–2021)",
+    "summary": "Intervensi pimpinan Amerika Serikat setelah serangan 11 September 2001 menggulingkan pemerintahan Taliban, lalu berkembang menjadi perang panjang dan pembangunan negara.",
+    "context": "Konflik mencakup operasi kontraterorisme, dukungan terhadap pemerintahan Afghanistan, misi NATO, serta konflik dengan Taliban dan kelompok lain. Penarikan pasukan internasional pada 2021 diikuti kembalinya Taliban ke kekuasaan.",
+    "legacy": "Perang menunjukkan batas intervensi militer dalam membangun institusi politik yang berkelanjutan.",
+    "sources": [
+      [
+        "SIGAR",
+        "https://www.sigar.mil/"
+      ],
+      [
+        "NATO Afghanistan",
+        "https://www.nato.int/cps/en/natohq/topics_8189.htm"
+      ]
+    ]
+  },
+  {
+    "id": "hist-syria",
+    "title": "Perang Saudara Suriah",
+    "period": "2011–berlanjut dalam fase politik/transisi",
+    "region": "Suriah",
+    "category": "Konflik Modern",
+    "wiki": "Syrian_civil_war",
+    "summary": "Pemberontakan 2011 berkembang menjadi perang mult pihak yang melibatkan pemerintah Suriah, kelompok oposisi, organisasi ekstremis, dan aktor luar negeri.",
+    "context": "Konflik menghasilkan pengungsian besar dan kehancuran infrastruktur. Peta aktor dan kontrol wilayah berubah dari waktu ke waktu; ringkasan harus diberi tanggal dan tidak dianggap sebagai status tetap.",
+    "legacy": "Perang menjadi salah satu krisis kemanusiaan dan geopolitik utama abad ke-21.",
+    "sources": [
+      [
+        "UN OCHA",
+        "https://www.unocha.org/syria"
+      ],
+      [
+        "UNHCR",
+        "https://www.unhcr.org/emergencies/syria-emergency"
+      ]
+    ]
+  },
+  {
+    "id": "hist-ukraine",
+    "title": "Perang Rusia–Ukraina",
+    "period": "2014–berlanjut; invasi skala penuh sejak 2022",
+    "region": "Eropa Timur",
+    "category": "Konflik Modern",
+    "wiki": "Russo-Ukrainian_War",
+    "summary": "Konflik berakar pada 2014 dan meningkat menjadi invasi skala penuh Rusia ke Ukraina pada Februari 2022.",
+    "context": "Perang melibatkan operasi darat, udara, laut, drone, peperangan elektronik, sanksi ekonomi, bantuan luar negeri, serta perdebatan hukum internasional mengenai kedaulatan dan integritas wilayah. Klaim medan perang berubah cepat dan perlu tanggal verifikasi.",
+    "legacy": "Konflik mengubah keamanan Eropa, kebijakan energi, industri pertahanan, dan debat tentang ketahanan masyarakat.",
+    "sources": [
+      [
+        "UN OHCHR Ukraine",
+        "https://ukraine.ohchr.org/"
+      ],
+      [
+        "UNHCR Ukraine",
+        "https://www.unhcr.org/emergencies/ukraine-emergency"
+      ]
+    ]
+  },
+  {
+    "id": "hist-asean",
+    "title": "Konfrontasi Indonesia–Malaysia",
+    "period": "1963–1966",
+    "region": "Asia Tenggara",
+    "category": "Sejarah Indonesia",
+    "wiki": "Indonesia–Malaysia_confrontation",
+    "summary": "Konfrontasi politik dan militer Indonesia terhadap pembentukan Federasi Malaysia pada masa Presiden Sukarno.",
+    "context": "Konflik berlangsung dalam konteks dekolonisasi, persaingan regional, dan politik Perang Dingin. Operasi militer terbatas berlangsung di wilayah perbatasan Kalimantan dan kawasan lain.",
+    "legacy": "Perjanjian Bangkok 1966 mengakhiri konfrontasi dan membuka normalisasi hubungan bilateral.",
+    "sources": [
+      [
+        "ANRI",
+        "https://www.anri.go.id/"
+      ],
+      [
+        "Australian War Memorial",
+        "https://www.awm.gov.au/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-trikora",
+    "title": "Trikora dan kampanye Irian Barat",
+    "period": "1961–1962",
+    "region": "Indonesia dan Papua Barat",
+    "category": "Sejarah Indonesia",
+    "wiki": "Operation_Trikora",
+    "summary": "Indonesia melancarkan mobilisasi politik dan militer untuk merebut kembali Irian Barat dari administrasi Belanda.",
+    "context": "Kampanye berlangsung melalui tekanan diplomatik, mobilisasi militer, dan operasi terbatas. Persetujuan New York 1962 mengatur peralihan administrasi melalui UNTEA sebelum penentuan status politik berikutnya.",
+    "legacy": "Peristiwa ini menjadi bagian penting sejarah integrasi wilayah Indonesia dan perdebatan politik mengenai proses Penentuan Pendapat Rakyat 1969.",
+    "sources": [
+      [
+        "ANRI – Arsip Pertahanan era Sukarno",
+        "https://www.anri.go.id/"
+      ],
+      [
+        "UN Digital Library",
+        "https://digitallibrary.un.org/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-seroja",
+    "title": "Operasi Seroja dan invasi Timor Timur",
+    "period": "1975–1999 (pendudukan)",
+    "region": "Timor Timur",
+    "category": "Sejarah Indonesia",
+    "wiki": "Indonesian_invasion_of_East_Timor",
+    "summary": "Indonesia menginvasi Timor Timur pada 1975 setelah dekolonisasi Portugis dan konflik internal. Wilayah itu kemudian berada di bawah pendudukan Indonesia hingga proses referendum 1999.",
+    "context": "Sejarahnya mencakup perlawanan bersenjata, kebijakan pendudukan, pelanggaran HAM, diplomasi internasional, dan referendum yang diselenggarakan PBB pada 1999. Narasi harus memuat perspektif warga Timor Timur dan temuan dokumentasi hak asasi manusia.",
+    "legacy": "Timor-Leste merdeka dan diakui secara internasional pada 2002. Peristiwa ini tetap menjadi bagian penting kajian sejarah, hubungan bilateral, dan keadilan transisional.",
+    "sources": [
+      [
+        "UNTAET / UN",
+        "https://peacekeeping.un.org/mission/past/etimor/"
+      ],
+      [
+        "Australian War Memorial",
+        "https://www.awm.gov.au/"
+      ]
+    ]
+  },
+  {
+    "id": "hist-reformasi",
+    "title": "Reformasi TNI dan demokratisasi Indonesia",
+    "period": "1998–2004 dan sesudahnya",
+    "region": "Indonesia",
+    "category": "Sejarah Indonesia",
+    "wiki": "Reformasi_1998",
+    "summary": "Krisis 1998 membuka perubahan politik besar dan mendorong reformasi hubungan sipil-militer di Indonesia.",
+    "context": "Perubahan mencakup pemisahan Polri dari ABRI, penghapusan peran sosial-politik formal militer, perubahan undang-undang, dan penguatan supremasi sipil. Implementasi reformasi berlangsung bertahap dan terus menjadi objek evaluasi.",
+    "legacy": "Reformasi mengubah struktur pertahanan dan tata kelola demokrasi Indonesia.",
+    "sources": [
+      [
+        "ANRI",
+        "https://www.anri.go.id/"
+      ],
+      [
+        "DPR RI – UU TNI",
+        "https://www.dpr.go.id/"
+      ]
+    ]
+  }
+];
+    const BIOGRAPHY_DATABASE = [
+  {
+    "id": "bio-fdr",
+    "name": "Franklin D. Roosevelt",
+    "role": "Presiden AS dan panglima tertinggi masa Perang Dunia II",
+    "dates": "1882–1945",
+    "country": "Amerika Serikat",
+    "wiki": "Franklin_D._Roosevelt",
+    "early": "Lahir di Hyde Park, New York, dalam keluarga berada. Ia belajar di Harvard dan Columbia Law School sebelum masuk politik melalui Partai Demokrat. Pengalaman polio sejak 1921 membentuk kehidupan pribadinya, meski ia tetap tampil di ruang publik.",
+    "career": "Menjadi gubernur New York pada 1929 dan presiden pada 1933. New Deal memperluas peran pemerintah federal dalam pemulihan ekonomi. Setelah Perang Dunia II pecah, ia mengarahkan dukungan material bagi Sekutu, lalu memimpin AS memasuki perang setelah serangan Jepang ke Pearl Harbor.",
+    "history": "Roosevelt membangun hubungan kerja dengan Winston Churchill dan Joseph Stalin melalui konferensi Sekutu. Ia mendukung pembentukan organisasi internasional pascaperang, tetapi wafat sebelum perang berakhir dan sebelum PBB resmi berdiri.",
+    "legacy": "Kepemimpinannya membentuk negara kesejahteraan modern AS dan tatanan internasional pascaperang.",
+    "controversy": "Pemerintahannya juga bertanggung jawab atas Executive Order 9066 yang memungkinkan interniran warga keturunan Jepang; kebijakan ini kini diakui sebagai pelanggaran hak sipil.",
+    "sources": [
+      [
+        "FDR Presidential Library",
+        "https://www.fdrlibrary.org/"
+      ],
+      [
+        "National Archives",
+        "https://www.archives.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-churchill",
+    "name": "Winston Churchill",
+    "role": "Perdana Menteri Britania Raya dan negarawan",
+    "dates": "1874–1965",
+    "country": "Inggris",
+    "wiki": "Winston_Churchill",
+    "early": "Lahir di Blenheim Palace dan menempuh pendidikan di Harrow serta Royal Military College Sandhurst. Ia pernah menjadi perwira kavaleri, koresponden perang, dan anggota parlemen.",
+    "career": "Karier politiknya mencakup jabatan di kabinet, Admiralty, dan pemerintahan. Ia menjadi perdana menteri pada Mei 1940 ketika Inggris menghadapi ancaman invasi Jerman. Pidato dan diplomasi perang membantu mempertahankan dukungan publik serta hubungan dengan AS dan Uni Soviet.",
+    "history": "Churchill berperan dalam strategi koalisi Sekutu, konferensi perang, dan perencanaan tatanan Eropa pascaperang. Ia kalah dalam pemilu 1945, kembali menjadi PM pada 1951, lalu mengundurkan diri pada 1955.",
+    "legacy": "Dikenang sebagai pemimpin perang dan orator berpengaruh, serta penulis sejarah yang menerima Nobel Sastra 1953.",
+    "controversy": "Warisan Churchill juga diperdebatkan terkait imperialisme, kebijakan kolonial, dan keputusan pemerintahannya dalam krisis Bengal 1943.",
+    "sources": [
+      [
+        "UK Parliament – Churchill",
+        "https://www.parliament.uk/about/living-heritage/transformingsociety/private-lives/yourcountry/collections/churchill/"
+      ],
+      [
+        "International Churchill Society",
+        "https://winstonchurchill.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-stalin",
+    "name": "Joseph Stalin",
+    "role": "Pemimpin Uni Soviet",
+    "dates": "1878–1953",
+    "country": "Uni Soviet",
+    "wiki": "Joseph_Stalin",
+    "early": "Lahir dengan nama Ioseb Jughashvili di Gori, Georgia. Ia belajar di seminari Tiflis sebelum terlibat dalam gerakan revolusioner Bolshevik dan aktivitas bawah tanah melawan Kekaisaran Rusia.",
+    "career": "Setelah Revolusi 1917, Stalin naik melalui struktur Partai Komunis dan menjadi Sekretaris Jenderal pada 1922. Ia mengonsolidasikan kekuasaan, menjalankan industrialisasi paksa dan kolektivisasi pertanian, serta membangun negara totaliter.",
+    "history": "Saat Jerman menginvasi Uni Soviet pada 1941, Stalin menjadi pemimpin tertinggi perang Soviet. Kemenangan Tentara Merah berperan besar dalam kekalahan Nazi, namun perang disertai represi, deportasi, dan kontrol politik yang keras.",
+    "legacy": "Uni Soviet muncul sebagai adidaya setelah 1945 dan menjadi pusat blok Timur.",
+    "controversy": "Pemerintahannya bertanggung jawab atas pembersihan politik, kamp kerja paksa, kelaparan terkait kebijakan negara, deportasi, dan pembunuhan massal. Kemenangan perang tidak menghapus tanggung jawab atas represi tersebut.",
+    "sources": [
+      [
+        "Wilson Center Digital Archive",
+        "https://digitalarchive.wilsoncenter.org/"
+      ],
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Joseph-Stalin"
+      ]
+    ]
+  },
+  {
+    "id": "bio-hitler",
+    "name": "Adolf Hitler",
+    "role": "Diktator Jerman Nazi",
+    "dates": "1889–1945",
+    "country": "Jerman",
+    "wiki": "Adolf_Hitler",
+    "early": "Lahir di Braunau am Inn, Austria-Hongaria. Setelah gagal masuk akademi seni Wina, ia hidup dalam kemiskinan sebelum bertugas sebagai prajurit Jerman pada Perang Dunia I.",
+    "career": "Ia bergabung dengan Partai Nazi, menjadi kanselir Jerman pada 1933, lalu menghancurkan demokrasi dan membangun kediktatoran. Rezimnya mempersenjatai kembali Jerman, melakukan ekspansi wilayah, dan memicu perang di Eropa pada 1939.",
+    "history": "Hitler memimpin rezim yang melancarkan Perang Dunia II dan Holocaust, genosida terhadap orang Yahudi Eropa serta penganiayaan sistematis terhadap kelompok lain. Kekalahan militer Jerman pada 1945 mengakhiri rezimnya.",
+    "legacy": "Namanya menjadi simbol kediktatoran totaliter, rasisme negara, perang agresi, dan genosida.",
+    "controversy": "Hitler dan rezim Nazi memikul tanggung jawab utama atas Holocaust, agresi militer, dan kejahatan kemanusiaan berskala besar.",
+    "sources": [
+      [
+        "USHMM – Holocaust Encyclopedia",
+        "https://encyclopedia.ushmm.org/"
+      ],
+      [
+        "German Historical Museum",
+        "https://www.dhm.de/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-tojo",
+    "name": "Hideki Tojo",
+    "role": "Jenderal Angkatan Darat Kekaisaran Jepang dan perdana menteri",
+    "dates": "1884–1948",
+    "country": "Jepang",
+    "wiki": "Hideki_Tojo",
+    "early": "Lahir di Tokyo dalam keluarga militer. Ia lulus dari Akademi Angkatan Darat Kekaisaran Jepang dan kemudian menempuh pendidikan staf.",
+    "career": "Tojo menempati berbagai jabatan staf dan komando, termasuk di Manchuria, lalu menjadi Menteri Perang dan perdana menteri pada 1941. Ia merupakan salah satu tokoh utama dalam pemerintahan perang Jepang saat konflik Asia-Pasifik meluas.",
+    "history": "Pemerintahannya memimpin Jepang pada fase awal perang dengan Amerika Serikat dan Sekutu. Ia mengundurkan diri pada 1944 setelah kemunduran militer Jepang. Setelah perang, ia diadili oleh Pengadilan Militer Internasional untuk Timur Jauh.",
+    "legacy": "Kasusnya menjadi bagian penting sejarah pertanggungjawaban kepemimpinan politik dan militer pada masa perang.",
+    "controversy": "Tojo dinyatakan bersalah atas kejahatan perang dan dieksekusi pada 1948. Kajian sejarah juga menempatkannya dalam konteks struktur kolektif pemerintahan militer Jepang.",
+    "sources": [
+      [
+        "National Diet Library Japan",
+        "https://www.ndl.go.jp/"
+      ],
+      [
+        "IMTFE records",
+        "https://www.loc.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-mussolini",
+    "name": "Benito Mussolini",
+    "role": "Diktator Italia Fasis",
+    "dates": "1883–1945",
+    "country": "Italia",
+    "wiki": "Benito_Mussolini",
+    "early": "Lahir di Predappio dan bekerja sebagai guru serta jurnalis sebelum menjadi aktivis sosialis. Setelah Perang Dunia I, ia mendirikan gerakan Fasis yang menggabungkan nasionalisme ekstrem dan kekerasan politik.",
+    "career": "Mussolini menjadi perdana menteri pada 1922 dan membangun kediktatoran. Ia menginvasi Ethiopia, mendukung Franco dalam Perang Saudara Spanyol, dan bersekutu dengan Hitler.",
+    "history": "Italia memasuki Perang Dunia II pada 1940. Kegagalan perang melemahkan rezimnya; ia dijatuhkan pada 1943, kemudian memimpin Republik Sosial Italia yang bergantung pada Jerman hingga ditangkap dan dibunuh pada 1945.",
+    "legacy": "Fasisme Italia menjadi salah satu model rezim otoriter abad ke-20.",
+    "controversy": "Pemerintahannya melakukan agresi kolonial, represi politik, dan kebijakan rasial; ia juga bertanggung jawab atas aliansi dengan Nazi Jerman.",
+    "sources": [
+      [
+        "Britannica – Mussolini",
+        "https://www.britannica.com/biography/Benito-Mussolini"
+      ]
+    ]
+  },
+  {
+    "id": "bio-trump",
+    "name": "Donald Trump",
+    "role": "Presiden Amerika Serikat",
+    "dates": "1946–",
+    "country": "Amerika Serikat",
+    "wiki": "Donald_Trump",
+    "early": "Lahir di Queens, New York. Ia belajar di Fordham University dan University of Pennsylvania sebelum bekerja di bisnis properti keluarga dan menjadi tokoh media.",
+    "career": "Trump menjadi presiden AS ke-45 pada 2017 dan ke-47 pada 2025. Kebijakan pertahanan dan luar negerinya menekankan pembagian beban sekutu, persaingan strategis dengan Tiongkok, serta penggunaan kekuatan ekonomi dan diplomasi transaksional.",
+    "history": "Sebagai presiden, ia menjabat panglima tertinggi angkatan bersenjata. Kebijakan dan keputusan militernya dinilai melalui dokumen resmi, proses kongres, serta hasil kebijakan yang terus berkembang.",
+    "legacy": "Kepresidenannya berpengaruh pada debat tentang NATO, Indo-Pasifik, perdagangan, dan penggunaan kekuatan AS.",
+    "controversy": "Ia merupakan tokoh politik yang sangat kontroversial; evaluasi kebijakan harus memisahkan pernyataan kampanye, keputusan resmi, dan dampak yang terukur.",
+    "sources": [
+      [
+        "The White House – Biography",
+        "https://www.whitehouse.gov/administration/"
+      ],
+      [
+        "U.S. Congress",
+        "https://www.congress.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-putin",
+    "name": "Vladimir Putin",
+    "role": "Presiden Federasi Rusia",
+    "dates": "1952–",
+    "country": "Rusia",
+    "wiki": "Vladimir_Putin",
+    "early": "Lahir di Leningrad dan belajar hukum di Universitas Negeri Leningrad. Ia bertugas di KGB sebelum kembali ke politik lokal setelah pembubaran Uni Soviet.",
+    "career": "Putin bekerja dalam pemerintahan kota St. Petersburg dan pemerintahan federal Rusia. Ia menjadi presiden pada 2000, kemudian kembali menjabat setelah periode sebagai perdana menteri. Pemerintahannya memusatkan kekuasaan eksekutif dan memperkuat peran negara dalam politik serta keamanan.",
+    "history": "Kepemimpinannya mencakup perang Chechnya, konflik Georgia 2008, aneksasi Krimea 2014, dan invasi skala penuh ke Ukraina pada 2022.",
+    "legacy": "Putin membentuk ulang negara Rusia pasca-Soviet dan hubungan Rusia dengan Eropa serta AS.",
+    "controversy": "Pemerintahannya dikritik atas pembatasan oposisi dan media, pelanggaran HAM, serta agresi terhadap Ukraina; penilaian hukum internasional atas tindakan tertentu harus dirujuk pada lembaga terkait.",
+    "sources": [
+      [
+        "Kremlin – President",
+        "http://en.kremlin.ru/"
+      ],
+      [
+        "UN General Assembly",
+        "https://www.un.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-xi",
+    "name": "Xi Jinping",
+    "role": "Presiden Tiongkok dan Ketua Komisi Militer Pusat",
+    "dates": "1953–",
+    "country": "Tiongkok",
+    "wiki": "Xi_Jinping",
+    "early": "Lahir di Beijing dan merupakan putra Xi Zhongxun, salah satu tokoh Partai Komunis Tiongkok. Masa mudanya mencakup pengiriman ke pedesaan selama Revolusi Kebudayaan. Ia belajar teknik kimia dan kemudian administrasi pemerintahan.",
+    "career": "Xi bergabung dengan Partai Komunis dan meniti karier di sejumlah provinsi, termasuk Fujian, Zhejiang, dan Shanghai. Ia menjadi Sekretaris Jenderal Partai pada 2012, presiden pada 2013, serta memimpin Komisi Militer Pusat.",
+    "history": "Di bawah kepemimpinannya, PLA menjalani reformasi organisasi, modernisasi teknologi, dan peningkatan kemampuan gabungan. Kebijakan luar negeri Tiongkok juga menjadi lebih tegas di sejumlah isu regional.",
+    "legacy": "Xi menjadi tokoh sentral dalam transformasi politik dan militer Tiongkok kontemporer.",
+    "controversy": "Kajian atas masa pemerintahannya membahas konsentrasi kekuasaan, kebijakan Xinjiang dan Hong Kong, serta ketegangan di Laut China Selatan dan Selat Taiwan.",
+    "sources": [
+      [
+        "State Council of China",
+        "https://english.www.gov.cn/"
+      ],
+      [
+        "U.S. DoD China Military Power Report",
+        "https://www.defense.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-prabowo",
+    "name": "Prabowo Subianto",
+    "role": "Presiden Republik Indonesia; mantan perwira TNI dan Menteri Pertahanan",
+    "dates": "1951–",
+    "country": "Indonesia",
+    "wiki": "Prabowo_Subianto",
+    "early": "Lahir di Jakarta dalam keluarga ekonom dan politisi. Ia menempuh pendidikan militer di Akademi Angkatan Bersenjata Republik Indonesia dan memasuki karier TNI Angkatan Darat.",
+    "career": "Prabowo bertugas di satuan khusus dan sejumlah posisi komando. Setelah meninggalkan dinas militer pada 1998, ia berkarier di dunia usaha dan politik. Ia mendirikan Partai Gerindra, beberapa kali mengikuti pemilihan presiden, lalu menjabat Menteri Pertahanan 2019–2024 dan Presiden RI sejak 2024.",
+    "history": "Sebagai Menteri Pertahanan, ia mengawasi kebijakan pengadaan dan modernisasi pertahanan. Sebagai presiden, ia menjadi pemegang kewenangan tertinggi pemerintahan dan panglima tertinggi sesuai konstitusi.",
+    "legacy": "Kariernya mencakup peralihan dari militer ke politik elektoral dan kepemimpinan nasional.",
+    "controversy": "Riwayat dinasnya pada era Orde Baru menjadi bahan perdebatan publik dan pembahasan lembaga HAM. Profil ini memisahkan jabatan resmi, catatan sejarah, dan penilaian politik.",
+    "sources": [
+      [
+        "Presiden RI",
+        "https://www.presidenri.go.id/"
+      ],
+      [
+        "Kementerian Pertahanan RI",
+        "https://www.kemhan.go.id/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-starmer",
+    "name": "Keir Starmer",
+    "role": "Perdana Menteri Britania Raya",
+    "dates": "1962–",
+    "country": "Inggris",
+    "wiki": "Keir_Starmer",
+    "early": "Lahir di London dan dibesarkan di Surrey. Ia belajar hukum di University of Leeds dan Oxford, lalu berkarier sebagai barrister dengan fokus pada hukum pidana dan hak asasi manusia.",
+    "career": "Starmer menjadi Director of Public Prosecutions pada 2008–2013, anggota parlemen pada 2015, pemimpin Partai Buruh pada 2020, dan perdana menteri pada 2024.",
+    "history": "Sebagai kepala pemerintahan, ia bertanggung jawab atas kebijakan pertahanan Inggris, NATO, AUKUS, dan hubungan keamanan Eropa.",
+    "legacy": "Kariernya memperlihatkan transisi dari profesi hukum ke kepemimpinan partai dan pemerintahan.",
+    "controversy": "Kebijakan pertahanan pemerintahannya perlu dievaluasi berdasarkan keputusan anggaran, strategi resmi, dan pelaksanaan, bukan hanya pernyataan politik.",
+    "sources": [
+      [
+        "UK Government",
+        "https://www.gov.uk/government/people/keir-starmer"
+      ]
+    ]
+  },
+  {
+    "id": "bio-macron",
+    "name": "Emmanuel Macron",
+    "role": "Presiden Prancis",
+    "dates": "1977–",
+    "country": "Prancis",
+    "wiki": "Emmanuel_Macron",
+    "early": "Lahir di Amiens dan menempuh pendidikan filsafat, administrasi publik, serta keuangan. Ia lulus dari ENA dan bekerja sebagai inspektur keuangan serta bankir investasi.",
+    "career": "Macron menjadi wakil sekretaris jenderal kepresidenan dan Menteri Ekonomi sebelum mendirikan gerakan En Marche. Ia terpilih sebagai presiden pada 2017 dan kembali terpilih pada 2022.",
+    "history": "Sebagai presiden, ia memimpin kebijakan pertahanan Prancis yang mencakup pencegahan nuklir, industri pertahanan nasional, operasi luar negeri, dan gagasan otonomi strategis Eropa.",
+    "legacy": "Macron mendorong debat tentang kemandirian strategis Eropa dan peran Prancis di Uni Eropa serta NATO.",
+    "controversy": "Kebijakan domestik dan luar negerinya menuai perdebatan; catatan ini menyoroti peran konstitusionalnya, bukan penilaian partisan.",
+    "sources": [
+      [
+        "Élysée Palace",
+        "https://www.elysee.fr/en/emmanuel-macron"
+      ]
+    ]
+  },
+  {
+    "id": "bio-jfk",
+    "name": "John F. Kennedy",
+    "role": "Presiden AS ke-35",
+    "dates": "1917–1963",
+    "country": "Amerika Serikat",
+    "wiki": "John_F._Kennedy",
+    "early": "Lahir di Brookline, Massachusetts, dalam keluarga Kennedy. Ia belajar di Harvard dan bertugas di Angkatan Laut AS pada Perang Dunia II; pengalaman komando kapal PT-109 menjadi bagian terkenal biografinya.",
+    "career": "Kennedy menjadi anggota Kongres, senator, lalu presiden pada 1961. Pemerintahannya menghadapi invasi Teluk Babi, Krisis Berlin, Krisis Rudal Kuba, dan eskalasi keterlibatan AS di Vietnam.",
+    "history": "Dalam Krisis Rudal Kuba, Kennedy memilih karantina laut dan negosiasi yang membantu mengakhiri konfrontasi nuklir. Pemerintahannya juga mendukung program luar angkasa Apollo.",
+    "legacy": "Kepresidenannya menjadi salah satu periode paling dikenang dalam sejarah Perang Dingin.",
+    "controversy": "Keputusan terkait Vietnam, operasi rahasia, dan kebijakan hak sipil perlu dinilai dengan konteks dokumen sejarah dan dampak jangka panjang.",
+    "sources": [
+      [
+        "JFK Presidential Library",
+        "https://www.jfklibrary.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-khrushchev",
+    "name": "Nikita Khrushchev",
+    "role": "Pemimpin Uni Soviet",
+    "dates": "1894–1971",
+    "country": "Uni Soviet",
+    "wiki": "Nikita_Khrushchev",
+    "early": "Lahir dalam keluarga petani di Kursk dan bekerja sebagai buruh sebelum Revolusi Rusia. Ia bergabung dengan Partai Bolshevik dan naik melalui organisasi partai di Ukraina dan Moskwa.",
+    "career": "Setelah Stalin wafat, Khrushchev menjadi pemimpin utama Uni Soviet. Ia memulai de-Stalinisasi, mendorong program industri dan ruang angkasa, serta bersaing dengan AS dalam Perang Dingin.",
+    "history": "Kepemimpinannya mencakup Krisis Berlin dan Krisis Rudal Kuba. Ia digulingkan oleh kolega partai pada 1964.",
+    "legacy": "Era Khrushchev mengubah politik Soviet pasca-Stalin dan menjadi fase penting perlombaan antariksa.",
+    "controversy": "De-Stalinisasi terbatas dan kebijakan luar negeri yang berisiko tinggi menunjukkan kontradiksi reformasi dan kompetisi adidaya.",
+    "sources": [
+      [
+        "Wilson Center Digital Archive",
+        "https://digitalarchive.wilsoncenter.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-reagan",
+    "name": "Ronald Reagan",
+    "role": "Presiden AS ke-40",
+    "dates": "1911–2004",
+    "country": "Amerika Serikat",
+    "wiki": "Ronald_Reagan",
+    "early": "Lahir di Illinois, bekerja sebagai penyiar radio, aktor film, dan pemimpin serikat aktor sebelum memasuki politik.",
+    "career": "Reagan menjadi gubernur California lalu presiden pada 1981. Pemerintahannya meningkatkan belanja pertahanan, mendukung program Strategic Defense Initiative, dan bernegosiasi dengan Mikhail Gorbachev mengenai pengendalian senjata nuklir.",
+    "history": "Hubungan Reagan–Gorbachev menghasilkan perjanjian INF 1987 yang menghapus satu kategori rudal darat jarak menengah. Peran kebijakan AS dalam konflik regional juga menjadi bagian penting sejarah pemerintahannya.",
+    "legacy": "Reagan dikenang sebagai tokoh penting fase akhir Perang Dingin.",
+    "controversy": "Dampak kebijakan ekonominya, dukungan terhadap kelompok bersenjata di luar negeri, dan respons terhadap krisis AIDS tetap diperdebatkan.",
+    "sources": [
+      [
+        "Ronald Reagan Presidential Library",
+        "https://www.reaganlibrary.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-gorbachev",
+    "name": "Mikhail Gorbachev",
+    "role": "Sekretaris Jenderal terakhir Partai Komunis Uni Soviet",
+    "dates": "1931–2022",
+    "country": "Uni Soviet",
+    "wiki": "Mikhail_Gorbachev",
+    "early": "Lahir di Privolnoye dalam keluarga petani. Ia belajar hukum di Universitas Negeri Moskwa dan bergabung dengan Partai Komunis, lalu membangun karier politik di Stavropol.",
+    "career": "Gorbachev menjadi Sekretaris Jenderal pada 1985. Ia memperkenalkan glasnost dan perestroika, membatasi konfrontasi dengan Barat, serta mengurangi kontrol Soviet atas negara-negara Eropa Timur.",
+    "history": "Reformasinya membantu mengakhiri Perang Dingin secara damai, tetapi juga mempercepat krisis politik dan ekonomi yang berujung pada bubarnya Uni Soviet pada 1991.",
+    "legacy": "Gorbachev menerima Nobel Perdamaian 1990 dan dikenang sebagai tokoh transformasi geopolitik abad ke-20.",
+    "controversy": "Penilaian di Rusia dan negara bekas Soviet beragam, terutama terkait konsekuensi ekonomi dan disintegrasi negara.",
+    "sources": [
+      [
+        "Nobel Prize",
+        "https://www.nobelprize.org/prizes/peace/1990/gorbachev/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-eisenhower",
+    "name": "Dwight D. Eisenhower",
+    "role": "Jenderal AS dan Presiden ke-34",
+    "dates": "1890–1969",
+    "country": "Amerika Serikat",
+    "wiki": "Dwight_D._Eisenhower",
+    "early": "Lahir di Texas dan dibesarkan di Kansas. Ia lulus dari United States Military Academy di West Point pada 1915.",
+    "career": "Eisenhower meniti karier staf dan perencanaan. Pada Perang Dunia II ia menjadi Supreme Allied Commander di Eropa, mengoordinasikan pasukan multinasional dalam kampanye pembebasan Eropa Barat. Setelah perang ia memimpin NATO sebelum terpilih menjadi presiden pada 1952.",
+    "history": "Sebagai panglima Sekutu, ia mengelola koalisi dengan kepentingan dan bahasa berbeda. Sebagai presiden, ia mengakhiri Perang Korea melalui gencatan senjata dan mengembangkan strategi pertahanan era nuklir.",
+    "legacy": "Dikenang sebagai pemimpin koalisi yang menekankan koordinasi, logistik, dan kepemimpinan institusional.",
+    "controversy": "Kebijakan Perang Dingin dan intervensi rahasia AS pada masa pemerintahannya juga menjadi bahan kajian kritis.",
+    "sources": [
+      [
+        "Eisenhower Presidential Library",
+        "https://www.eisenhowerlibrary.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-patton",
+    "name": "George S. Patton",
+    "role": "Jenderal Angkatan Darat AS",
+    "dates": "1885–1945",
+    "country": "Amerika Serikat",
+    "wiki": "George_S._Patton",
+    "early": "Lahir di California dalam keluarga dengan tradisi militer. Ia belajar di Virginia Military Institute dan West Point, lalu berkompetisi dalam pentathlon Olimpiade 1912.",
+    "career": "Patton bertugas dalam ekspedisi Meksiko, Perang Dunia I, dan menjadi pendukung awal pengembangan pasukan lapis baja AS. Pada Perang Dunia II ia memimpin unit di Afrika Utara, Sisilia, dan Eropa Barat.",
+    "history": "Kepemimpinannya dikenal agresif dan menuntut tempo operasi tinggi, tetapi keberhasilan pasukannya bergantung pula pada logistik, perencanaan gabungan, dan dukungan Sekutu.",
+    "legacy": "Patton menjadi salah satu komandan AS paling dikenal pada Perang Dunia II.",
+    "controversy": "Ucapan dan tindakan publiknya menimbulkan kontroversi, termasuk insiden menampar prajurit yang mengalami gangguan psikologis serta pandangannya tentang politik pascaperang.",
+    "sources": [
+      [
+        "U.S. Army Center of Military History",
+        "https://history.army.mil/Research/Research-by-Conflict-and-Time-Period/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-audie",
+    "name": "Audie Murphy",
+    "role": "Prajurit AS dan aktor; penerima Medal of Honor",
+    "dates": "1925–1971",
+    "country": "Amerika Serikat",
+    "wiki": "Audie_Murphy",
+    "early": "Lahir di Texas dalam keluarga petani miskin. Ia mendaftar militer setelah berbohong tentang usianya untuk dapat bergabung ketika Amerika Serikat memasuki Perang Dunia II.",
+    "career": "Murphy bertugas di Eropa dan menerima berbagai penghargaan atas keberanian. Setelah perang ia menjadi aktor film dan menulis memoar yang kemudian diadaptasi menjadi film To Hell and Back.",
+    "history": "Pengalamannya memperlihatkan perjalanan seorang prajurit infanteri dari medan perang ke kehidupan sipil. Ia juga berbicara tentang trauma perang dan gangguan stres pascatrauma.",
+    "legacy": "Murphy menjadi salah satu prajurit AS paling dihormati dan figur publik veteran.",
+    "controversy": "Kisah populer tentangnya kadang disederhanakan; penilaian historis sebaiknya merujuk catatan militer dan sumber arsip.",
+    "sources": [
+      [
+        "U.S. Army – Audie Murphy",
+        "https://www.army.mil/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-montgomery",
+    "name": "Bernard Montgomery",
+    "role": "Field Marshal Britania Raya",
+    "dates": "1887–1976",
+    "country": "Inggris",
+    "wiki": "Bernard_Montgomery",
+    "early": "Lahir di London dan dididik di St Paul’s School serta Royal Military College Sandhurst. Ia bertugas pada Perang Dunia I dan terluka dalam pertempuran.",
+    "career": "Montgomery menjadi komandan Angkatan Darat Kedelapan di Afrika Utara pada 1942 dan kemudian memimpin pasukan darat Sekutu dalam kampanye Eropa Barat. Setelah perang ia menjadi kepala Imperial General Staff dan wakil panglima NATO.",
+    "history": "Ia menekankan persiapan, konsentrasi kekuatan, dan moral pasukan. Hubungannya dengan komandan Sekutu lain, termasuk Eisenhower dan Patton, kadang tegang.",
+    "legacy": "Montgomery menjadi salah satu komandan utama Inggris pada Perang Dunia II.",
+    "controversy": "Sejumlah keputusan kampanyenya, terutama operasi Market Garden, tetap menjadi perdebatan dalam historiografi militer.",
+    "sources": [
+      [
+        "Imperial War Museums",
+        "https://www.iwm.org.uk/history"
+      ]
+    ]
+  },
+  {
+    "id": "bio-zhukov",
+    "name": "Georgy Zhukov",
+    "role": "Marsekal Uni Soviet",
+    "dates": "1896–1974",
+    "country": "Uni Soviet",
+    "wiki": "Georgy_Zhukov",
+    "early": "Lahir dari keluarga petani di Kaluga dan bekerja sebagai pembuat bulu sebelum wajib militer. Ia bertugas dalam Perang Dunia I dan bergabung dengan Tentara Merah setelah Revolusi.",
+    "career": "Zhukov naik melalui karier komando dan dikenal dalam pertempuran Khalkhin Gol melawan Jepang pada 1939. Pada Perang Dunia II ia memegang peran senior dalam pertahanan Moskwa, operasi di Front Timur, dan perebutan Berlin.",
+    "history": "Setelah perang ia sempat menjadi kepala staf umum dan menteri pertahanan, tetapi juga mengalami pergantian politik di bawah Stalin dan Khrushchev.",
+    "legacy": "Zhukov dikenang sebagai salah satu komandan paling berpengaruh dalam kemenangan Soviet atas Nazi Jerman.",
+    "controversy": "Keberhasilan militer Soviet dibayar dengan kerugian manusia sangat besar; peran Zhukov harus dipahami dalam sistem komando Stalin yang keras.",
+    "sources": [
+      [
+        "Britannica – Georgy Zhukov",
+        "https://www.britannica.com/biography/Georgy-Zhukov"
+      ]
+    ]
+  },
+  {
+    "id": "bio-pavlichenko",
+    "name": "Lyudmila Pavlichenko",
+    "role": "Penembak jitu Tentara Merah dan perwira Soviet",
+    "dates": "1916–1974",
+    "country": "Uni Soviet",
+    "wiki": "Lyudmila_Pavlichenko",
+    "early": "Lahir di Bila Tserkva, Ukraina. Ia pindah ke Kyiv dan belajar sejarah di Universitas Kyiv sebelum invasi Jerman ke Uni Soviet.",
+    "career": "Pavlichenko bergabung dengan Tentara Merah pada 1941 dan bertugas dalam pertahanan Odesa serta Sevastopol. Setelah terluka, ia melakukan perjalanan diplomatik ke Amerika Serikat dan Kanada untuk menggalang dukungan bagi Sekutu.",
+    "history": "Kehidupannya menunjukkan peran perempuan Soviet dalam perang, baik di garis depan maupun diplomasi publik.",
+    "legacy": "Ia menjadi simbol partisipasi perempuan dalam militer Soviet dan salah satu veteran perempuan paling dikenal pada Perang Dunia II.",
+    "controversy": "Catatan angka keberhasilan tempurnya sering dikutip dalam sumber populer; angka tersebut sebaiknya dipahami sebagai catatan militer yang perlu dibandingkan sumber arsip.",
+    "sources": [
+      [
+        "National WWII Museum",
+        "https://www.nationalww2museum.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-rommel",
+    "name": "Erwin Rommel",
+    "role": "Field Marshal Jerman",
+    "dates": "1891–1944",
+    "country": "Jerman",
+    "wiki": "Erwin_Rommel",
+    "early": "Lahir di Heidenheim, Württemberg. Ia bergabung dengan Angkatan Darat Württemberg dan bertugas pada Perang Dunia I, menerima penghargaan atas kepemimpinan infanteri.",
+    "career": "Rommel memimpin unit lapis baja pada invasi Prancis 1940 dan kemudian Deutsches Afrikakorps di Afrika Utara. Ia dikenal karena mobilitas operasi dan kepemimpinan di garis depan.",
+    "history": "Rommel terlibat dalam struktur perang Nazi sebagai komandan senior. Setelah plot 20 Juli 1944, rezim Hitler memaksanya bunuh diri karena dugaan keterkaitan politik dengan oposisi.",
+    "legacy": "Rommel menjadi figur yang sering dikaji dalam sejarah komando lapis baja dan propaganda perang.",
+    "controversy": "Mitos pascaperang tentang “Rommel yang bersih” telah dikoreksi oleh sejarawan; ia tetap bagian dari mesin perang Nazi dan tidak boleh dilepaskan dari konteks rezim.",
+    "sources": [
+      [
+        "German Historical Institute",
+        "https://www.ghil.ac.uk/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-hartmann",
+    "name": "Erich Hartmann",
+    "role": "Pilot tempur Luftwaffe",
+    "dates": "1922–1993",
+    "country": "Jerman",
+    "wiki": "Erich_Hartmann",
+    "early": "Lahir di Weissach dan tumbuh dalam keluarga yang tertarik pada penerbangan. Ia memulai pelatihan terbang sebelum Perang Dunia II dan bergabung dengan Luftwaffe.",
+    "career": "Hartmann bertugas di Front Timur dan menjadi pilot tempur dengan klaim kemenangan udara tertinggi yang dicatat Luftwaffe. Setelah perang ia menjadi tawanan Soviet selama sekitar satu dekade, lalu kembali ke Jerman Barat dan bertugas di Bundesluftwaffe.",
+    "history": "Kariernya mencakup dua angkatan udara Jerman yang berbeda dan perubahan politik dari Nazi ke Republik Federal.",
+    "legacy": "Kisahnya menjadi bahan kajian tentang budaya penerbangan tempur, pencatatan klaim, dan propaganda.",
+    "controversy": "Angka kemenangan udara dari masa perang merupakan klaim historis yang tidak selalu dapat diverifikasi satu per satu dan tidak setara dengan konfirmasi independen modern.",
+    "sources": [
+      [
+        "Bundeswehr",
+        "https://www.bundeswehr.de/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-yamamoto",
+    "name": "Isoroku Yamamoto",
+    "role": "Laksamana Armada Kekaisaran Jepang",
+    "dates": "1884–1943",
+    "country": "Jepang",
+    "wiki": "Isoroku_Yamamoto",
+    "early": "Lahir di Nagaoka dengan nama Takano Isoroku. Ia lulus dari Akademi Angkatan Laut Jepang dan terluka dalam Perang Rusia–Jepang. Ia kemudian belajar di Harvard dan bertugas sebagai atase angkatan laut di Amerika Serikat.",
+    "career": "Yamamoto memimpin armada gabungan Jepang dan mendorong pengembangan penerbangan kapal induk. Ia menjadi tokoh utama perencanaan perang laut Jepang pada fase awal Perang Pasifik.",
+    "history": "Yamamoto tewas ketika pesawat yang ditumpanginya ditembak jatuh pada 1943. Kematian dan strategi yang diasosiasikan dengannya menjadi bagian penting sejarah perang laut Pasifik.",
+    "legacy": "Ia dikenang sebagai perencana angkatan laut yang memahami kekuatan penerbangan kapal induk dan industri AS.",
+    "controversy": "Yamamoto tetap merupakan komandan dari negara agresor yang melakukan ekspansi imperialis dan perang di Asia-Pasifik.",
+    "sources": [
+      [
+        "U.S. Naval History and Heritage Command",
+        "https://www.history.navy.mil/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-penkovsky",
+    "name": "Oleg Penkovsky",
+    "role": "Perwira intelijen militer Soviet dan sumber intelijen Barat",
+    "dates": "1919–1963",
+    "country": "Uni Soviet",
+    "wiki": "Oleg_Penkovsky",
+    "early": "Lahir di Vladikavkaz dan menempuh karier militer setelah pendidikan artileri. Ia menjadi perwira di Direktorat Intelijen Utama Soviet (GRU).",
+    "career": "Penkovsky menghubungi intelijen Inggris dan Amerika pada awal 1960-an dan memberikan informasi tentang kemampuan serta prosedur Soviet. Informasinya menjadi salah satu sumber yang dipertimbangkan selama Krisis Rudal Kuba.",
+    "history": "Ia ditangkap otoritas Soviet pada 1962 dan kemudian diadili serta dieksekusi. Detail operasi intelijen tetap menjadi bahan kajian dan sebagian sumbernya berasal dari dokumen yang diperdebatkan.",
+    "legacy": "Kasusnya menjadi contoh penting intelijen manusia pada masa Perang Dingin.",
+    "controversy": "Narasi tentang kontribusinya perlu memisahkan dokumen yang terverifikasi dari klaim memoir dan rekonstruksi intelijen.",
+    "sources": [
+      [
+        "Wilson Center Digital Archive",
+        "https://digitalarchive.wilsoncenter.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-philby",
+    "name": "Kim Philby",
+    "role": "Perwira MI6 yang menjadi agen Soviet",
+    "dates": "1912–1988",
+    "country": "Inggris / Uni Soviet",
+    "wiki": "Kim_Philby",
+    "early": "Lahir di Ambala, India Britania, dalam keluarga kolonial. Ia belajar di Cambridge dan terpengaruh politik kiri pada masa krisis Eropa 1930-an.",
+    "career": "Philby direkrut jaringan intelijen Soviet dan kemudian bekerja dalam layanan diplomatik serta MI6. Ia menduduki posisi penting dalam kontraintelijen Inggris dan membocorkan informasi kepada Moskwa selama bertahun-tahun.",
+    "history": "Setelah kecurigaan meningkat, Philby melarikan diri ke Uni Soviet pada 1963. Ia hidup di Moskwa hingga wafat.",
+    "legacy": "Kasus Philby mengguncang kepercayaan antara badan intelijen Barat dan menjadi salah satu kasus penetrasi paling terkenal pada Perang Dingin.",
+    "controversy": "Ia mengkhianati kepercayaan dan membahayakan jaringan intelijen; penilaian rinci masih diteliti berdasarkan arsip Inggris dan Soviet.",
+    "sources": [
+      [
+        "MI5 – The Cambridge Spies",
+        "https://www.mi5.gov.uk/history/the-cambridge-spies"
+      ]
+    ]
+  },
+  {
+    "id": "bio-cohen",
+    "name": "Eli Cohen",
+    "role": "Agen intelijen Israel di Suriah",
+    "dates": "1924–1965",
+    "country": "Israel",
+    "wiki": "Eli_Cohen",
+    "early": "Lahir di Alexandria, Mesir, dari keluarga Yahudi Suriah. Ia belajar teknik dan terlibat dalam komunitas Yahudi setempat sebelum pindah ke Israel.",
+    "career": "Cohen direkrut Mossad dan menjalani pelatihan intelijen. Dengan identitas samaran, ia membangun jaringan sosial di Suriah dan mengirim informasi kepada Israel pada awal 1960-an.",
+    "history": "Ia terungkap, ditangkap, diadili, dan dieksekusi di Damaskus pada 1965. Arsip publik tentang operasi dan dampak intelijennya tidak sepenuhnya terbuka.",
+    "legacy": "Kasusnya menjadi salah satu kisah intelijen paling dikenal dalam sejarah Israel.",
+    "controversy": "Kisah populer kerap membesar-besarkan kontribusinya; informasi operasional yang belum terverifikasi harus diberi label demikian.",
+    "sources": [
+      [
+        "Israel State Archives",
+        "https://www.archives.gov.il/en/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-hall",
+    "name": "Virginia Hall",
+    "role": "Agen OSS dan Special Operations Executive",
+    "dates": "1906–1982",
+    "country": "Amerika Serikat",
+    "wiki": "Virginia_Hall",
+    "early": "Lahir di Baltimore dan belajar di Radcliffe serta Barnard College. Ia kemudian belajar di Eropa dan bercita-cita masuk dinas diplomatik, tetapi kehilangan sebagian kaki kirinya setelah kecelakaan berburu.",
+    "career": "Hall bekerja sebagai sukarelawan ambulans di Prancis, lalu menjadi agen rahasia bagi Special Operations Executive Inggris dan Office of Strategic Services Amerika. Ia mendukung jaringan perlawanan Prancis selama pendudukan Nazi.",
+    "history": "Setelah perang ia bergabung dengan CIA dan bekerja dalam layanan rahasia hingga pensiun.",
+    "legacy": "Hall dikenal sebagai salah satu agen perempuan paling berpengaruh dalam operasi rahasia Sekutu.",
+    "controversy": "Kisahnya menantang stereotip gender dan disabilitas dalam sejarah intelijen.",
+    "sources": [
+      [
+        "CIA – Virginia Hall",
+        "https://www.cia.gov/stories/story/virginia-hall-the-limping-lady/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-powers",
+    "name": "Francis Gary Powers",
+    "role": "Pilot pesawat pengintai U-2 Amerika Serikat",
+    "dates": "1929–1977",
+    "country": "Amerika Serikat",
+    "wiki": "Francis_Gary_Powers",
+    "early": "Lahir di Kentucky dan belajar di Milligan College sebelum bergabung dengan Angkatan Udara AS. Ia menjadi pilot pesawat tempur sebelum direkrut untuk program pengintaian U-2.",
+    "career": "Pada 1960 pesawat U-2 yang diterbangkannya ditembak jatuh di wilayah Uni Soviet. Penangkapannya memicu krisis diplomatik besar dan membatalkan pertemuan puncak Paris antara Eisenhower dan Khrushchev.",
+    "history": "Powers diadili di Uni Soviet, dipenjara, lalu ditukar dengan perwira intelijen Soviet Rudolf Abel pada 1962. Ia kemudian bekerja sebagai pilot dan jurnalis.",
+    "legacy": "Insiden U-2 memperlihatkan risiko pengintaian udara dan dampaknya terhadap diplomasi adidaya.",
+    "controversy": "Perdebatan awal mengenai apakah Powers memiliki perintah bunuh diri atau mekanisme penghancuran pesawat perlu merujuk dokumen dan kesaksian yang tersedia.",
+    "sources": [
+      [
+        "CIA – U-2 Incident",
+        "https://www.cia.gov/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-sudirman",
+    "name": "Jenderal Besar Soedirman",
+    "role": "Panglima Besar TKR/TRI/TNI",
+    "dates": "1916–1950",
+    "country": "Indonesia",
+    "wiki": "Sudirman",
+    "early": "Lahir di Purbalingga pada 24 Januari 1916 dan dibesarkan dalam lingkungan keluarga sederhana. Ia menempuh pendidikan guru di sekolah Muhammadiyah, aktif dalam kepanduan, dan dikenal sebagai pendidik sebelum pendudukan Jepang.",
+    "career": "Pada masa pendudukan Jepang ia mengikuti pendidikan PETA dan menjadi komandan batalion. Setelah proklamasi, ia terlibat dalam pembentukan kekuatan bersenjata Republik. Dalam konferensi TKR November 1945 ia terpilih menjadi Panglima Besar dan memimpin konsolidasi tentara republik.",
+    "history": "Pada Agresi Militer Belanda II, Soedirman memimpin perang gerilya meski menderita penyakit paru-paru. Ia tetap menjadi simbol perlawanan Republik hingga wafat di Magelang pada 29 Januari 1950.",
+    "legacy": "Soedirman menjadi Panglima Besar pertama TNI dan simbol hubungan tentara-rakyat dalam revolusi kemerdekaan.",
+    "controversy": "Biografi populer sering menonjolkan heroisme; kajian akademik juga meneliti hubungan Soedirman dengan elite politik, organisasi tentara, dan pembentukan memori nasional.",
+    "sources": [
+      [
+        "Pusat Sejarah TNI",
+        "https://sejarah-tni.mil.id/"
+      ],
+      [
+        "UGM – Lembaran Sejarah",
+        "https://journal.ugm.ac.id/lembaran-sejarah/article/view/80456"
+      ]
+    ]
+  },
+  {
+    "id": "bio-oerip",
+    "name": "Letnan Jenderal Oerip Soemohardjo",
+    "role": "Kepala Staf Umum TKR dan perintis organisasi TNI",
+    "dates": "1893–1948",
+    "country": "Indonesia",
+    "wiki": "Oerip_Soemohardjo",
+    "early": "Lahir di Purworejo pada 22 Februari 1893 dengan nama Muhammad Sidik. Ia menempuh pendidikan kolonial dan masuk sekolah militer Belanda, kemudian berkarier sebagai perwira KNIL.",
+    "career": "Setelah proklamasi kemerdekaan, Oerip menjadi salah satu perwira profesional yang membantu membentuk organisasi tentara Republik. Ia diangkat sebagai Kepala Staf Umum TKR dan berperan dalam menyusun struktur komando serta administrasi militer yang masih sangat muda.",
+    "history": "Oerip bekerja bersama Panglima Besar Soedirman dalam masa revolusi. Ia wafat pada November 1948 sebelum pengakuan kedaulatan.",
+    "legacy": "Ia dikenang sebagai organisator dan perintis profesionalisasi tentara Indonesia.",
+    "controversy": "Warisan Oerip lebih sering terkait pembangunan institusi daripada satu pertempuran tertentu; sumber sejarah menempatkannya dalam proses pembentukan TKR/TNI.",
+    "sources": [
+      [
+        "Pusat Sejarah TNI",
+        "https://sejarah-tni.mil.id/2017/03/18/letjen-tni-oerip-soemohardjo/"
+      ],
+      [
+        "ANRI",
+        "https://www.anri.go.id/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-nasution",
+    "name": "Jenderal A.H. Nasution",
+    "role": "Kepala Staf Angkatan Darat dan tokoh pemikiran pertahanan",
+    "dates": "1918–2000",
+    "country": "Indonesia",
+    "wiki": "Abdul_Haris_Nasution",
+    "early": "Lahir di Kotanopan, Sumatra Utara. Ia menempuh pendidikan guru sebelum masuk pendidikan perwira KNIL pada masa kolonial. Pengalaman perang kemerdekaan membentuk pandangannya tentang organisasi tentara dan hubungan militer dengan masyarakat.",
+    "career": "Nasution menjadi perwira penting dalam revolusi, menjabat Kepala Staf Angkatan Darat dalam beberapa periode, dan mengembangkan konsep perang gerilya serta doktrin pertahanan teritorial. Ia juga menulis banyak karya sejarah militer Indonesia.",
+    "history": "Nasution mengalami dinamika politik Orde Lama dan Orde Baru. Ia selamat dari peristiwa 30 September 1965 tetapi kehilangan putrinya, Ade Irma Suryani. Setelah itu ia berperan sebagai tokoh senior yang kadang kritis terhadap pemerintahan Soeharto.",
+    "legacy": "Pemikirannya memengaruhi doktrin pertahanan Indonesia dan kajian perang gerilya.",
+    "controversy": "Perannya dalam politik dan kebijakan militer Indonesia kompleks; karya dan tindakan harus dibaca dalam konteks demokrasi, konflik politik, dan hak asasi manusia.",
+    "sources": [
+      [
+        "ANRI – Arsip Pertahanan era Sukarno",
+        "https://www.anri.go.id/download/ga-21.-guide-arsip-pertahanan-keamanan-negara-era-sukarno-19451967-1734326739"
+      ],
+      [
+        "U.S. Office of the Historian",
+        "https://history.state.gov/historicaldocuments/frus1958-60v17/d59"
+      ]
+    ]
+  },
+  {
+    "id": "bio-gatot",
+    "name": "Jenderal Gatot Subroto",
+    "role": "Perwira TNI dan tokoh pembentukan organisasi militer",
+    "dates": "1907–1962",
+    "country": "Indonesia",
+    "wiki": "Gatot_Subroto",
+    "early": "Lahir di Banyumas pada 10 Oktober 1907. Ia menempuh pendidikan sekolah dasar dan kemudian masuk sekolah militer KNIL. Pengalaman dinas pada masa kolonial membentuk karier militernya.",
+    "career": "Setelah kemerdekaan, Gatot bergabung dengan tentara Republik dan memegang sejumlah jabatan komando teritorial. Ia dikenal berperan dalam penataan organisasi, pendidikan militer, dan pembentukan Akademi Militer Nasional.",
+    "history": "Gatot menjadi Wakil Kepala Staf Angkatan Darat dan kemudian tokoh penting dalam pengembangan pendidikan perwira. Ia wafat pada 1962.",
+    "legacy": "Namanya diabadikan pada berbagai institusi dan menjadi bagian penting sejarah profesionalisasi TNI.",
+    "controversy": "Penilaian atas perannya harus membedakan kontribusi organisasi militer dari dinamika politik nasional pada masa itu.",
+    "sources": [
+      [
+        "Pusat Sejarah TNI",
+        "https://sejarah-tni.mil.id/"
+      ],
+      [
+        "ANRI",
+        "https://www.anri.go.id/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-yos",
+    "name": "Laksamana Muda Yos Sudarso",
+    "role": "Perwira TNI AL dan pahlawan nasional",
+    "dates": "1925–1962",
+    "country": "Indonesia",
+    "wiki": "Yos_Sudarso",
+    "early": "Lahir di Salatiga pada 24 November 1925. Ia menempuh pendidikan umum pada masa kolonial dan pendudukan Jepang, lalu memasuki pendidikan serta karier angkatan laut setelah kemerdekaan.",
+    "career": "Yos Sudarso bertugas dalam berbagai jabatan TNI AL dan menjadi Deputi Kepala Staf Angkatan Laut. Ia terlibat dalam operasi pembebasan Irian Barat pada masa Trikora.",
+    "history": "Ia gugur dalam peristiwa Laut Aru pada Januari 1962 ketika menjalankan tugas operasi. Peristiwa tersebut menjadi bagian penting sejarah TNI AL dan kampanye Irian Barat.",
+    "legacy": "Yos Sudarso dikenang sebagai pahlawan nasional dan simbol pengabdian TNI AL.",
+    "controversy": "Narasi sejarah perlu menempatkan peristiwa Laut Aru dalam konteks konflik Indonesia–Belanda dan proses diplomasi yang berlangsung bersamaan.",
+    "sources": [
+      [
+        "Pusat Sejarah TNI – Biografi Yos Sudarso",
+        "https://sejarah-tni.mil.id/2021/02/25/laksama-muda-yosaphat-sudarso-1925-1962/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-simatupang",
+    "name": "Letnan Jenderal T.B. Simatupang",
+    "role": "Kepala Staf Angkatan Perang dan pemikir militer",
+    "dates": "1920–1990",
+    "country": "Indonesia",
+    "wiki": "Tahi_Bonari_Simatupang",
+    "early": "Lahir di Sidikalang dan menempuh pendidikan menengah sebelum masuk Koninklijke Militaire Academie di Bandung. Ia merupakan salah satu perwira muda terdidik pada masa revolusi.",
+    "career": "Simatupang berperan dalam staf umum selama perang kemerdekaan dan menjadi Kepala Staf Angkatan Perang setelah pengakuan kedaulatan. Ia menulis pemikiran tentang tentara, negara, dan demokrasi.",
+    "history": "Ia kemudian meninggalkan jabatan militer dan aktif dalam kehidupan gereja serta pemikiran sosial.",
+    "legacy": "Karyanya menjadi sumber penting untuk memahami hubungan sipil-militer dan pembentukan negara Indonesia.",
+    "controversy": "Pemikirannya perlu dibaca bersama konteks konflik politik dan proses konsolidasi Republik.",
+    "sources": [
+      [
+        "ANRI",
+        "https://www.anri.go.id/"
+      ],
+      [
+        "Perpustakaan Nasional RI",
+        "https://www.perpusnas.go.id/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-sun-tzu",
+    "name": "Sun Tzu",
+    "role": "Ahli strategi militer Tiongkok kuno (tokoh historis/semi-legendaris)",
+    "dates": "Tradisional: sekitar abad ke-6–5 SM",
+    "country": "Tiongkok",
+    "wiki": "Sun_Tzu",
+    "early": "Informasi biografis Sun Tzu terbatas dan diperdebatkan. Tradisi menempatkannya di negara Wu pada akhir Zaman Musim Semi dan Gugur. Sejumlah sejarawan mempertanyakan apakah seluruh teks yang dikaitkan dengannya berasal dari satu penulis.",
+    "career": "The Art of War merupakan teks strategi yang membahas pengetahuan, kepemimpinan, perencanaan, moral, dan hubungan antara perang serta politik. Teks yang sampai kepada pembaca modern melalui proses penyusunan dan transmisi selama berabad-abad.",
+    "history": "Karya ini memengaruhi tradisi militer Tiongkok dan kemudian dibaca luas di Asia serta dunia.",
+    "legacy": "Sun Tzu menjadi figur utama sejarah pemikiran strategis.",
+    "controversy": "Biografi dan tanggal hidupnya tidak dapat dipastikan; jangan menyajikan kisah tradisional sebagai fakta yang sepenuhnya terverifikasi.",
+    "sources": [
+      [
+        "Britannica – Sunzi",
+        "https://www.britannica.com/biography/Sunzi"
+      ]
+    ]
+  },
+  {
+    "id": "bio-alexander",
+    "name": "Aleksander Agung",
+    "role": "Raja Makedonia dan panglima penaklukan Persia",
+    "dates": "356–323 SM",
+    "country": "Makedonia Kuno",
+    "wiki": "Alexander_the_Great",
+    "early": "Lahir di Pella, putra Raja Philip II dan Olympias. Ia dididik oleh sejumlah guru, termasuk Aristoteles menurut tradisi kuno.",
+    "career": "Aleksander menjadi raja pada 336 SM dan melanjutkan ekspansi Makedonia ke Kekaisaran Persia. Ia memimpin kampanye dari Anatolia hingga Mesir, Mesopotamia, Persia, dan Asia Tengah.",
+    "history": "Setelah mencapai wilayah Punjab, pasukannya menolak melanjutkan perjalanan lebih jauh. Aleksander meninggal di Babilonia pada 323 SM dan kekaisarannya terpecah di antara para penerus.",
+    "legacy": "Penaklukannya menyebarkan budaya Helenistik dan menghubungkan kawasan Mediterania dengan Asia.",
+    "controversy": "Sumber biografi berasal dari penulis kuno yang hidup setelahnya dan memiliki bias; detail kehidupan perlu dibaca secara kritis.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Alexander-the-Great"
+      ]
+    ]
+  },
+  {
+    "id": "bio-hannibal",
+    "name": "Hannibal Barca",
+    "role": "Jenderal Kartago pada Perang Punisia Kedua",
+    "dates": "247–sekitar 183 SM",
+    "country": "Kartago",
+    "wiki": "Hannibal",
+    "early": "Lahir di Kartago dalam keluarga Barcid. Tradisi menyebut ayahnya Hamilcar Barca membawanya dalam ekspedisi ke Iberia dan menanamkan permusuhan terhadap Roma, meski kisah sumpah masa kecil perlu dipahami sebagai tradisi sastra.",
+    "career": "Hannibal memimpin pasukan Kartago dalam Perang Punisia Kedua dan menyeberangi Pegunungan Alpen menuju Italia. Ia meraih kemenangan besar tetapi tidak berhasil memaksa Roma menyerah.",
+    "history": "Setelah kekalahan Kartago di Zama, Hannibal bekerja dalam pemerintahan dan kemudian hidup dalam pengasingan.",
+    "legacy": "Ia menjadi salah satu komandan paling banyak dipelajari dalam sejarah strategi dan logistik.",
+    "controversy": "Sumber utama berasal dari sejarawan Romawi dan Yunani yang menulis dari perspektif tertentu; rekonstruksi detail kampanye masih diperdebatkan.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Hannibal-Carthaginian-general-247-183-BC"
+      ]
+    ]
+  },
+  {
+    "id": "bio-caesar",
+    "name": "Julius Caesar",
+    "role": "Jenderal dan diktator Republik Romawi",
+    "dates": "100–44 SM",
+    "country": "Romawi",
+    "wiki": "Julius_Caesar",
+    "early": "Lahir dalam keluarga patrician Julii. Ia membangun karier melalui jabatan publik, aliansi politik, dan keberhasilan militer.",
+    "career": "Caesar memimpin kampanye di Galia pada 58–50 SM dan kemudian terlibat perang saudara melawan Pompey. Ia menjadi diktator Romawi dan menjalankan reformasi kalender serta administrasi.",
+    "history": "Pembunuhannya pada 44 SM memicu perang saudara baru yang berakhir dengan lahirnya Kekaisaran Romawi di bawah Augustus.",
+    "legacy": "Caesar menjadi figur penting dalam transisi Republik ke Kekaisaran dan sejarah kepemimpinan militer Romawi.",
+    "controversy": "Konsentrasi kekuasaannya merusak tatanan republik; penilaian atas reformasi dan ekspansi harus mempertimbangkan penaklukan serta kekerasan di Galia.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Julius-Caesar-Roman-ruler"
+      ]
+    ]
+  },
+  {
+    "id": "bio-saladin",
+    "name": "Saladin (Salah ad-Din Yusuf ibn Ayyub)",
+    "role": "Sultan Ayyubiyah dan pemimpin militer Muslim",
+    "dates": "1137/1138–1193",
+    "country": "Mesir dan Suriah",
+    "wiki": "Saladin",
+    "early": "Lahir di Tikrit dalam keluarga Kurdi. Ia tumbuh dalam lingkungan militer dan politik Dinasti Zengid.",
+    "career": "Saladin naik melalui jabatan militer di Mesir, mengakhiri kekuasaan Fatimiyah, dan membangun Dinasti Ayyubiyah. Ia menyatukan Mesir dan sebagian Suriah serta memimpin perang melawan negara-negara Tentara Salib.",
+    "history": "Kemenangannya di Hattin pada 1187 membuka jalan bagi perebutan kembali Yerusalem. Ia kemudian berhadapan dengan ekspedisi Perang Salib Ketiga dan mencapai kesepakatan dengan Richard I.",
+    "legacy": "Saladin dikenang sebagai tokoh penting sejarah Timur Tengah dan Perang Salib.",
+    "controversy": "Sumber Muslim dan Latin memiliki sudut pandang berbeda; reputasi kesatria yang melekat padanya berkembang juga melalui tradisi sastra kemudian.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Saladin"
+      ]
+    ]
+  },
+  {
+    "id": "bio-genghis",
+    "name": "Genghis Khan",
+    "role": "Pendiri Kekaisaran Mongol",
+    "dates": "sekitar 1162–1227",
+    "country": "Mongolia",
+    "wiki": "Genghis_Khan",
+    "early": "Lahir dengan nama Temüjin di stepa Mongolia. Masa mudanya ditandai konflik antarkelompok dan perjuangan membangun jaringan sekutu.",
+    "career": "Temüjin menyatukan banyak suku Mongol dan pada 1206 dinyatakan sebagai Genghis Khan. Ia membangun struktur komando dan administrasi yang menopang ekspansi Mongol ke Asia Tengah dan Tiongkok utara.",
+    "history": "Penaklukan Mongol membawa perubahan besar pada Eurasia, tetapi juga disertai pembantaian, kehancuran kota, dan perpindahan penduduk.",
+    "legacy": "Kekaisaran yang ia dirikan membentuk jaringan politik dan perdagangan lintas benua.",
+    "controversy": "Catatan tentang jumlah korban dan detail masa muda sering tidak pasti; dampak kekerasan penaklukan harus diakui secara jelas.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Genghis-Khan"
+      ]
+    ]
+  },
+  {
+    "id": "bio-joan",
+    "name": "Joan of Arc",
+    "role": "Tokoh militer dan simbol nasional Prancis",
+    "dates": "sekitar 1412–1431",
+    "country": "Prancis",
+    "wiki": "Joan_of_Arc",
+    "early": "Lahir di Domrémy dalam keluarga petani. Ia mengaku menerima panggilan religius untuk membantu Charles VII dan mengakhiri dominasi Inggris di Prancis.",
+    "career": "Joan memperoleh akses ke istana dan ikut mendukung kampanye yang mengangkat pengepungan Orléans pada 1429. Ia kemudian ditangkap sekutu Inggris, diadili oleh pengadilan gerejawi, dan dieksekusi.",
+    "history": "Pengadilan ulang pascawafat membatalkan vonisnya pada 1456. Ia kemudian dikanonisasi oleh Gereja Katolik pada 1920.",
+    "legacy": "Joan menjadi simbol identitas nasional Prancis dan peran perempuan dalam sejarah perang.",
+    "controversy": "Catatan hidupnya terutama berasal dari dokumen pengadilan dan kronik; interpretasi religius dan politik berubah sepanjang masa.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Saint-Joan-of-Arc"
+      ]
+    ]
+  },
+  {
+    "id": "bio-napoleon",
+    "name": "Napoleon Bonaparte",
+    "role": "Jenderal Revolusi Prancis dan Kaisar Prancis",
+    "dates": "1769–1821",
+    "country": "Prancis",
+    "wiki": "Napoleon",
+    "early": "Lahir di Korsika tak lama setelah pulau itu berada di bawah Prancis. Ia menempuh pendidikan militer dan menjadi perwira artileri.",
+    "career": "Napoleon naik melalui keberhasilan kampanye Italia dan kudeta 18 Brumaire pada 1799. Ia menjadi Konsul Pertama lalu Kaisar pada 1804. Reformasinya mencakup administrasi negara, pendidikan, dan Code civil.",
+    "history": "Perang koalisi membawa kekuasaan Prancis meluas di Eropa, tetapi invasi Rusia 1812 dan kekalahan berikutnya melemahkan imperium. Setelah Waterloo 1815 ia diasingkan ke St Helena.",
+    "legacy": "Napoleon membentuk hukum dan administrasi Eropa modern serta memengaruhi pendidikan militer.",
+    "controversy": "Perang ekspansinya menyebabkan korban dan kehancuran besar; kebijakan kolonialnya termasuk pemulihan perbudakan di koloni Prancis.",
+    "sources": [
+      [
+        "Fondation Napoléon",
+        "https://www.napoleon.org/"
+      ],
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Napoleon-I"
+      ]
+    ]
+  },
+  {
+    "id": "bio-nelson",
+    "name": "Horatio Nelson",
+    "role": "Laksamana Britania Raya",
+    "dates": "1758–1805",
+    "country": "Inggris",
+    "wiki": "Horatio_Nelson_1st_Viscount_Nelson",
+    "early": "Lahir di Norfolk dan masuk Royal Navy saat remaja. Ia membangun karier dalam perang kolonial dan konflik Revolusi Prancis.",
+    "career": "Nelson memimpin armada Inggris dalam sejumlah pertempuran laut, termasuk kemenangan di Sungai Nil dan Trafalgar. Ia dikenal karena kepemimpinan di laut dan keberanian mengambil keputusan.",
+    "history": "Nelson gugur dalam Pertempuran Trafalgar pada 1805, yang memastikan dominasi laut Inggris dalam perang melawan Napoleon.",
+    "legacy": "Ia menjadi ikon sejarah Royal Navy dan kekuatan laut Inggris.",
+    "controversy": "Kemenangan lautnya juga mendukung kekuasaan imperium Inggris; biografi perlu menempatkannya dalam konteks imperialisme.",
+    "sources": [
+      [
+        "Royal Museums Greenwich",
+        "https://www.rmg.co.uk/stories/topics/admiral-lord-nelson"
+      ]
+    ]
+  },
+  {
+    "id": "bio-wellington",
+    "name": "Arthur Wellesley, Duke of Wellington",
+    "role": "Jenderal Britania Raya dan perdana menteri",
+    "dates": "1769–1852",
+    "country": "Inggris",
+    "wiki": "Arthur_Wellesley_1st_Duke_of_Wellington",
+    "early": "Lahir di Dublin dan menempuh pendidikan di Eton serta akademi militer di Angers. Ia memulai karier di Angkatan Darat Inggris pada 1787.",
+    "career": "Wellington bertugas di India dan Eropa. Ia menjadi komandan utama pasukan Inggris dalam Perang Semenanjung Iberia melawan Prancis Napoleon, lalu memimpin koalisi di Waterloo pada 1815.",
+    "history": "Setelah karier militer, ia menjadi perdana menteri dan tokoh politik konservatif.",
+    "legacy": "Wellington dikenal sebagai komandan yang menekankan pertahanan, disiplin, dan logistik.",
+    "controversy": "Perannya dalam ekspansi kolonial Inggris di India dan politik domestik Inggris juga menjadi bagian dari penilaian sejarah.",
+    "sources": [
+      [
+        "National Army Museum",
+        "https://www.nam.ac.uk/explore/duke-wellington"
+      ]
+    ]
+  },
+  {
+    "id": "bio-grant",
+    "name": "Ulysses S. Grant",
+    "role": "Jenderal Union dan Presiden AS ke-18",
+    "dates": "1822–1885",
+    "country": "Amerika Serikat",
+    "wiki": "Ulysses_S._Grant",
+    "early": "Lahir di Ohio dan lulus dari West Point pada 1843. Ia bertugas dalam Perang Meksiko-Amerika sebelum mengundurkan diri dari Angkatan Darat dan bekerja di sektor sipil.",
+    "career": "Saat Perang Saudara Amerika pecah, Grant kembali berdinas dan naik menjadi komandan utama Union. Ia menerima penyerahan Lee di Appomattox pada 1865 dan kemudian menjadi presiden pada 1869.",
+    "history": "Sebagai presiden, ia mendukung Rekonstruksi dan penegakan hak sipil bagi warga kulit hitam, termasuk tindakan terhadap Ku Klux Klan.",
+    "legacy": "Grant dikenang sebagai komandan yang efektif dan presiden yang berupaya melindungi hasil emansipasi.",
+    "controversy": "Pemerintahannya menghadapi skandal korupsi di lingkaran pejabat, meski Grant sendiri tidak terbukti terlibat langsung dalam banyak kasus.",
+    "sources": [
+      [
+        "U.S. National Park Service",
+        "https://www.nps.gov/people/ulysses-s-grant.htm"
+      ]
+    ]
+  },
+  {
+    "id": "bio-macarthur",
+    "name": "Douglas MacArthur",
+    "role": "Jenderal Angkatan Darat AS",
+    "dates": "1880–1964",
+    "country": "Amerika Serikat",
+    "wiki": "Douglas_MacArthur",
+    "early": "Lahir di Little Rock dalam keluarga militer. Ia lulus sebagai perwira terbaik di West Point pada 1903 dan bertugas di Filipina serta berbagai posisi staf.",
+    "career": "MacArthur bertugas pada Perang Dunia I, memimpin pertahanan Filipina pada awal Perang Pasifik, lalu memimpin kampanye Sekutu di Pasifik Barat Daya. Setelah 1945 ia memimpin pendudukan Jepang dan kemudian menjadi komandan PBB pada awal Perang Korea.",
+    "history": "Presiden Truman mencopotnya pada 1951 setelah perbedaan tajam mengenai perluasan perang Korea.",
+    "legacy": "MacArthur menjadi salah satu tokoh militer AS paling terkenal abad ke-20.",
+    "controversy": "Kepemimpinannya di Filipina, pendudukan Jepang, dan perbedaan sipil-militer dengan Truman menjadi topik penting kajian sejarah.",
+    "sources": [
+      [
+        "MacArthur Memorial",
+        "https://www.macarthurmemorial.org/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-nimitz",
+    "name": "Chester W. Nimitz",
+    "role": "Laksamana Armada AS",
+    "dates": "1885–1966",
+    "country": "Amerika Serikat",
+    "wiki": "Chester_W._Nimitz",
+    "early": "Lahir di Fredericksburg, Texas dan lulus dari United States Naval Academy pada 1905. Ia meniti karier kapal selam dan spesialisasi teknik sebelum menjadi perwira senior.",
+    "career": "Nimitz menjadi Commander in Chief, Pacific Fleet pada Desember 1941. Ia memimpin strategi laut Sekutu di Pasifik, mengoordinasikan kapal induk, kapal selam, logistik, dan operasi gabungan.",
+    "history": "Ia menerima penyerahan Jepang atas nama Sekutu di kapal USS Missouri pada September 1945 dan kemudian menjadi Chief of Naval Operations.",
+    "legacy": "Nimitz dikenal sebagai pemimpin strategis yang mengutamakan kerja staf dan operasi gabungan.",
+    "controversy": "Sejarah perang Pasifik juga mencakup keputusan strategis dan dampak terhadap warga sipil di wilayah yang diduduki.",
+    "sources": [
+      [
+        "U.S. Naval History and Heritage Command",
+        "https://www.history.navy.mil/"
+      ]
+    ]
+  },
+  {
+    "id": "bio-giap",
+    "name": "Võ Nguyên Giáp",
+    "role": "Jenderal Vietnam dan tokoh kemerdekaan",
+    "dates": "1911–2013",
+    "country": "Vietnam",
+    "wiki": "Vo_Nguyen_Giap",
+    "early": "Lahir di Quảng Bình, Vietnam, dan belajar sejarah serta hukum. Ia terlibat dalam gerakan nasionalis dan komunis melawan kolonialisme Prancis.",
+    "career": "Giáp membantu membangun Viet Minh dan menjadi komandan utama pasukan Vietnam dalam perang melawan Prancis. Ia berperan dalam kemenangan Dien Bien Phu pada 1954 dan kemudian menjadi tokoh senior dalam perang Vietnam.",
+    "history": "Setelah penyatuan Vietnam, ia menjabat dalam pemerintahan dan tetap menjadi figur simbolik hingga wafat.",
+    "legacy": "Giáp menjadi salah satu komandan antikolonial paling dikenal pada abad ke-20.",
+    "controversy": "Keberhasilan militernya terjadi dengan biaya manusia yang sangat besar; kajian sejarah membahas pula strategi politik dan dukungan eksternal yang menopangnya.",
+    "sources": [
+      [
+        "Britannica",
+        "https://www.britannica.com/biography/Vo-Nguyen-Giap"
+      ]
+    ]
+  }
+];
+
+    function renderEquipment(){
+      const q=(document.getElementById('equipment-search')?.value||'').toLowerCase();
+      const c=document.getElementById('equipment-category')?.value||'all';
+      const n=document.getElementById('equipment-country')?.value||'all';
+      const rows=EQUIPMENT_DATABASE.filter(x=>(c==='all'||x.category===c)&&(n==='all'||x.country===n)&&[x.name,x.category,x.country,x.manufacturer,x.role,x.introduced].join(' ').toLowerCase().includes(q));
+      document.getElementById('equipment-count').textContent=`${rows.length} DARI ${EQUIPMENT_DATABASE.length} SISTEM`;
+      document.getElementById('equipment-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.category)}</span></div><p class="text-[10px] text-zinc-400">${esc(x.country)} • ${esc(x.manufacturer)}</p><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.role)}</p><button onclick="openEquipmentDetail('${x.id}')" class="w-full text-left text-[10px] font-semibold text-[#e8bd73] pt-1">Buka sejarah & spesifikasi lengkap →</button></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
+      loadAddonImages();
+    }
+    function openEquipmentDetail(id){
+      const x=EQUIPMENT_DATABASE.find(v=>v.id===id);if(!x)return;
+      document.getElementById('detail-content').innerHTML=`<div class="space-y-4"><div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-mono-tech text-[#e8bd73] mb-1">${esc(x.category)} • ${esc(x.country)}</p><h2 class="text-lg sm:text-xl font-bold text-white">${esc(x.name)}</h2><p class="text-xs text-zinc-400 mt-0.5">${esc(x.manufacturer)} • ${esc(x.introduced)}</p></div><button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">×</button></div><div data-addon-image="${x.id}" class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#090d12] border border-white/10 flex items-center justify-center"><span class="text-xs text-zinc-600">FOTO DIMUAT</span></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Peran dan fungsi</p><p class="text-xs text-zinc-200">${esc(x.role)}</p></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Sejarah pengembangan</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.history)}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${x.specs.map((v,i)=>`<div class="bg-zinc-950/80 border border-white/5 rounded-xl p-2.5"><p class="text-[10px] font-mono-tech text-zinc-400">DATA ${i+1}</p><p class="text-xs font-semibold text-zinc-100 mt-0.5">${esc(v)}</p></div>`).join('')}</div><div class="rounded-xl p-3.5 bg-sky-500/8 border border-sky-500/25 space-y-1"><p class="text-[10px] font-mono-tech text-sky-300 uppercase">Operator / pengguna</p><p class="text-xs text-zinc-200">${esc(x.operators)}</p></div>${x.notes?`<p class="text-[11px] text-amber-200 leading-relaxed">⚠️ ${esc(x.notes)}</p>`:''}<div class="pt-1 text-[10px]">${sourceLinks(x.sources)}</div><p class="text-[9px] text-zinc-500">Foto diambil dari Wikipedia/Wikimedia melalui API ringkasan. Periksa lisensi pada halaman gambar sebelum penggunaan ulang.</p></div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');loadAddonImages();
+    }
+    function renderHistoryArchive(){
+      const q=(document.getElementById('history-search')?.value||'').toLowerCase();const c=document.getElementById('history-category')?.value||'all';
+      const rows=WORLD_HISTORY_ARCHIVE.filter(x=>(c==='all'||x.category===c)&&[x.title,x.period,x.region,x.category,x.summary].join(' ').toLowerCase().includes(q));
+      document.getElementById('history-count').textContent=`${rows.length} DARI ${WORLD_HISTORY_ARCHIVE.length} PERISTIWA`;
+      document.getElementById('history-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.title)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.title)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.category)}</span></div><p class="text-[10px] text-zinc-500 font-mono-tech">${esc(x.period)} • ${esc(x.region)}</p><p class="text-[11px] text-zinc-300 leading-relaxed line-clamp-3">${esc(x.summary)}</p><button onclick="openHistoryDetail('${x.id}')" class="text-[10px] font-semibold text-[#e8bd73]">Baca latar belakang & dampak →</button></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
+      loadAddonImages();
+    }
+    function openHistoryDetail(id){
+      const x=WORLD_HISTORY_ARCHIVE.find(v=>v.id===id);if(!x)return;
+      document.getElementById('detail-content').innerHTML=`<div class="space-y-4"><div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-mono-tech text-[#e8bd73] mb-1">${esc(x.category)} • ${esc(x.period)} • ${esc(x.region)}</p><h2 class="text-lg sm:text-xl font-bold text-white">${esc(x.title)}</h2></div><button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">×</button></div><div data-addon-image="${x.id}" class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#090d12] border border-white/10 flex items-center justify-center"><span class="text-xs text-zinc-600">FOTO DIMUAT</span></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Ringkasan</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.summary)}</p></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Latar belakang dan konteks</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.context)}</p></div><div class="rounded-xl p-3.5 bg-[#d9a04a]/5 border border-[#d9a04a]/25 space-y-1"><p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Dampak dan warisan sejarah</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.legacy)}</p></div><div class="pt-1 text-[10px]">${sourceLinks(x.sources)}</div></div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');loadAddonImages();
+    }
+    function renderBiographies(){
+      const q=(document.getElementById('biography-search')?.value||'').toLowerCase();const c=document.getElementById('biography-country')?.value||'all';
+      const rows=BIOGRAPHY_DATABASE.filter(x=>(c==='all'||x.country===c)&&[x.name,x.role,x.country,x.dates].join(' ').toLowerCase().includes(q));
+      document.getElementById('biography-count').textContent=`${rows.length} DARI ${BIOGRAPHY_DATABASE.length} BIOGRAFI`;
+      document.getElementById('biographies-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><p class="text-[10px] text-[#e8bd73]">${esc(x.role)}</p><p class="text-[10px] text-zinc-500">${esc(x.country)} • ${esc(x.dates)}</p><p class="text-[11px] text-zinc-300 leading-relaxed line-clamp-3">${esc(x.early)}</p><button onclick="openBiographyDetail('${x.id}')" class="text-[10px] font-semibold text-[#e8bd73]">Baca biografi lengkap →</button></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
+      loadAddonImages();
+    }
+    function openBiographyDetail(id){
+      const x=BIOGRAPHY_DATABASE.find(v=>v.id===id);if(!x)return;
+      document.getElementById('detail-content').innerHTML=`<div class="space-y-4"><div class="flex items-start justify-between gap-3"><div><p class="text-[10px] font-mono-tech text-[#e8bd73] mb-1">${esc(x.role)} • ${esc(x.country)}</p><h2 class="text-lg sm:text-xl font-bold text-white">${esc(x.name)}</h2><p class="text-xs text-zinc-400 mt-0.5">${esc(x.dates)}</p></div><button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">×</button></div><div data-addon-image="${x.id}" class="w-full max-w-xs mx-auto aspect-[4/4] rounded-xl overflow-hidden bg-[#090d12] border border-white/10 flex items-center justify-center"><span class="text-xs text-zinc-600">FOTO DIMUAT</span></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Masa awal dan pendidikan</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.early)}</p></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Perjalanan karier</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.career)}</p></div><div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1"><p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Peran dalam sejarah</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.history)}</p></div><div class="rounded-xl p-3.5 bg-[#d9a04a]/5 border border-[#d9a04a]/25 space-y-1"><p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Warisan dan pengaruh</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.legacy)}</p></div><div class="rounded-xl p-3.5 bg-rose-500/8 border border-rose-500/25 space-y-1"><p class="text-[10px] font-mono-tech text-rose-300 uppercase">Kontroversi dan konteks kritis</p><p class="text-xs text-zinc-200 leading-relaxed">${esc(x.controversy)}</p></div><div class="pt-1 text-[10px]">${sourceLinks(x.sources)}</div></div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');loadAddonImages();
+    }
+
     function sourceLinks(list){return (list||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer" class="text-[#e8bd73] hover:underline">${esc(x[0])} ↗</a>`).join(' · ')}
     function addOnImage(id,wiki,title){return `<div data-addon-image="${esc(id)}" class="h-36 sm:h-40 rounded-xl bg-zinc-950 border border-white/10 overflow-hidden flex items-center justify-center"><span class="text-[10px] text-zinc-600">FOTO DIMUAT</span></div>`}
     async function loadAddonImages(){
-      const targets=[...DOSSIER_CONFLICTS,...COUNTRY_PROFILES,...INDUSTRY_DATA,...TECHNOLOGY_DATA,...ALLIANCE_DATA,...GALLERY_DATA];
+      const targets=[...DOSSIER_CONFLICTS,...COUNTRY_PROFILES,...INDUSTRY_DATA,...TECHNOLOGY_DATA,...ALLIANCE_DATA,...GALLERY_DATA,...EQUIPMENT_DATABASE,...WORLD_HISTORY_ARCHIVE,...BIOGRAPHY_DATABASE];
       await Promise.allSettled(targets.map(async item=>{
-        const wrap=document.querySelector(`[data-addon-image="${item.id}"]`); if(!wrap||!item.wiki||wrap.dataset.loaded==='1'||ADDON_IMAGE_PENDING.has(item.id))return;
+        const wraps=[...document.querySelectorAll(`[data-addon-image="${item.id}"]`)]; if(!wraps.length||!item.wiki||wraps.every(w=>w.dataset.loaded==='1')||ADDON_IMAGE_PENDING.has(item.id))return;
         ADDON_IMAGE_PENDING.add(item.id);
-        try{const r=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.wiki}`);if(!r.ok)return;const d=await r.json();const url=(d.thumbnail&&d.thumbnail.source)||(d.originalimage&&d.originalimage.source)||'';if(url){wrap.innerHTML=`<img src="${esc(url)}" alt="${esc(item.title||item.name)}" loading="lazy" class="w-full h-full object-cover" />`;wrap.dataset.loaded='1';}else{wrap.innerHTML='<span class="text-[10px] text-zinc-600">FOTO TIDAK TERSEDIA</span>';}}catch(e){wrap.innerHTML='<span class="text-[10px] text-zinc-600">FOTO TIDAK TERSEDIA</span>';}finally{ADDON_IMAGE_PENDING.delete(item.id);}
+        try{const r=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.wiki}`);if(!r.ok)return;const d=await r.json();const url=(d.thumbnail&&d.thumbnail.source)||(d.originalimage&&d.originalimage.source)||'';if(url){wraps.forEach(w=>{w.innerHTML=`<img src="${esc(url)}" alt="${esc(item.title||item.name)}" loading="lazy" class="w-full h-full object-cover" />`;w.dataset.loaded='1';});}else{wraps.forEach(w=>{w.innerHTML='<span class="text-[10px] text-zinc-600">FOTO TIDAK TERSEDIA</span>';w.dataset.loaded='1';});}}catch(e){wraps.forEach(w=>{w.innerHTML='<span class="text-[10px] text-zinc-600">FOTO TIDAK TERSEDIA</span>';});}finally{ADDON_IMAGE_PENDING.delete(item.id);}
       }));
     }
     let conflictMapInstance=null;
@@ -2798,6 +6142,15 @@
       renderTechnologies();
       renderAlliances();
       renderGallery();
+      const eqCats=[...new Set(EQUIPMENT_DATABASE.map(x=>x.category))].sort();
+      document.getElementById('equipment-category').innerHTML='<option value="all">Semua kategori</option>'+eqCats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const eqCountries=[...new Set(EQUIPMENT_DATABASE.map(x=>x.country))].sort();
+      document.getElementById('equipment-country').innerHTML='<option value="all">Semua negara</option>'+eqCountries.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const histCats=[...new Set(WORLD_HISTORY_ARCHIVE.map(x=>x.category))].sort();
+      document.getElementById('history-category').innerHTML='<option value="all">Semua periode/kategori</option>'+histCats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const bioCountries=[...new Set(BIOGRAPHY_DATABASE.map(x=>x.country))].sort();
+      document.getElementById('biography-country').innerHTML='<option value="all">Semua negara</option>'+bioCountries.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      renderEquipment(); renderHistoryArchive(); renderBiographies();
       hydrateAllImages();
     })();
   </script>
