@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Dossier — Arsip Geopolitik & Militer</title>
+  <title>Dossier — Ensiklopedia Perang Dunia II</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,24 +23,19 @@
     .dossier-card {
       background: #12171d;
       border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
     .dossier-card:hover {
       border-color: rgba(217, 160, 74, 0.45);
       background: #161c24;
     }
-    .dossier-card:hover .card-img {
-      transform: scale(1.04);
-    }
-    .card-img {
-      transition: transform 0.3s ease;
-    }
+    .card-img { transition: transform 0.3s ease; }
+    .dossier-card:hover .card-img { transform: scale(1.04); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .subtle-grid {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
       background-size: 32px 32px;
     }
   </style>
@@ -48,90 +43,87 @@
 <body class="min-h-screen antialiased subtle-grid">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-[#0b0e11]/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-[#d9a04a]/15 border border-[#d9a04a]/40 flex items-center justify-center text-[#d9a04a] font-mono-tech font-bold text-sm shrink-0">
+  <header class="sticky top-0 z-30 bg-[#0b0e11]/92 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-15 py-2.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#d9a04a]/15 border border-[#d9a04a]/40 flex items-center justify-center text-[#d9a04a] font-mono-tech font-bold text-xs shrink-0">
           D/0
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Dossier Militer</h1>
-          <p class="text-[11px] font-mono-tech text-zinc-400 truncate">ARSIP WWII • BATCH 01</p>
+          <h1 class="text-sm font-bold tracking-tight truncate leading-tight">Dossier Militer</h1>
+          <p class="text-[10px] font-mono-tech text-zinc-400 truncate">ARSIP WWII • LENGKAP</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="view-toggle-btn" onclick="toggleViewMode()" title="Ganti Tampilan Grid / List"
+          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-white/10 text-zinc-200 hover:border-[#d9a04a]/50 transition active:scale-95">
+          ☰ List
+        </button>
         <button id="toggle-compare-btn" onclick="toggleCompareMode()"
-          class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-white/10 text-zinc-200 hover:border-[#d9a04a]/50 transition active:scale-95">
-          ⚖️ Bandingkan
+          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-white/10 text-zinc-200 hover:border-[#d9a04a]/50 transition active:scale-95">
+          ⚖️ Adu
         </button>
         <button onclick="openGuideModal()"
-          class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#d9a04a]/15 border border-[#d9a04a]/40 text-[#e8bd73] hover:bg-[#d9a04a]/25 transition active:scale-95">
-          ? Cara Update
+          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#d9a04a]/15 border border-[#d9a04a]/40 text-[#e8bd73] hover:bg-[#d9a04a]/25 transition active:scale-95">
+          ?
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-5">
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Hero Singkat -->
-    <section class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10 space-y-2.5">
+    <!-- Hero Singkat & Bersih -->
+    <section class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10 space-y-2">
       <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono-tech">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        ARSIP TERVERIFIKASI • <span id="stat-total">0</span> ENTRI • AUTO-FOTO
+        <span id="stat-total">0</span> ENTRI • TERSTRUKTUR PER KATEGORI
       </div>
-      <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-        Ensiklopedia Ringkas Perang Dunia II
+      <h2 class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+        Ensiklopedia Perang Dunia II
       </h2>
       <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl">
-        Kumpulan profil pasukan elit, tank, pesawat tempur, kapal selam, dan kapal perang dari kubu <span class="text-sky-400 font-medium">Sekutu</span> dan <span class="text-rose-400 font-medium">Poros</span>. Foto arsip ditarik otomatis dari Wikipedia dan disimpan di cache browser agar tetap cepat saat dibuka ulang.
+        Pemimpin negara, jenderal & prajurit terkenal, kisah heroik, pasukan elit, hingga alutsista kubu <span class="text-sky-400 font-medium">Sekutu</span> dan <span class="text-rose-400 font-medium">Poros</span>. Foto ditarik otomatis dari Wikipedia dan di-cache agar cepat dibuka ulang.
       </p>
     </section>
 
-    <!-- Panel Pencarian & Filter -->
-    <section class="space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <input id="search-input" type="text" oninput="renderCards()"
-            placeholder="Cari nama pesawat, tank, jenderal, atau operasi (mis: Tiger, Midway, Rommel)..."
-            class="w-full bg-[#12171d] border border-white/10 rounded-xl pl-3.5 pr-4 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#d9a04a]/70" />
-        </div>
-        <div class="flex gap-2">
-          <select id="faction-filter" onchange="renderCards()"
-            class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-[#d9a04a]/70">
-            <option value="all">Semua Kubu</option>
-            <option value="Sekutu">Sekutu</option>
-            <option value="Poros">Poros</option>
-          </select>
-          <select id="country-filter" onchange="renderCards()"
-            class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-[#d9a04a]/70">
-            <option value="all">Semua Negara</option>
-          </select>
-        </div>
+    <!-- Kontrol Pencarian & Filter (Rapi) -->
+    <section class="space-y-2.5">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="search-input" type="text" oninput="renderSections()"
+          placeholder="Cari nama, jenderal, kisah, tank, atau operasi..."
+          class="flex-1 bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#d9a04a]/70" />
+        <select id="country-filter" onchange="renderSections()"
+          class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-[#d9a04a]/70 sm:w-44">
+          <option value="all">Semua Negara</option>
+        </select>
       </div>
 
-      <!-- Filter Kategori (Pil) -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills">
-        <button data-cat="all" onclick="setCategory('all')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition">Semua</button>
-        <button data-cat="units" onclick="setCategory('units')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🪖 Pasukan</button>
-        <button data-cat="armor" onclick="setCategory('armor')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🛡️ Tank</button>
-        <button data-cat="aircraft" onclick="setCategory('aircraft')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">✈️ Pesawat</button>
-        <button data-cat="submarines" onclick="setCategory('submarines')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🌊 Kapal Selam</button>
-        <button data-cat="warships" onclick="setCategory('warships')" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">⚓ Kapal Perang</button>
+      <!-- Tab Kubu (1-tap) -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="inline-flex p-1 rounded-xl bg-[#12171d] border border-white/10 gap-1" id="faction-tabs">
+          <button data-fac="all" onclick="setFaction('all')" class="fac-tab px-3 py-1 rounded-lg text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition">Semua</button>
+          <button data-fac="Sekutu" onclick="setFaction('Sekutu')" class="fac-tab px-3 py-1 rounded-lg text-[11px] font-medium text-sky-300 hover:bg-white/5 transition">Sekutu</button>
+          <button data-fac="Poros" onclick="setFaction('Poros')" class="fac-tab px-3 py-1 rounded-lg text-[11px] font-medium text-rose-300 hover:bg-white/5 transition">Poros</button>
+        </div>
+        <span id="img-sync-status" class="text-[10px] font-mono-tech text-zinc-400">MENYIAPKAN FOTO...</span>
       </div>
+
+      <!-- Pil Kategori dengan Angka -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="category-pills"></div>
     </section>
 
     <!-- Banner Mode Bandingkan -->
-    <div id="compare-banner" class="hidden rounded-xl p-3.5 bg-[#d9a04a]/10 border border-[#d9a04a]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div id="compare-banner" class="hidden rounded-xl p-3 bg-[#d9a04a]/10 border border-[#d9a04a]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div>
         <p class="font-semibold text-[#f1cb87]">Mode Bandingkan Aktif</p>
-        <p class="text-zinc-300 text-[11px]" id="compare-status-text">Pilih 2 kartu untuk melihat perbandingannya berdampingan.</p>
+        <p class="text-zinc-300 text-[11px]" id="compare-status-text">Pilih 2 entri untuk dibandingkan berdampingan.</p>
       </div>
       <div class="flex items-center gap-2">
         <button id="open-compare-btn" onclick="openCompareModal()" disabled
           class="px-3 py-1.5 rounded-lg bg-[#d9a04a] disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 font-bold text-[11px]">
-          Lihat Perbandingan
+          Bandingkan
         </button>
         <button onclick="clearCompare()" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300 text-[11px]">
           Batal
@@ -139,14 +131,8 @@
       </div>
     </div>
 
-    <!-- Jumlah Hasil -->
-    <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400 px-0.5">
-      <span id="result-count">Menampilkan 0 entri</span>
-      <span id="img-sync-status">MEMUAT FOTO...</span>
-    </div>
-
-    <!-- Grid Kartu -->
-    <section id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+    <!-- Container Bagian Terkelompok -->
+    <div id="sections-container" class="space-y-8"></div>
 
   </main>
 
@@ -158,31 +144,30 @@
     </div>
   </div>
 
-  <!-- MODAL: BANDINGKAN 2 UNIT -->
+  <!-- MODAL: BANDINGKAN 2 ENTRI -->
   <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
     <div class="bg-[#12171d] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 class="text-sm sm:text-base font-bold text-white">⚖️ Perbandingan Spesifikasi</h3>
+        <h3 class="text-sm sm:text-base font-bold text-white">⚖️ Perbandingan</h3>
         <button onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg leading-none">×</button>
       </div>
-      <div id="compare-content" class="space-y-4"></div>
+      <div id="compare-content"></div>
     </div>
   </div>
 
-  <!-- MODAL: PANDUAN UPDATE DARI HP -->
+  <!-- MODAL: PANDUAN UPDATE -->
   <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
     <div class="bg-[#12171d] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 sm:p-6 space-y-3 text-xs sm:text-sm leading-relaxed text-zinc-300">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <h3 class="text-sm sm:text-base font-bold text-white">Cara Tambah / Update Data & Foto</h3>
+        <h3 class="text-sm sm:text-base font-bold text-white">Cara Tambah / Ganti Foto</h3>
         <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg leading-none">×</button>
       </div>
-      <p>Web ini <strong>1 file utuh</strong> (zero-build), gampang diedit langsung dari iPhone lewat GitHub + Vercel:</p>
+      <p>File ini tetap <strong>1 file utuh</strong> (zero-build) supaya mudah diedit dari iPhone lewat GitHub + Vercel:</p>
       <ol class="list-decimal list-inside space-y-2 text-zinc-300">
-        <li>Buka repo di <strong>GitHub</strong>, ketuk file <code class="font-mono-tech text-[#e8bd73]">index.html</code>, lalu tekan ikon <strong>pensil (Edit)</strong>.</li>
-        <li>Cari bagian <code class="font-mono-tech text-[#e8bd73]">const ARCHIVE_DATA = [</code>.</li>
-        <li>Untuk <strong>foto otomatis</strong>, cukup isi <code class="font-mono-tech text-[#e8bd73]">"wiki_title"</code> dengan judul artikel Wikipedia bahasa Inggris (contoh: <code class="font-mono-tech text-zinc-200">"Tiger_I"</code>).</li>
-        <li>Kalau ingin pakai <strong>foto pilihan sendiri</strong>, tempel URL langsung (<code>.jpg</code>/<code>.png</code>) ke dalam <code class="font-mono-tech text-[#e8bd73]">"image_url"</code> — itu akan memprioritaskan fotomu di atas foto Wikipedia.</li>
-        <li>Tekan <strong>Commit changes</strong>. Vercel otomatis memperbarui web dalam ~15 detik.</li>
+        <li>Buka <code class="font-mono-tech text-[#e8bd73]">index.html</code> di GitHub lalu tekan ikon <strong>Edit</strong>.</li>
+        <li>Cari entri di dalam <code class="font-mono-tech text-[#e8bd73]">const ARCHIVE_DATA = [</code>.</li>
+        <li>Isi <code class="font-mono-tech text-[#e8bd73]">"image_url"</code> dengan link langsung (<code>.jpg</code>/<code>.png</code>) kalau mau ganti foto dari Wikipedia.</li>
+        <li>Tekan <strong>Commit changes</strong>.</li>
       </ol>
       <div class="pt-1 flex justify-end">
         <button onclick="refreshWikiImages()" class="px-3 py-1.5 rounded-lg bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-200 hover:border-[#d9a04a]/50">
@@ -194,6 +179,744 @@
 
   <script>
     const ARCHIVE_DATA = [
+  {
+    "id": "lead-us-fdr",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "Franklin D. Roosevelt",
+    "subtitle": "Presiden ke-32 Amerika Serikat",
+    "role": "Pemimpin Negara",
+    "active_years": "1933–1945",
+    "summary": "Pemimpin Amerika Serikat yang membawa negaranya keluar dari Depresi Besar dan memimpin mobilisasi industri perang terbesar dalam sejarah ('Arsenal of Democracy').",
+    "why_important": "Membentuk aliansi Sekutu bersama Winston Churchill dan Joseph Stalin untuk mengalahkan kekuatan Poros, serta memprakarsai pendirian PBB sebelum wafat pada April 1945.",
+    "specs": {
+      "Jabatan": "Presiden Amerika Serikat",
+      "Masa Jabatan": "1933–1945 (4 periode)",
+      "Kebijakan Kunci": "Lend-Lease Act & Deklarasi PBB",
+      "Lahir–Wafat": "1882–1945"
+    },
+    "commanders": [
+      "Dwight D. Eisenhower",
+      "George Marshall",
+      "Chester W. Nimitz"
+    ],
+    "operations": [
+      "Konferensi Teheran (1943)",
+      "Konferensi Yalta (1945)",
+      "Serangan Balik Pasifik & Eropa"
+    ],
+    "status": "Verified",
+    "wiki_title": "Franklin_D._Roosevelt",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "lead-uk-churchill",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Inggris",
+    "name": "Winston Churchill",
+    "subtitle": "Perdana Menteri Britania Raya",
+    "role": "Pemimpin Negara",
+    "active_years": "1940–1945",
+    "summary": "Perdana Menteri Inggris yang menolak mentah-mentah menyerah kepada Jerman Nazi pada tahun 1940 saat hampir seluruh Eropa Barat telah jatuh.",
+    "why_important": "Pidato-pidatonya yang membakar semangat ('We shall fight on the beaches') menjaga moral rakyat Inggris bertahan selama Battle of Britain hingga AS dan Soviet masuk ke medan perang.",
+    "specs": {
+      "Jabatan": "Perdana Menteri Britania Raya",
+      "Masa Jabatan": "1940–1945 (dan 1951–1955)",
+      "Julukan": "The British Bulldog",
+      "Lahir–Wafat": "1874–1965"
+    },
+    "commanders": [
+      "Bernard Montgomery",
+      "Hugh Dowding",
+      "Alan Brooke"
+    ],
+    "operations": [
+      "Evakuasi Dunkirk (1940)",
+      "Battle of Britain (1940)",
+      "Konferensi Yalta & Potsdam (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Winston_Churchill",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "lead-su-stalin",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Uni Soviet",
+    "name": "Joseph Stalin",
+    "subtitle": "Pemimpin Uni Soviet",
+    "role": "Pemimpin Negara",
+    "active_years": "1924–1953",
+    "summary": "Pemimpin tertinggi Uni Soviet yang mengendalikan pertahanan dan serangan balik masif Tentara Merah di Front Timur setelah invasi Jerman pada Juni 1941.",
+    "why_important": "Meski kepemimpinannya sangat kejam dan memakan jutaan korban jiwa, relokasi pabrik ke timur pegunungan Ural dan ketahanan di Stalingrad menjadi penentu runtuhnya Jerman Nazi.",
+    "specs": {
+      "Jabatan": "Sekretaris Jenderal PKUS & Premier",
+      "Front Utama": "Front Timur",
+      "Kebijakan Kunci": "Perintah No. 227 ('Not a step back!')",
+      "Lahir–Wafat": "1878–1953"
+    },
+    "commanders": [
+      "Georgy Zhukov",
+      "Konstantin Rokossovsky",
+      "Ivan Konev"
+    ],
+    "operations": [
+      "Pertempuran Moskow (1941)",
+      "Pertempuran Stalingrad (1942–1943)",
+      "Pertempuran Berlin (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Joseph_Stalin",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "lead-de-hitler",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jerman",
+    "name": "Adolf Hitler",
+    "subtitle": "Führer Jerman Nazi",
+    "role": "Pemimpin Negara",
+    "active_years": "1933–1945",
+    "summary": "Diktator Jerman Nazi yang memicu pecahnya Perang Dunia II di Eropa melalui invasi ke Polandia pada 1 September 1939.",
+    "why_important": "Keputusan militernya yang sering mengabaikan saran para jenderal—terutama membuka perang dua front dengan menyerang Uni Soviet—mempercepat kehancuran Jerman Nazi dan meninggalkan tragedi kemanusiaan besar.",
+    "specs": {
+      "Jabatan": "Führer & Kanselir Jerman",
+      "Partai": "NSDAP (Nazi)",
+      "Lahir–Wafat": "1889–1945",
+      "Akhir": "Bunuh diri di Berlin (30 April 1945)"
+    },
+    "commanders": [
+      "Erich von Manstein",
+      "Erwin Rommel",
+      "Heinz Guderian"
+    ],
+    "operations": [
+      "Invasi Polandia (1939)",
+      "Operasi Barbarossa (1941)",
+      "Pertempuran Bulge (1944)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Adolf_Hitler",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "lead-jp-tojo",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jepang",
+    "name": "Hideki Tojo",
+    "subtitle": "Perdana Menteri Kekaisaran Jepang",
+    "role": "Pemimpin Negara / Jenderal",
+    "active_years": "1941–1944",
+    "summary": "Jenderal Angkatan Darat sekaligus Perdana Menteri Jepang yang menyetujui serangan mendadak ke Pearl Harbor pada Desember 1941.",
+    "why_important": "Di bawah pemerintahannya, Jepang melakukan ekspansi cepat ke Asia Tenggara dan Pasifik sebelum akhirnya mundur setelah serangkaian kekalahan laut dan udara melawan AS.",
+    "specs": {
+      "Jabatan": "Perdana Menteri & Menteri Perang",
+      "Pangkat": "Jenderal (Angkatan Darat)",
+      "Lahir–Wafat": "1884–1948",
+      "Mundur": "Juli 1944 (setelah jatuhnya Saipan)"
+    },
+    "commanders": [
+      "Isoroku Yamamoto",
+      "Tomoyuki Yamashita"
+    ],
+    "operations": [
+      "Serangan Pearl Harbor (1941)",
+      "Ekspansi Asia Tenggara (1941–1942)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Hideki_Tojo",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "lead-it-mussolini",
+    "category": "leaders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Italia",
+    "name": "Benito Mussolini",
+    "subtitle": "Il Duce (Italia Fasis)",
+    "role": "Pemimpin Negara",
+    "active_years": "1922–1943",
+    "summary": "Pendiri ideologi fasisme dan diktator Italia yang bersekutu dengan Jerman Nazi melalui Pakta Baja untuk memperluas wilayah di Mediterania dan Afrika.",
+    "why_important": "Kegagalan militer Italia di Yunani dan Afrika Utara memaksa Jerman ikut campur dan memecah konsentrasi pasukan Poros di Eropa.",
+    "specs": {
+      "Jabatan": "Perdana Menteri Italia (Il Duce)",
+      "Aliansi": "Pakta Baja (Poros)",
+      "Lahir–Wafat": "1883–1945",
+      "Terguling": "Juli 1943"
+    },
+    "commanders": [
+      "Rodolfo Graziani",
+      "Pietro Badoglio"
+    ],
+    "operations": [
+      "Kampanye Afrika Utara (1940–1943)",
+      "Invasi Yunani (1940)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Benito_Mussolini",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-us-eisenhower",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "Dwight D. Eisenhower",
+    "subtitle": "Panglima Tertinggi Sekutu Eropa",
+    "role": "Jenderal Bintang Lima",
+    "active_years": "1942–1945",
+    "summary": "Arsitek utama operasi pendaratan terbesar sepanjang sejarah (D-Day) yang terkenal jago menyatukan jenderal-jenderal besar dari AS, Inggris, dan Prancis yang sering berbeda pendapat.",
+    "why_important": "Kepemimpinannya yang tenang, diplomatis, dan fokus pada logistik berhasil membebaskan Eropa Barat hingga Jerman menyerah pada Mei 1945. Ia kelak menjadi Presiden AS ke-34.",
+    "specs": {
+      "Pangkat": "General of the Army (5 Bintang)",
+      "Jabatan": "Supreme Allied Commander Europe",
+      "Ciri Khas": "Master logistik & diplomasi koalisi",
+      "Lahir–Wafat": "1890–1969"
+    },
+    "commanders": [
+      "George S. Patton",
+      "Omar Bradley",
+      "Bernard Montgomery"
+    ],
+    "operations": [
+      "Operasi Torch (1942)",
+      "Operasi Overlord / D-Day (1944)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Dwight_D._Eisenhower",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-us-patton",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "George S. Patton",
+    "subtitle": "Old Blood and Guts",
+    "role": "Jenderal Lapis Baja",
+    "active_years": "1942–1945",
+    "summary": "Komandan pasukan tank AS yang terkenal agresif, cepat, disiplin ekstrem, dan sangat ditakuti oleh perwira Jerman di Eropa Barat.",
+    "why_important": "Aksi legendarisnya memutar balik seluruh 3rd Army sejauh 160 km di tengah badai salju untuk membebaskan kota Bastogne yang terkepung saat Pertempuran Bulge.",
+    "specs": {
+      "Pangkat": "Jenderal (4 Bintang)",
+      "Unit": "U.S. Third Army",
+      "Gaya Tempur": "Kecepatan & manuver ofensif",
+      "Lahir–Wafat": "1885–1945"
+    },
+    "commanders": [
+      "Creighton Abrams (bawahan langsung)"
+    ],
+    "operations": [
+      "Kampanye Sisilia (1943)",
+      "Operasi Cobra (1944)",
+      "Pembebasan Bastogne (1944)"
+    ],
+    "status": "Verified",
+    "wiki_title": "George_S._Patton",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-us-murphy",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "Audie Murphy",
+    "subtitle": "Prajurit AS dengan Medali Terbanyak",
+    "role": "Prajurit / Perwira Infanteri",
+    "active_years": "1942–1945",
+    "summary": "Pemuda bertubuh kecil dari Texas yang sempat ditolak masuk militer karena terlalu kurus, lalu menjelma menjadi salah satu prajurit paling berani dalam sejarah AS.",
+    "why_important": "Di Prancis (1945), saat kompinya diserang gelombang tank dan infanteri Jerman, ia naik ke atas tank penghancur yang sedang terbakar dan menembaki musuh sendirian selama hampir satu jam hingga bantuan tiba.",
+    "specs": {
+      "Penghargaan": "Medal of Honor + seluruh medali tempur AS",
+      "Unit": "3rd Infantry Division",
+      "Usia saat beraksi": "19 tahun",
+      "Lahir–Wafat": "1925–1971"
+    },
+    "commanders": [
+      "—"
+    ],
+    "operations": [
+      "Invasi Sisilia & Italia (1943–1944)",
+      "Pertempuran Holtzwihr, Prancis (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Audie_Murphy",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-uk-montgomery",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Inggris",
+    "name": "Bernard Montgomery",
+    "subtitle": "Monty — Pahlawan El Alamein",
+    "role": "Field Marshal",
+    "active_years": "1940–1945",
+    "summary": "Jenderal top Inggris yang terkenal sangat teliti menyiapkan logistik dan tidak mau menyerang sebelum yakin pasukan serta suplai benar-benar siap 100%.",
+    "why_important": "Memberikan kemenangan darat besar pertama bagi Inggris melawan Erwin Rommel di Pertempuran El Alamein (Mesir, 1942) dan memimpin pasukan darat Sekutu saat D-Day.",
+    "specs": {
+      "Pangkat": "Field Marshal",
+      "Unit": "British Eighth Army / 21st Army Group",
+      "Gaya Tempur": "Metodis & keunggulan logistik",
+      "Lahir–Wafat": "1887–1976"
+    },
+    "commanders": [
+      "Miles Dempsey"
+    ],
+    "operations": [
+      "El Alamein (1942)",
+      "Operasi Overlord (1944)",
+      "Operasi Market Garden (1944)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Bernard_Montgomery",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-uk-jack-churchill",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Inggris",
+    "name": "Jack Churchill",
+    "subtitle": "Fighting Jack / Mad Jack",
+    "role": "Perwira Komando",
+    "active_years": "1939–1945",
+    "summary": "Perwira nyentrik asal Inggris yang maju ke medan perang modern Perang Dunia II dengan membawa pedang panjang Skotlandia, busur panah, dan alat musik bagpipe.",
+    "why_important": "Tercatat menembak jatuh satu tentara Jerman dengan busur panah di Prancis (1940) dan memimpin serbuan komando sambil meniup bagpipe untuk memompa semangat pasukannya.",
+    "specs": {
+      "Pangkat": "Letnan Kolonel",
+      "Unit": "British Commandos",
+      "Senjata Ikonik": "Pedang Claymore & Busur Panjang",
+      "Lahir–Wafat": "1906–1996"
+    },
+    "commanders": [
+      "—"
+    ],
+    "operations": [
+      "Pertempuran Prancis (1940)",
+      "Serbuan Vågsøy, Norwegia (1941)",
+      "Kampanye Italia (1943)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Jack_Churchill",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-su-zhukov",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Uni Soviet",
+    "name": "Georgy Zhukov",
+    "subtitle": "Marshal Kemenangan Soviet",
+    "role": "Marshal Uni Soviet",
+    "active_years": "1941–1945",
+    "summary": "Komandan militer paling sukses dan paling sering ditugaskan Stalin ke front paling kritis ketika Tentara Merah hampir runtuh.",
+    "why_important": "Mengatur pertahanan Leningrad dan Moskow, merancang pengepungan Jerman di Stalingrad, memenangkan Pertempuran Kursk, hingga memimpin pasukan masuk ke kota Berlin.",
+    "specs": {
+      "Pangkat": "Marshal Uni Soviet",
+      "Penghargaan": "4× Hero of the Soviet Union",
+      "Ciri Khas": "Tegas, jenius strategi skala besar",
+      "Lahir–Wafat": "1896–1974"
+    },
+    "commanders": [
+      "Konstantin Rokossovsky",
+      "Vasily Chuikov"
+    ],
+    "operations": [
+      "Pertempuran Moskow (1941)",
+      "Stalingrad (1942–1943)",
+      "Pertempuran Berlin (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Georgy_Zhukov",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-su-pavlichenko",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Uni Soviet",
+    "name": "Lyudmila Pavlichenko",
+    "subtitle": "Lady Death",
+    "role": "Sniper Legendaris",
+    "active_years": "1941–1942",
+    "summary": "Mahasiswi sejarah asal Ukraina yang mendaftar sukarela ke Tentara Merah setelah Jerman menyerang dan menjadi penembak jitu wanita tersukses sepanjang sejarah.",
+    "why_important": "Tercatat mengonfirmasi 309 target musuh dalam waktu kurang dari satu tahun selama pertahanan Odessa dan Sevastopol, sebelum kelak diundang ke Gedung Putih di AS.",
+    "specs": {
+      "Unit": "25th Rifle Division (Soviet)",
+      "Senjata": "Mosin–Nagant & SVT-40",
+      "Rekor": "309 konfirmasi sniper",
+      "Lahir–Wafat": "1916–1974"
+    },
+    "commanders": [
+      "—"
+    ],
+    "operations": [
+      "Pengepungan Odessa (1941)",
+      "Pengepungan Sevastopol (1941–1942)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Lyudmila_Pavlichenko",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-de-rommel",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jerman",
+    "name": "Erwin Rommel",
+    "subtitle": "The Desert Fox (Rubah Gurun)",
+    "role": "Field Marshal",
+    "active_years": "1940–1944",
+    "summary": "Komandan Afrikakorps Jerman yang terkenal sangat berani memimpin langsung dari garis depan dan cerdas dalam perang manuver gurun meski suplai selalu serba kurang.",
+    "why_important": "Dihormati bahkan oleh musuhnya (Inggris dan AS) karena kecerdasan taktisnya dan perlakuan terhadap tawanan perang yang relatif sesuai hukum perang di Afrika Utara.",
+    "specs": {
+      "Pangkat": "Generalfeldmarschall",
+      "Unit": "7th Panzer Div. / Afrikakorps",
+      "Julukan": "The Desert Fox",
+      "Lahir–Wafat": "1891–1944"
+    },
+    "commanders": [
+      "Hans-Jürgen von Arnim"
+    ],
+    "operations": [
+      "Pertempuran Prancis (1940)",
+      "Tobruk & Gazala (1941–1942)",
+      "Pertahanan Normandia (1944)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Erwin_Rommel",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-de-manstein",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jerman",
+    "name": "Erich von Manstein",
+    "subtitle": "Otak Strategi Wehrmacht",
+    "role": "Field Marshal",
+    "active_years": "1940–1944",
+    "summary": "Salah satu ahli strategi paling brilian milik Jerman yang merancang rencana serangan mengejutkan lewat hutan Ardennes untuk menaklukkan Prancis pada tahun 1940.",
+    "why_important": "Setelah kekalahan di Stalingrad, serangan balik 'Backhand Blow' miliknya di Kharkov (1943) berhasil menstabilkan Front Timur Jerman untuk sementara waktu.",
+    "specs": {
+      "Pangkat": "Generalfeldmarschall",
+      "Keahlian": "Perencanaan operasional & manuver",
+      "Lahir–Wafat": "1887–1973"
+    },
+    "commanders": [
+      "Hermann Hoth"
+    ],
+    "operations": [
+      "Invasi Prancis (1940)",
+      "Pengepungan Sevastopol (1942)",
+      "Pertempuran Kharkov ke-3 (1943)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Erich_von_Manstein",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-de-hartmann",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jerman",
+    "name": "Erich Hartmann",
+    "subtitle": "Bubi — Pilot Ace Tertinggi",
+    "role": "Pilot Tempur (Luftwaffe)",
+    "active_years": "1942–1945",
+    "summary": "Pilot tempur Jerman yang menerbangkan Messerschmitt Bf 109 di Front Timur dengan taktik mendekat sedekat mungkin sebelum melepaskan tembakan lalu langsung kabur.",
+    "why_important": "Mencetak rekor 352 kemenangan duel udara—tertinggi sepanjang sejarah penerbangan militer—tanpa pernah sekali pun kehilangan wingman-nya.",
+    "specs": {
+      "Pesawat": "Messerschmitt Bf 109",
+      "Rekor": "352 kemenangan udara",
+      "Misi Tempur": "1.404 sortie",
+      "Lahir–Wafat": "1922–1993"
+    },
+    "commanders": [
+      "Adolf Galland"
+    ],
+    "operations": [
+      "Pertempuran Kursk (1943)",
+      "Pertahanan Front Timur (1943–1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Erich_Hartmann",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-jp-yamamoto",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jepang",
+    "name": "Isoroku Yamamoto",
+    "subtitle": "Arsitek Serangan Pearl Harbor",
+    "role": "Laksamana Armada Gabungan",
+    "active_years": "1939–1943",
+    "summary": "Panglima Angkatan Laut Kekaisaran Jepang yang sebenarnya menentang perang melawan AS karena pernah tinggal di AS dan tahu besarnya kekuatan industri Amerika.",
+    "why_important": "Meski ragu, ia merancang serangan Pearl Harbor untuk melumpuhkan armada Pasifik AS. Gugur pada April 1943 setelah kode rahasia pesawatnya dipecahkan intelijen AS.",
+    "specs": {
+      "Pangkat": "Laksamana Armada",
+      "Jabatan": "Commander-in-Chief Combined Fleet",
+      "Fokus": "Kapal induk & penerbangan laut",
+      "Lahir–Wafat": "1884–1943"
+    },
+    "commanders": [
+      "Chuichi Nagumo"
+    ],
+    "operations": [
+      "Serangan Pearl Harbor (1941)",
+      "Pertempuran Midway (1942)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Isoroku_Yamamoto",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "cmd-jp-yamashita",
+    "category": "commanders",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jepang",
+    "name": "Tomoyuki Yamashita",
+    "subtitle": "The Tiger of Malaya",
+    "role": "Jenderal Angkatan Darat",
+    "active_years": "1941–1945",
+    "summary": "Jenderal Jepang yang terkenal memimpin serangan cepat dengan pasukan bersepeda melintasi hutan Malaya untuk merebut benteng utama Inggris di Singapura.",
+    "why_important": "Kemenangannya di Singapura (Februari 1942) menjadi salah satu kekalahan terbesar sepanjang sejarah militer Inggris.",
+    "specs": {
+      "Pangkat": "Jenderal",
+      "Julukan": "The Tiger of Malaya",
+      "Lahir–Wafat": "1885–1946"
+    },
+    "commanders": [
+      "—"
+    ],
+    "operations": [
+      "Kampanye Malaya & Jatuhnya Singapura (1941–1942)",
+      "Pertahanan Filipina (1944–1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Tomoyuki_Yamashita",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "hero-us-doss",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "Kisah Desmond Doss (Hacksaw Ridge)",
+    "subtitle": "Pahlawan Tanpa Senjata",
+    "role": "Medis Tempur",
+    "active_years": "1945",
+    "summary": "Petugas medis asal AS yang menolak membawa senjata atau membunuh karena keyakinan agamanya, namun tetap bersikeras maju ke garis depan untuk menyelamatkan nyawa rekan-rekannya.",
+    "why_important": "Dalam satu malam di tebing Maeda Escarpment (Okinawa), ia sendirian menurunkan 75 prajurit yang terluka menggunakan simpul tali di bawah hujan peluru dan menjadi penganut conscientious objector pertama yang meraih Medal of Honor.",
+    "specs": {
+      "Lokasi": "Okinawa, Jepang (1945)",
+      "Jumlah Diselamatkan": "±75 prajurit",
+      "Penghargaan": "Medal of Honor",
+      "Unit": "77th Infantry Division"
+    },
+    "commanders": [
+      "Desmond Doss (tokoh utama)"
+    ],
+    "operations": [
+      "Pertempuran Okinawa / Hacksaw Ridge (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Desmond_Doss",
+    "image_url": "",
+    "is_portrait": true
+  },
+  {
+    "id": "hero-us-bastogne",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Amerika Serikat",
+    "name": "Pengepungan Bastogne ('NUTS!')",
+    "subtitle": "Pertahanan Musim Dingin 101st Airborne",
+    "role": "Kisah Pertahanan",
+    "active_years": "Desember 1944",
+    "summary": "Saat Jerman meluncurkan serangan balik terakhir (Battle of the Bulge), pasukan 101st Airborne terkepung total di kota Bastogne dalam suhu beku tanpa pakaian musim dingin atau amunisi cukup.",
+    "why_important": "Ketika komandan Jerman mengirim surat menuntut penyerahan diri, Brigadir Jenderal Anthony McAuliffe hanya membalas satu kata singkat: 'NUTS!'. Mereka bertahan hingga tank Jenderal Patton tiba memecahkan kepungan.",
+    "specs": {
+      "Lokasi": "Bastogne, Belgia",
+      "Tanggal": "20–27 Desember 1944",
+      "Tokoh Kunci": "Anthony McAuliffe",
+      "Hasil": "Kemenangan pertahanan Sekutu"
+    },
+    "commanders": [
+      "Anthony McAuliffe",
+      "George S. Patton"
+    ],
+    "operations": [
+      "Pertempuran Bulge (1944–1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Siege_of_Bastogne",
+    "image_url": "",
+    "is_portrait": false
+  },
+  {
+    "id": "hero-uk-dunkirk",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Inggris",
+    "name": "Keajaiban Evakuasi Dunkirk",
+    "subtitle": "Operasi Dynamo & Armada Kapal Kecil",
+    "role": "Misi Penyelamatan Massal",
+    "active_years": "Mei–Juni 1940",
+    "summary": "Lebih dari 338.000 tentara Inggris, Prancis, dan Belgia terjebak di pantai Dunkirk dengan lautan di belakang dan tank Jerman di depan.",
+    "why_important": "Ratusan warga sipil Inggris secara sukarela melayarkan kapal nelayan, perahu pesiar, dan kapal tunda ('Little Ships') menyeberangi Selat Inggris di bawah bom pesawat untuk menyelamatkan pasukan mereka agar perang bisa berlanjut.",
+    "specs": {
+      "Lokasi": "Pantai Dunkirk, Prancis",
+      "Berhasil Dievakuasi": "338.226 tentara",
+      "Armada": "±850 kapal (militer & sipil)",
+      "Tanggal": "26 Mei – 4 Juni 1940"
+    },
+    "commanders": [
+      "Bertram Ramsay"
+    ],
+    "operations": [
+      "Operasi Dynamo (1940)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Dunkirk_evacuation",
+    "image_url": "",
+    "is_portrait": false
+  },
+  {
+    "id": "hero-su-pavlov",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Sekutu",
+    "country": "Uni Soviet",
+    "name": "Pertahanan Rumah Pavlov",
+    "subtitle": "Benteng 60 Hari di Stalingrad",
+    "role": "Kisah Pertahanan Heroik",
+    "active_years": "Sep–Nov 1942",
+    "summary": "Sebuah gedung apartemen 4 lantai di pusat kota Stalingrad dipertahankan oleh sekitar 25 prajurit Soviet pimpinan Sersan Yakov Pavlov dari serangan bertubi-tubi tank dan infanteri Jerman.",
+    "why_important": "Mereka memasang ranjau, melubangi dinding untuk pergerakan, dan bertahan selama hampir 60 hari hingga datang bala bantuan. Jerman kehilangan lebih banyak prajurit mencoba merebut satu gedung ini dibanding saat menaklukkan Paris.",
+    "specs": {
+      "Lokasi": "Stalingrad (sekarang Volgograd)",
+      "Durasi": "±60 hari",
+      "Jumlah Pembela": "±25 prajurit",
+      "Komandan": "Sersan Yakov Pavlov"
+    },
+    "commanders": [
+      "Yakov Pavlov",
+      "Vasily Chuikov"
+    ],
+    "operations": [
+      "Pertempuran Stalingrad (1942–1943)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Pavlov%27s_House",
+    "image_url": "",
+    "is_portrait": false
+  },
+  {
+    "id": "hero-de-stigler",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jerman",
+    "name": "Insiden Charlie Brown & Franz Stigler",
+    "subtitle": "Kemanusiaan di Langit Perang",
+    "role": "Kisah Kemanusiaan",
+    "active_years": "Desember 1943",
+    "summary": "Pilot pesawat tempur Jerman Franz Stigler mendapati pesawat pembom B-17 Amerika pimpinan Charlie Brown rusak parah, hampir seluruh krunya terluka, dan tak berdaya.",
+    "why_important": "Alih-alih menembak jatuh untuk menambah rekor ace-nya, Stigler teringat kode kehormatan pilot ('jangan menembak musuh yang sudah tak berdaya'). Ia justru mengawal B-17 itu sampai keluar wilayah Jerman menuju Laut Utara. Keduanya bertemu lagi 47 tahun kemudian dan menjadi sahabat.",
+    "specs": {
+      "Lokasi": "Langit Bremen, Jerman",
+      "Tanggal": "20 Desember 1943",
+      "Pesawat": "Bf 109 G-6 & B-17F",
+      "Akhir Kisah": "Bersahabat seumur hidup (1990)"
+    },
+    "commanders": [
+      "Franz Stigler",
+      "Charlie Brown"
+    ],
+    "operations": [
+      "Serangan Udara Bremen (1943)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Charlie_Brown_and_Franz_Stigler_incident",
+    "image_url": "",
+    "is_portrait": false
+  },
+  {
+    "id": "hero-jp-iwo-jima",
+    "category": "heroic",
+    "era": "WWII",
+    "faction": "Poros",
+    "country": "Jepang",
+    "name": "Pertahanan Pulau Iwo Jima",
+    "subtitle": "Strategi Terowongan Gunung Suribachi",
+    "role": "Pertahanan Ekstrem",
+    "active_years": "Feb–Mar 1945",
+    "summary": "Di bawah pimpinan Jenderal Tadamichi Kuribayashi, sekitar 21.000 tentara Jepang mempertahankan pulau vulkanik kecil Iwo Jima melalui jaringan terowongan bawah tanah sepanjang 18 km.",
+    "why_important": "Tanpa dukungan udara atau laut dan tahu kemenangan hampir mustahil, strategi pertahanan disiplin mereka menahan laju marinir AS selama 36 hari penuh—salah satu pertempuran paling sengit dalam sejarah Pasifik.",
+    "specs": {
+      "Lokasi": "Pulau Iwo Jima, Pasifik",
+      "Durasi": "36 hari",
+      "Terowongan": "±18 km di bawah tanah",
+      "Komandan": "Tadamichi Kuribayashi"
+    },
+    "commanders": [
+      "Tadamichi Kuribayashi"
+    ],
+    "operations": [
+      "Pertempuran Iwo Jima (1945)"
+    ],
+    "status": "Verified",
+    "wiki_title": "Battle_of_Iwo_Jima",
+    "image_url": "",
+    "is_portrait": false
+  },
   {
     "id": "us-101st-airborne",
     "category": "units",
@@ -224,7 +947,8 @@
     ],
     "status": "Verified",
     "wiki_title": "101st_Airborne_Division",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "uk-sas",
@@ -254,7 +978,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Special_Air_Service",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "su-guards-tank",
@@ -284,7 +1009,8 @@
     ],
     "status": "Verified",
     "wiki_title": "1st_Guards_Tank_Army_(Soviet_Union)",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-afrika-korps",
@@ -314,7 +1040,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Afrika_Korps",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "jp-snlf",
@@ -343,7 +1070,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Special_Naval_Landing_Forces",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "us-m4-sherman",
@@ -365,7 +1093,7 @@
       "Produksi": "±49.234 unit"
     },
     "commanders": [
-      "George S. Patton (komandan korps pengguna)",
+      "George S. Patton",
       "Creighton Abrams"
     ],
     "operations": [
@@ -375,7 +1103,8 @@
     ],
     "status": "Verified",
     "wiki_title": "M4_Sherman",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "su-t34-85",
@@ -405,7 +1134,8 @@
     ],
     "status": "Verified",
     "wiki_title": "T-34",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-panzer-vi-tiger",
@@ -436,7 +1166,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Tiger_I",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-panther",
@@ -458,7 +1189,7 @@
       "Produksi": "±6.000 unit"
     },
     "commanders": [
-      "Heinz Guderian (penggagas doktrin)"
+      "Heinz Guderian"
     ],
     "operations": [
       "Pertempuran Kursk (1943)",
@@ -467,7 +1198,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Panther_tank",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "jp-type-97-chi-ha",
@@ -497,7 +1229,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Type_97_Chi-Ha_medium_tank",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "us-p51-mustang",
@@ -519,8 +1252,8 @@
       "Produksi": "±15.000+ unit"
     },
     "commanders": [
-      "Chuck Yeager (ace)",
-      "Jimmy Doolittle (komandan 8th Air Force)"
+      "Chuck Yeager",
+      "Jimmy Doolittle"
     ],
     "operations": [
       "Pengawalan Pemboman Berlin (1944)",
@@ -528,7 +1261,8 @@
     ],
     "status": "Verified",
     "wiki_title": "North_American_P-51_Mustang",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "uk-spitfire",
@@ -543,15 +1277,15 @@
     "summary": "Pesawat tempur ikonik Inggris dengan desain sayap elips yang membuatnya sangat lincah saat berduel di udara (dogfight).",
     "why_important": "Menjadi simbol perlawanan Inggris selama Battle of Britain ketika berhasil menahan upaya Jerman menguasai langit Inggris pada tahun 1940.",
     "specs": {
-      "Kecepatan Maks": "594–650 km/jam (tergantung varian)",
-      "Senjata": "8× senapan mesin / kombinasi meriam 20 mm",
+      "Kecepatan Maks": "594–650 km/jam",
+      "Senjata": "8× senapan mesin / meriam 20 mm",
       "Kru": "1 pilot",
       "Mesin": "Rolls-Royce Merlin / Griffon",
       "Produksi": "±20.351 unit"
     },
     "commanders": [
       "Hugh Dowding",
-      "Douglas Bader (ace)"
+      "Douglas Bader"
     ],
     "operations": [
       "Battle of Britain (1940)",
@@ -559,7 +1293,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Supermarine_Spitfire",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "su-il2-sturmovik",
@@ -577,11 +1312,11 @@
       "Kecepatan Maks": "414 km/jam",
       "Senjata": "2× meriam 23 mm, roket & bom",
       "Kru": "1–2 orang",
-      "Perlindungan": "Bak lapis baja di kokpit",
+      "Perlindungan": "Bak lapis baja kokpit",
       "Produksi": "36.183 unit"
     },
     "commanders": [
-      "Sergey Ilyushin (desainer)"
+      "Sergey Ilyushin"
     ],
     "operations": [
       "Pertempuran Kursk (1943)",
@@ -589,7 +1324,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Ilyushin_Il-2",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-bf109",
@@ -607,11 +1343,10 @@
       "Kecepatan Maks": "640 km/jam (varian G)",
       "Senjata": "Meriam 20 mm & senapan mesin",
       "Kru": "1 pilot",
-      "Produksi": "±33.984 unit",
-      "Era": "Awal–Akhir WWII"
+      "Produksi": "±33.984 unit"
     },
     "commanders": [
-      "Erich Hartmann (ace)",
+      "Erich Hartmann",
       "Adolf Galland"
     ],
     "operations": [
@@ -621,7 +1356,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Messerschmitt_Bf_109",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "jp-a6m-zero",
@@ -643,7 +1379,7 @@
       "Produksi": "±10.939 unit"
     },
     "commanders": [
-      "Saburo Sakai (ace)"
+      "Saburo Sakai"
     ],
     "operations": [
       "Serangan Pearl Harbor (1941)",
@@ -651,7 +1387,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Mitsubishi_A6M_Zero",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "us-gato-class",
@@ -673,7 +1410,7 @@
       "Dibangun": "77 unit"
     },
     "commanders": [
-      "Charles A. Lockwood (komandan armada kapal selam)"
+      "Charles A. Lockwood"
     ],
     "operations": [
       "Blokade Laut Pasifik (1942–1945)",
@@ -681,7 +1418,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Gato-class_submarine",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-uboat-type-vii",
@@ -711,7 +1449,8 @@
     ],
     "status": "Verified",
     "wiki_title": "German_Type_VII_submarine",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "jp-i400",
@@ -728,7 +1467,7 @@
     "specs": {
       "Panjang": "122 meter",
       "Kapasitas": "3 pesawat Seiran",
-      "Jangkauan": "±69.400 km (keliling dunia 1,5x)",
+      "Jangkauan": "±69.400 km",
       "Kru": "±144 personel",
       "Dibangun": "3 unit"
     },
@@ -740,7 +1479,8 @@
     ],
     "status": "Verified",
     "wiki_title": "I-400-class_submarine",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "us-uss-enterprise-cv6",
@@ -772,7 +1512,8 @@
     ],
     "status": "Verified",
     "wiki_title": "USS_Enterprise_(CV-6)",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "us-iowa-class",
@@ -783,7 +1524,7 @@
     "name": "Iowa-class Battleship",
     "subtitle": "Kapal Tempur Cepat AS",
     "role": "Fast Battleship",
-    "active_years": "1943–1945 (dipakai lagi s.d. 1990-an)",
+    "active_years": "1943–1945",
     "summary": "Seri kapal tempur (battleship) modern AS yang memadukan meriam raksasa 16 inci dengan kecepatan tinggi agar bisa mengawal gugus tugas kapal induk.",
     "why_important": "USS Missouri (salah satu kapal kelas ini) menjadi lokasi penandatanganan resmi menyerahnya Jepang pada 2 September 1945 yang mengakhiri Perang Dunia II.",
     "specs": {
@@ -794,7 +1535,7 @@
       "Dibangun": "4 unit"
     },
     "commanders": [
-      "Chester W. Nimitz (panglima armada)"
+      "Chester W. Nimitz"
     ],
     "operations": [
       "Invasi Okinawa (1945)",
@@ -802,7 +1543,8 @@
     ],
     "status": "Verified",
     "wiki_title": "Iowa-class_battleship",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "de-bismarck",
@@ -832,7 +1574,8 @@
     ],
     "status": "Verified",
     "wiki_title": "German_battleship_Bismarck",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   },
   {
     "id": "jp-yamato",
@@ -854,7 +1597,7 @@
       "Kru": "±2.750+ personel"
     },
     "commanders": [
-      "Isoroku Yamamoto (armada)",
+      "Isoroku Yamamoto",
       "Seiichi Itō"
     ],
     "operations": [
@@ -863,11 +1606,16 @@
     ],
     "status": "Verified",
     "wiki_title": "Japanese_battleship_Yamato",
-    "image_url": ""
+    "image_url": "",
+    "is_portrait": false
   }
 ];
 
+    const CAT_ORDER = ["leaders", "commanders", "heroic", "units", "armor", "aircraft", "submarines", "warships"];
     const CAT_META = {
+      leaders: { label: "Pemimpin Negara", icon: "👑" },
+      commanders: { label: "Jenderal & Prajurit", icon: "🎖️" },
+      heroic: { label: "Kisah Heroik", icon: "🔥" },
       units: { label: "Pasukan", icon: "🪖" },
       armor: { label: "Tank", icon: "🛡️" },
       aircraft: { label: "Pesawat", icon: "✈️" },
@@ -875,15 +1623,13 @@
       warships: { label: "Kapal Perang", icon: "⚓" }
     };
 
-    const IMG_CACHE_KEY = "dossier_ww2_img_cache_v1";
+    const IMG_CACHE_KEY = "dossier_ww2_img_cache_v2";
     let imageCache = {};
-    try {
-      imageCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}");
-    } catch (e) {
-      imageCache = {};
-    }
+    try { imageCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}"); } catch (e) { imageCache = {}; }
 
     let activeCategory = "all";
+    let activeFaction = "all";
+    let viewMode = window.innerWidth < 640 ? "list" : "grid";
     let compareMode = false;
     let compareIds = [];
 
@@ -897,18 +1643,15 @@
     }
 
     function saveCache() {
-      try {
-        localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imageCache));
-      } catch (e) {}
+      try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imageCache)); } catch (e) {}
     }
 
     async function fetchWikiThumb(item) {
       if (item.image_url && item.image_url.trim()) return item.image_url.trim();
       if (imageCache[item.id]) return imageCache[item.id];
       if (!item.wiki_title) return "";
-
       try {
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wiki_title)}`);
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.wiki_title}`);
         if (!res.ok) return "";
         const data = await res.json();
         const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || "";
@@ -925,31 +1668,48 @@
       const statusEl = document.getElementById("img-sync-status");
       const missing = ARCHIVE_DATA.filter((item) => !getItemImage(item) && item.wiki_title);
       if (missing.length === 0) {
-        statusEl.textContent = "FOTO SIAP • KLIK KARTU";
+        statusEl.textContent = "FOTO SIAP";
         return;
       }
-
       statusEl.textContent = `MEMUAT ${missing.length} FOTO...`;
-      await Promise.allSettled(
-        missing.map(async (item) => {
-          const url = await fetchWikiThumb(item);
-          if (url) {
-            const imgWrap = document.getElementById(`card-img-wrap-${item.id}`);
-            if (imgWrap) {
-              imgWrap.innerHTML = `<img src="${esc(url)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover opacity-90" onerror="this.remove()" />`;
+      const batchSize = 8;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const batch = missing.slice(i, i + batchSize);
+        await Promise.allSettled(
+          batch.map(async (item) => {
+            const url = await fetchWikiThumb(item);
+            if (url) {
+              const wrap = document.getElementById(`img-wrap-${item.id}`);
+              if (wrap) {
+                const posCls = item.is_portrait ? "object-top" : "object-center";
+                wrap.innerHTML = `<img src="${esc(url)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover ${posCls}" onerror="this.parentElement.innerHTML='${(CAT_META[item.category]||{icon:'📄'}).icon}'" />`;
+              }
             }
-          }
-        })
-      );
-      statusEl.textContent = "FOTO SIAP • KLIK KARTU";
+          })
+        );
+        const done = Math.min(i + batchSize, missing.length);
+        statusEl.textContent = `FOTO ${done}/${missing.length}`;
+      }
+      statusEl.textContent = "FOTO SIAP";
     }
 
     window.refreshWikiImages = () => {
       localStorage.removeItem(IMG_CACHE_KEY);
       imageCache = {};
       closeGuideModal();
-      renderCards();
+      renderSections();
       hydrateImages();
+    };
+
+    function updateViewBtn() {
+      const btn = document.getElementById("view-toggle-btn");
+      btn.textContent = viewMode === "grid" ? "☰ List" : "⊞ Grid";
+    }
+
+    window.toggleViewMode = () => {
+      viewMode = viewMode === "grid" ? "list" : "grid";
+      updateViewBtn();
+      renderSections();
     };
 
     function initFilters() {
@@ -958,106 +1718,171 @@
       const sel = document.getElementById("country-filter");
       sel.innerHTML = `<option value="all">Semua Negara</option>` +
         countries.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      renderCategoryPills();
+      updateViewBtn();
+    }
+
+    function renderCategoryPills() {
+      const counts = { all: ARCHIVE_DATA.length };
+      CAT_ORDER.forEach((c) => { counts[c] = ARCHIVE_DATA.filter((d) => d.category === c).length; });
+
+      const container = document.getElementById("category-pills");
+      const pillHtml = (cat, label) => {
+        const isActive = activeCategory === cat;
+        const cls = isActive
+          ? "shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition"
+          : "shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#12171d] border border-white/10 text-zinc-300 hover:border-white/25 transition";
+        return `<button onclick="setCategory('${cat}')" class="${cls}">${label} <span class="opacity-70">(${counts[cat] || 0})</span></button>`;
+      };
+
+      container.innerHTML = pillHtml("all", "Semua") +
+        CAT_ORDER.map((c) => pillHtml(c, `${CAT_META[c].icon} ${CAT_META[c].label}`)).join("");
     }
 
     window.setCategory = (cat) => {
       activeCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach((btn) => {
-        const isActive = btn.dataset.cat === cat;
-        btn.className = isActive
-          ? "cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition"
-          : "cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition";
-      });
-      renderCards();
+      renderCategoryPills();
+      renderSections();
     };
 
-    window.renderCards = () => {
+    window.setFaction = (fac) => {
+      activeFaction = fac;
+      document.querySelectorAll(".fac-tab").forEach((btn) => {
+        const active = btn.dataset.fac === fac;
+        if (active) {
+          btn.className = "fac-tab px-3 py-1 rounded-lg text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition";
+        } else {
+          const color = btn.dataset.fac === "Sekutu" ? "text-sky-300" : btn.dataset.fac === "Poros" ? "text-rose-300" : "text-zinc-300";
+          btn.className = `fac-tab px-3 py-1 rounded-lg text-[11px] font-medium ${color} hover:bg-white/5 transition`;
+        }
+      });
+      renderSections();
+    };
+
+    function getFilteredData() {
       const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
-      const faction = document.getElementById("faction-filter").value;
       const country = document.getElementById("country-filter").value;
 
-      const filtered = ARCHIVE_DATA.filter((item) => {
+      return ARCHIVE_DATA.filter((item) => {
         if (activeCategory !== "all" && item.category !== activeCategory) return false;
-        if (faction !== "all" && item.faction !== faction) return false;
+        if (activeFaction !== "all" && item.faction !== activeFaction) return false;
         if (country !== "all" && item.country !== country) return false;
         if (q) {
           const hay = [
             item.name, item.subtitle, item.role, item.country, item.faction,
             item.summary, item.why_important,
-            ...(item.commanders || []),
-            ...(item.operations || [])
+            ...(item.commanders || []), ...(item.operations || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
+      }).sort((a, b) => {
+        if (a.faction !== b.faction) return a.faction === "Sekutu" ? -1 : 1;
+        return a.country.localeCompare(b.country);
       });
+    }
 
-      document.getElementById("result-count").textContent = `Menampilkan ${filtered.length} dari ${ARCHIVE_DATA.length} entri`;
+    function renderCardHtml(item) {
+      const meta = CAT_META[item.category] || { label: item.category, icon: "📄" };
+      const dotCls = item.faction === "Sekutu" ? "bg-sky-400" : "bg-rose-400";
+      const textFacCls = item.faction === "Sekutu" ? "text-sky-300" : "text-rose-300";
+      const isSelected = compareIds.includes(item.id);
+      const ringCls = isSelected ? "ring-2 ring-[#d9a04a]" : "";
+      const imgUrl = getItemImage(item);
+      const posCls = item.is_portrait ? "object-top" : "object-center";
 
-      const grid = document.getElementById("cards-grid");
+      if (viewMode === "list") {
+        return `
+          <button type="button" onclick="handleCardClick('${item.id}')"
+            class="dossier-card ${ringCls} rounded-xl p-2.5 text-left flex items-center gap-3 w-full">
+            <div id="img-wrap-${item.id}" class="w-16 h-16 rounded-lg bg-[#0d1116] overflow-hidden shrink-0 flex items-center justify-center text-xl text-zinc-600 border border-white/5">
+              ${imgUrl
+                ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover ${posCls}" onerror="this.parentElement.innerHTML='${meta.icon}'" />`
+                : meta.icon}
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 text-[10px] font-mono-tech">
+                <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
+                <span class="${textFacCls}">${esc(item.faction)}</span>
+                <span class="text-zinc-500">•</span>
+                <span class="text-zinc-400 truncate">${esc(item.country)}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white leading-snug truncate">${esc(item.name)}</h4>
+              <p class="text-[11px] text-zinc-400 truncate">${esc(item.role)} • ${esc(item.active_years)}</p>
+            </div>
+            <span class="text-zinc-600 text-sm pr-1 shrink-0">›</span>
+          </button>
+        `;
+      }
+
+      const aspectCls = item.is_portrait ? "aspect-[4/3]" : "aspect-video";
+      return `
+        <button type="button" onclick="handleCardClick('${item.id}')"
+          class="dossier-card ${ringCls} rounded-2xl text-left flex flex-col overflow-hidden h-full">
+          <div id="img-wrap-${item.id}" class="w-full ${aspectCls} bg-[#0d1116] overflow-hidden flex items-center justify-center text-3xl text-zinc-700 border-b border-white/5">
+            ${imgUrl
+              ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover ${posCls}" onerror="this.parentElement.innerHTML='${meta.icon}'" />`
+              : meta.icon}
+          </div>
+          <div class="p-3.5 flex flex-col gap-1 flex-1 justify-between">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5 text-[10px] font-mono-tech">
+                <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
+                <span class="${textFacCls}">${esc(item.faction)}</span>
+                <span class="text-zinc-500">•</span>
+                <span class="text-zinc-400 truncate">${esc(item.country)}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white leading-snug">${esc(item.name)}</h4>
+              <p class="text-[11px] text-[#e8bd73] font-medium line-clamp-1">${esc(item.subtitle || item.role)}</p>
+            </div>
+            <p class="text-[10px] font-mono-tech text-zinc-500 pt-1.5 border-t border-white/5 mt-1">${esc(item.role)} • ${esc(item.active_years)}</p>
+          </div>
+        </button>
+      `;
+    }
+
+    window.renderSections = () => {
+      const filtered = getFilteredData();
+      const container = document.getElementById("sections-container");
+
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full rounded-2xl p-8 text-center text-xs text-zinc-400 bg-[#12171d] border border-white/10">Tidak ada entri yang cocok dengan filter atau pencarianmu.</div>`;
+        container.innerHTML = `<div class="rounded-2xl p-8 text-center text-xs text-zinc-400 bg-[#12171d] border border-white/10">Tidak ada entri yang cocok dengan filter atau pencarianmu.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((item) => {
-        const meta = CAT_META[item.category] || { label: item.category, icon: "📄" };
-        const factionCls = item.faction === "Sekutu"
-          ? "bg-sky-950/90 text-sky-300 border-sky-500/40"
-          : "bg-rose-950/90 text-rose-300 border-rose-500/40";
-        const isSelected = compareIds.includes(item.id);
-        const ringCls = isSelected ? "ring-2 ring-[#d9a04a]" : "";
-        const imgUrl = getItemImage(item);
+      const catsToShow = activeCategory === "all" ? CAT_ORDER : [activeCategory];
+      const gridCls = viewMode === "list"
+        ? "grid grid-cols-1 md:grid-cols-2 gap-2.5"
+        : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3";
 
+      container.innerHTML = catsToShow.map((cat) => {
+        const items = filtered.filter((d) => d.category === cat);
+        if (items.length === 0) return "";
+        const meta = CAT_META[cat];
         return `
-          <button type="button" onclick="handleCardClick('${item.id}')"
-            class="dossier-card ${ringCls} rounded-2xl text-left flex flex-col justify-between h-full">
-            
-            <!-- Area Foto 16:9 -->
-            <div class="relative w-full aspect-video bg-[#0d1116] overflow-hidden border-b border-white/5">
-              <div id="card-img-wrap-${item.id}" class="w-full h-full flex items-center justify-center text-3xl text-zinc-700">
-                ${imgUrl
-                  ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover opacity-90" onerror="this.parentElement.innerHTML='${meta.icon}'" />`
-                  : meta.icon}
-              </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#12171d] via-transparent to-black/30 pointer-events-none"></div>
-              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 text-[10px] font-mono-tech">
-                <span class="px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 text-zinc-200">${meta.icon} ${esc(meta.label.toUpperCase())}</span>
-                <span class="px-2 py-0.5 rounded-full backdrop-blur-sm border ${factionCls}">${esc(item.faction.toUpperCase())}</span>
-              </div>
+          <section class="space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span>${meta.icon}</span>
+                <span>${esc(meta.label)}</span>
+              </h3>
+              <span class="text-[11px] font-mono-tech text-zinc-400">${items.length} entri</span>
             </div>
-
-            <!-- Isi Kartu -->
-            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
-              <div class="space-y-1.5">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(item.name)}</h3>
-                  <p class="text-[11px] text-[#e8bd73] font-medium mt-0.5">${esc(item.subtitle || item.role)}</p>
-                </div>
-                <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
-              </div>
-
-              <div class="pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>${esc(item.country)}</span>
-                <span>${esc(item.active_years)}</span>
-              </div>
+            <div class="${gridCls}">
+              ${items.map(renderCardHtml).join("")}
             </div>
-          </button>
+          </section>
         `;
       }).join("");
     };
 
     window.handleCardClick = (id) => {
       if (compareMode) {
-        if (compareIds.includes(id)) {
-          compareIds = compareIds.filter((x) => x !== id);
-        } else if (compareIds.length < 2) {
-          compareIds.push(id);
-        } else {
-          compareIds[1] = id;
-        }
+        if (compareIds.includes(id)) compareIds = compareIds.filter((x) => x !== id);
+        else if (compareIds.length < 2) compareIds.push(id);
+        else compareIds[1] = id;
         updateCompareUI();
-        renderCards();
+        renderSections();
         return;
       }
       openDetailModal(id);
@@ -1071,6 +1896,8 @@
         ? "bg-sky-500/15 text-sky-400 border-sky-500/30"
         : "bg-rose-500/15 text-rose-400 border-rose-500/30";
       const imgUrl = getItemImage(item);
+      const posCls = item.is_portrait ? "object-top" : "object-center";
+      const boxAspect = item.is_portrait ? "aspect-[4/3] max-h-72 mx-auto" : "aspect-video";
 
       const specsHtml = Object.entries(item.specs || {}).map(([k, v]) => `
         <div class="bg-zinc-950/80 border border-white/5 rounded-xl p-2.5">
@@ -1094,7 +1921,6 @@
               <div class="flex items-center gap-2 flex-wrap mb-1.5 text-[10px] font-mono-tech">
                 <span class="px-2 py-0.5 rounded-full border ${factionCls}">${esc(item.faction.toUpperCase())}</span>
                 <span class="text-zinc-400">${meta.icon} ${esc(meta.label)} • ${esc(item.country)}</span>
-                <span class="text-emerald-400">✓ ${esc(item.status || "Verified")}</span>
               </div>
               <h2 class="text-lg sm:text-xl font-bold text-white leading-tight">${esc(item.name)}</h2>
               <p class="text-xs text-[#e8bd73] font-medium mt-0.5">${esc(item.subtitle)} — ${esc(item.role)} (${esc(item.active_years)})</p>
@@ -1102,30 +1928,30 @@
             <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg shrink-0">×</button>
           </div>
 
-          <div id="detail-photo-box" class="w-full aspect-video rounded-xl overflow-hidden bg-[#0d1116] border border-white/10 flex items-center justify-center text-4xl text-zinc-700">
+          <div id="detail-photo-box" class="w-full ${boxAspect} rounded-xl overflow-hidden bg-[#0d1116] border border-white/10 flex items-center justify-center text-4xl text-zinc-700">
             ${imgUrl
-              ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />`
+              ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover ${posCls}" />`
               : meta.icon}
           </div>
 
           <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
             <div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1">
-              <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Apa Itu?</p>
+              <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Ringkasan</p>
               <p class="text-zinc-200">${esc(item.summary)}</p>
             </div>
             <div class="rounded-xl p-3.5 bg-[#d9a04a]/5 border border-[#d9a04a]/25 space-y-1">
-              <p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Kenapa Penting?</p>
+              <p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Kenapa Penting / Heroik?</p>
               <p class="text-zinc-200">${esc(item.why_important)}</p>
             </div>
           </div>
 
           <div class="space-y-2">
-            <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Spesifikasi & Fakta Kunci</p>
+            <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Fakta & Spesifikasi</p>
             <div class="grid grid-cols-2 gap-2">${specsHtml}</div>
           </div>
 
           <div class="space-y-2">
-            <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Jenderal / Komandan Terkait</p>
+            <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Tokoh / Komandan Terkait</p>
             <div class="flex flex-wrap gap-1.5">${cmdHtml || '<span class="text-xs text-zinc-500">—</span>'}</div>
           </div>
 
@@ -1141,7 +1967,7 @@
         const fetched = await fetchWikiThumb(item);
         const box = document.getElementById("detail-photo-box");
         if (fetched && box) {
-          box.innerHTML = `<img src="${esc(fetched)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />`;
+          box.innerHTML = `<img src="${esc(fetched)}" alt="${esc(item.name)}" class="w-full h-full object-cover ${posCls}" />`;
         }
       }
     };
@@ -1151,19 +1977,18 @@
       if (e.target.id === "detail-modal") closeDetailModal();
     });
 
-    // Mode Bandingkan
     window.toggleCompareMode = () => {
       compareMode = !compareMode;
       compareIds = [];
       updateCompareUI();
-      renderCards();
+      renderSections();
     };
 
     window.clearCompare = () => {
       compareMode = false;
       compareIds = [];
       updateCompareUI();
-      renderCards();
+      renderSections();
     };
 
     function updateCompareUI() {
@@ -1179,16 +2004,16 @@
       topBtn.classList.toggle("text-zinc-200", !compareMode);
 
       if (compareIds.length === 0) {
-        txt.textContent = "Pilih 2 kartu untuk melihat perbandingannya berdampingan.";
+        txt.textContent = "Pilih 2 entri untuk dibandingkan berdampingan.";
         btn.disabled = true;
       } else if (compareIds.length === 1) {
         const a = ARCHIVE_DATA.find((x) => x.id === compareIds[0]);
-        txt.textContent = `Terpilih: ${a.name} — pilih 1 kartu lagi.`;
+        txt.textContent = `Terpilih: ${a.name} — pilih 1 entri lagi.`;
         btn.disabled = true;
       } else {
         const a = ARCHIVE_DATA.find((x) => x.id === compareIds[0]);
         const b = ARCHIVE_DATA.find((x) => x.id === compareIds[1]);
-        txt.textContent = `Siap dibandingkan: ${a.name} vs ${b.name}`;
+        txt.textContent = `${a.name} vs ${b.name}`;
         btn.disabled = false;
       }
     }
@@ -1202,10 +2027,11 @@
       const buildCol = (item) => {
         const imgUrl = getItemImage(item);
         const meta = CAT_META[item.category] || { icon: "📄" };
+        const posCls = item.is_portrait ? "object-top" : "object-center";
         return `
           <div class="rounded-xl p-3 bg-zinc-950/70 border border-white/10 space-y-2.5">
             <div class="w-full aspect-video rounded-lg overflow-hidden bg-[#0d1116] flex items-center justify-center text-2xl text-zinc-700">
-              ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />` : meta.icon}
+              ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover ${posCls}" />` : meta.icon}
             </div>
             <div>
               <p class="text-[10px] font-mono-tech text-zinc-400">${esc(item.country)} • ${esc(item.faction)}</p>
@@ -1224,12 +2050,7 @@
         `;
       };
 
-      document.getElementById("compare-content").innerHTML = `
-        <div class="grid grid-cols-2 gap-3">
-          ${buildCol(a)}
-          ${buildCol(b)}
-        </div>
-      `;
+      document.getElementById("compare-content").innerHTML = `<div class="grid grid-cols-2 gap-3">${buildCol(a)}${buildCol(b)}</div>`;
       document.getElementById("compare-modal").classList.remove("hidden");
     };
 
@@ -1245,7 +2066,7 @@
     });
 
     initFilters();
-    renderCards();
+    renderSections();
     hydrateImages();
   </script>
 </body>
