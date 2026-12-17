@@ -24,10 +24,17 @@
       background: #12171d;
       border: 1px solid rgba(255, 255, 255, 0.07);
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      overflow: hidden;
     }
     .dossier-card:hover {
       border-color: rgba(217, 160, 74, 0.45);
       background: #161c24;
+    }
+    .dossier-card:hover .card-img {
+      transform: scale(1.04);
+    }
+    .card-img {
+      transition: transform 0.3s ease;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -72,13 +79,13 @@
     <section class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10 space-y-2.5">
       <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono-tech">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        ARSIP TERVERIFIKASI • <span id="stat-total">0</span> ENTRI
+        ARSIP TERVERIFIKASI • <span id="stat-total">0</span> ENTRI • AUTO-FOTO
       </div>
       <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
         Ensiklopedia Ringkas Perang Dunia II
       </h2>
       <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-2xl">
-        Kumpulan profil pasukan elit, tank, pesawat tempur, kapal selam, dan kapal perang dari kubu <span class="text-sky-400 font-medium">Sekutu</span> dan <span class="text-rose-400 font-medium">Poros</span>. Ditulis dengan bahasa yang santai dan mudah dipahami.
+        Kumpulan profil pasukan elit, tank, pesawat tempur, kapal selam, dan kapal perang dari kubu <span class="text-sky-400 font-medium">Sekutu</span> dan <span class="text-rose-400 font-medium">Poros</span>. Foto arsip ditarik otomatis dari Wikipedia dan disimpan di cache browser agar tetap cepat saat dibuka ulang.
       </p>
     </section>
 
@@ -135,7 +142,7 @@
     <!-- Jumlah Hasil -->
     <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400 px-0.5">
       <span id="result-count">Menampilkan 0 entri</span>
-      <span>KLIK KARTU UNTUK DETAIL</span>
+      <span id="img-sync-status">MEMUAT FOTO...</span>
     </div>
 
     <!-- Grid Kartu -->
@@ -166,19 +173,21 @@
   <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
     <div class="bg-[#12171d] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 sm:p-6 space-y-3 text-xs sm:text-sm leading-relaxed text-zinc-300">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <h3 class="text-sm sm:text-base font-bold text-white">Cara Tambah / Update Data</h3>
+        <h3 class="text-sm sm:text-base font-bold text-white">Cara Tambah / Update Data & Foto</h3>
         <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg leading-none">×</button>
       </div>
-      <p>Web ini sengaja dibuat <strong>1 file utuh</strong> (zero-build) biar gampang diedit langsung dari iPhone lewat GitHub + Vercel:</p>
+      <p>Web ini <strong>1 file utuh</strong> (zero-build), gampang diedit langsung dari iPhone lewat GitHub + Vercel:</p>
       <ol class="list-decimal list-inside space-y-2 text-zinc-300">
-        <li>Buka repo web ini di <strong>GitHub</strong>, lalu ketuk file <code class="font-mono-tech text-[#e8bd73]">index.html</code>.</li>
-        <li>Tekan ikon <strong>pensil (Edit)</strong>.</li>
-        <li>Cari bagian <code class="font-mono-tech text-[#e8bd73]">const ARCHIVE_DATA = [</code> di bagian bawah kode.</li>
-        <li>Salin 1 blok objek (dari <code>{</code> sampai <code>},</code>), tempel di bawahnya, lalu ganti nama, negara, spesifikasi, dan penjelasannya.</li>
+        <li>Buka repo di <strong>GitHub</strong>, ketuk file <code class="font-mono-tech text-[#e8bd73]">index.html</code>, lalu tekan ikon <strong>pensil (Edit)</strong>.</li>
+        <li>Cari bagian <code class="font-mono-tech text-[#e8bd73]">const ARCHIVE_DATA = [</code>.</li>
+        <li>Untuk <strong>foto otomatis</strong>, cukup isi <code class="font-mono-tech text-[#e8bd73]">"wiki_title"</code> dengan judul artikel Wikipedia bahasa Inggris (contoh: <code class="font-mono-tech text-zinc-200">"Tiger_I"</code>).</li>
+        <li>Kalau ingin pakai <strong>foto pilihan sendiri</strong>, tempel URL langsung (<code>.jpg</code>/<code>.png</code>) ke dalam <code class="font-mono-tech text-[#e8bd73]">"image_url"</code> — itu akan memprioritaskan fotomu di atas foto Wikipedia.</li>
         <li>Tekan <strong>Commit changes</strong>. Vercel otomatis memperbarui web dalam ~15 detik.</li>
       </ol>
-      <div class="rounded-xl p-3 bg-zinc-950 border border-white/10 text-[11px] font-mono-tech text-zinc-400">
-        Tip: Nilai kategori yang valid: "units", "armor", "aircraft", "submarines", "warships".
+      <div class="pt-1 flex justify-end">
+        <button onclick="refreshWikiImages()" class="px-3 py-1.5 rounded-lg bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-200 hover:border-[#d9a04a]/50">
+          ↻ Muat Ulang Cache Foto
+        </button>
       </div>
     </div>
   </div>
@@ -213,7 +222,9 @@
       "Operasi Market Garden (1944)",
       "Pertempuran Bulge / Bastogne (1944–1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "101st_Airborne_Division",
+    "image_url": ""
   },
   {
     "id": "uk-sas",
@@ -241,7 +252,9 @@
       "Serbuan Gurun Afrika Utara (1941–1942)",
       "Operasi D-Day & Prancis (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Special_Air_Service",
+    "image_url": ""
   },
   {
     "id": "su-guards-tank",
@@ -269,7 +282,9 @@
       "Operasi Vistula–Oder (1945)",
       "Pertempuran Berlin (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "1st_Guards_Tank_Army_(Soviet_Union)",
+    "image_url": ""
   },
   {
     "id": "de-afrika-korps",
@@ -297,7 +312,9 @@
       "Pertempuran Gazala (1942)",
       "El Alamein (1942)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Afrika_Korps",
+    "image_url": ""
   },
   {
     "id": "jp-snlf",
@@ -324,7 +341,9 @@
       "Invasi Manado & Tarakan (1942)",
       "Pertempuran Tarawa (1943)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Special_Naval_Landing_Forces",
+    "image_url": ""
   },
   {
     "id": "us-m4-sherman",
@@ -354,7 +373,9 @@
       "Normandia (1944)",
       "Pertempuran Bulge (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "M4_Sherman",
+    "image_url": ""
   },
   {
     "id": "su-t34-85",
@@ -382,7 +403,9 @@
       "Operasi Bagration (1944)",
       "Pertempuran Berlin (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "T-34",
+    "image_url": ""
   },
   {
     "id": "de-panzer-vi-tiger",
@@ -411,7 +434,9 @@
       "Pertempuran Kursk (1943)",
       "Normandia / Villers-Bocage (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Tiger_I",
+    "image_url": ""
   },
   {
     "id": "de-panther",
@@ -440,7 +465,9 @@
       "Normandia (1944)",
       "Pertempuran Bulge (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Panther_tank",
+    "image_url": ""
   },
   {
     "id": "jp-type-97-chi-ha",
@@ -468,7 +495,9 @@
       "Invasi Malaya & Filipina (1941–1942)",
       "Pertempuran Iwo Jima (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Type_97_Chi-Ha_medium_tank",
+    "image_url": ""
   },
   {
     "id": "us-p51-mustang",
@@ -497,7 +526,9 @@
       "Pengawalan Pemboman Berlin (1944)",
       "Invasi Normandia (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "North_American_P-51_Mustang",
+    "image_url": ""
   },
   {
     "id": "uk-spitfire",
@@ -526,7 +557,9 @@
       "Battle of Britain (1940)",
       "Operasi Overlord (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Supermarine_Spitfire",
+    "image_url": ""
   },
   {
     "id": "su-il2-sturmovik",
@@ -554,7 +587,9 @@
       "Pertempuran Kursk (1943)",
       "Pertempuran Berlin (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Ilyushin_Il-2",
+    "image_url": ""
   },
   {
     "id": "de-bf109",
@@ -584,7 +619,9 @@
       "Battle of Britain (1940)",
       "Front Timur"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Messerschmitt_Bf_109",
+    "image_url": ""
   },
   {
     "id": "jp-a6m-zero",
@@ -612,7 +649,9 @@
       "Serangan Pearl Harbor (1941)",
       "Pertempuran Midway (1942)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Mitsubishi_A6M_Zero",
+    "image_url": ""
   },
   {
     "id": "us-gato-class",
@@ -640,7 +679,9 @@
       "Blokade Laut Pasifik (1942–1945)",
       "Pertempuran Laut Filipina (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Gato-class_submarine",
+    "image_url": ""
   },
   {
     "id": "de-uboat-type-vii",
@@ -668,7 +709,9 @@
     "operations": [
       "Pertempuran Atlantik (1939–1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "German_Type_VII_submarine",
+    "image_url": ""
   },
   {
     "id": "jp-i400",
@@ -695,7 +738,9 @@
     "operations": [
       "Rencana Serangan Terusan Panama / Ulithi (batal, 1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "I-400-class_submarine",
+    "image_url": ""
   },
   {
     "id": "us-uss-enterprise-cv6",
@@ -725,7 +770,9 @@
       "Kampanye Guadalcanal (1942)",
       "Teluk Leyte (1944)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "USS_Enterprise_(CV-6)",
+    "image_url": ""
   },
   {
     "id": "us-iowa-class",
@@ -753,7 +800,9 @@
       "Invasi Okinawa (1945)",
       "Penandatanganan Menyerahnya Jepang (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Iowa-class_battleship",
+    "image_url": ""
   },
   {
     "id": "de-bismarck",
@@ -781,7 +830,9 @@
     "operations": [
       "Operasi Rheinübung / Selat Denmark (1941)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "German_battleship_Bismarck",
+    "image_url": ""
   },
   {
     "id": "jp-yamato",
@@ -810,7 +861,9 @@
       "Pertempuran Teluk Leyte (1944)",
       "Operasi Ten-Go (1945)"
     ],
-    "status": "Verified"
+    "status": "Verified",
+    "wiki_title": "Japanese_battleship_Yamato",
+    "image_url": ""
   }
 ];
 
@@ -822,6 +875,14 @@
       warships: { label: "Kapal Perang", icon: "⚓" }
     };
 
+    const IMG_CACHE_KEY = "dossier_ww2_img_cache_v1";
+    let imageCache = {};
+    try {
+      imageCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}");
+    } catch (e) {
+      imageCache = {};
+    }
+
     let activeCategory = "all";
     let compareMode = false;
     let compareIds = [];
@@ -829,6 +890,67 @@
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
+
+    function getItemImage(item) {
+      if (item.image_url && item.image_url.trim()) return item.image_url.trim();
+      return imageCache[item.id] || "";
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imageCache));
+      } catch (e) {}
+    }
+
+    async function fetchWikiThumb(item) {
+      if (item.image_url && item.image_url.trim()) return item.image_url.trim();
+      if (imageCache[item.id]) return imageCache[item.id];
+      if (!item.wiki_title) return "";
+
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wiki_title)}`);
+        if (!res.ok) return "";
+        const data = await res.json();
+        const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || "";
+        if (url) {
+          imageCache[item.id] = url;
+          saveCache();
+          return url;
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    async function hydrateImages() {
+      const statusEl = document.getElementById("img-sync-status");
+      const missing = ARCHIVE_DATA.filter((item) => !getItemImage(item) && item.wiki_title);
+      if (missing.length === 0) {
+        statusEl.textContent = "FOTO SIAP • KLIK KARTU";
+        return;
+      }
+
+      statusEl.textContent = `MEMUAT ${missing.length} FOTO...`;
+      await Promise.allSettled(
+        missing.map(async (item) => {
+          const url = await fetchWikiThumb(item);
+          if (url) {
+            const imgWrap = document.getElementById(`card-img-wrap-${item.id}`);
+            if (imgWrap) {
+              imgWrap.innerHTML = `<img src="${esc(url)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover opacity-90" onerror="this.remove()" />`;
+            }
+          }
+        })
+      );
+      statusEl.textContent = "FOTO SIAP • KLIK KARTU";
+    }
+
+    window.refreshWikiImages = () => {
+      localStorage.removeItem(IMG_CACHE_KEY);
+      imageCache = {};
+      closeGuideModal();
+      renderCards();
+      hydrateImages();
+    };
 
     function initFilters() {
       document.getElementById("stat-total").textContent = ARCHIVE_DATA.length;
@@ -881,31 +1003,44 @@
       grid.innerHTML = filtered.map((item) => {
         const meta = CAT_META[item.category] || { label: item.category, icon: "📄" };
         const factionCls = item.faction === "Sekutu"
-          ? "bg-sky-500/15 text-sky-400 border-sky-500/30"
-          : "bg-rose-500/15 text-rose-400 border-rose-500/30";
+          ? "bg-sky-950/90 text-sky-300 border-sky-500/40"
+          : "bg-rose-950/90 text-rose-300 border-rose-500/40";
         const isSelected = compareIds.includes(item.id);
         const ringCls = isSelected ? "ring-2 ring-[#d9a04a]" : "";
+        const imgUrl = getItemImage(item);
 
         return `
           <button type="button" onclick="handleCardClick('${item.id}')"
-            class="dossier-card ${ringCls} rounded-2xl p-4 text-left flex flex-col justify-between gap-3 h-full">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-mono-tech">
-                <span class="text-zinc-400">${meta.icon} ${esc(meta.label.toUpperCase())}</span>
-                <span class="px-2 py-0.5 rounded-full border ${factionCls}">${esc(item.faction.toUpperCase())}</span>
+            class="dossier-card ${ringCls} rounded-2xl text-left flex flex-col justify-between h-full">
+            
+            <!-- Area Foto 16:9 -->
+            <div class="relative w-full aspect-video bg-[#0d1116] overflow-hidden border-b border-white/5">
+              <div id="card-img-wrap-${item.id}" class="w-full h-full flex items-center justify-center text-3xl text-zinc-700">
+                ${imgUrl
+                  ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" loading="lazy" class="card-img w-full h-full object-cover opacity-90" onerror="this.parentElement.innerHTML='${meta.icon}'" />`
+                  : meta.icon}
               </div>
-
-              <div>
-                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(item.name)}</h3>
-                <p class="text-[11px] text-[#e8bd73] font-medium mt-0.5">${esc(item.subtitle || item.role)}</p>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#12171d] via-transparent to-black/30 pointer-events-none"></div>
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 text-[10px] font-mono-tech">
+                <span class="px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-sm border border-white/15 text-zinc-200">${meta.icon} ${esc(meta.label.toUpperCase())}</span>
+                <span class="px-2 py-0.5 rounded-full backdrop-blur-sm border ${factionCls}">${esc(item.faction.toUpperCase())}</span>
               </div>
-
-              <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
             </div>
 
-            <div class="pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-              <span>${esc(item.country)}</span>
-              <span>${esc(item.active_years)}</span>
+            <!-- Isi Kartu -->
+            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div class="space-y-1.5">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(item.name)}</h3>
+                  <p class="text-[11px] text-[#e8bd73] font-medium mt-0.5">${esc(item.subtitle || item.role)}</p>
+                </div>
+                <p class="text-xs text-zinc-300 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+              </div>
+
+              <div class="pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>${esc(item.country)}</span>
+                <span>${esc(item.active_years)}</span>
+              </div>
             </div>
           </button>
         `;
@@ -928,13 +1063,14 @@
       openDetailModal(id);
     };
 
-    window.openDetailModal = (id) => {
+    window.openDetailModal = async (id) => {
       const item = ARCHIVE_DATA.find((x) => x.id === id);
       if (!item) return;
       const meta = CAT_META[item.category] || { label: item.category, icon: "📄" };
       const factionCls = item.faction === "Sekutu"
         ? "bg-sky-500/15 text-sky-400 border-sky-500/30"
         : "bg-rose-500/15 text-rose-400 border-rose-500/30";
+      const imgUrl = getItemImage(item);
 
       const specsHtml = Object.entries(item.specs || {}).map(([k, v]) => `
         <div class="bg-zinc-950/80 border border-white/5 rounded-xl p-2.5">
@@ -966,6 +1102,12 @@
             <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg shrink-0">×</button>
           </div>
 
+          <div id="detail-photo-box" class="w-full aspect-video rounded-xl overflow-hidden bg-[#0d1116] border border-white/10 flex items-center justify-center text-4xl text-zinc-700">
+            ${imgUrl
+              ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />`
+              : meta.icon}
+          </div>
+
           <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
             <div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1">
               <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Apa Itu?</p>
@@ -994,6 +1136,14 @@
         </div>
       `;
       document.getElementById("detail-modal").classList.remove("hidden");
+
+      if (!imgUrl && item.wiki_title) {
+        const fetched = await fetchWikiThumb(item);
+        const box = document.getElementById("detail-photo-box");
+        if (fetched && box) {
+          box.innerHTML = `<img src="${esc(fetched)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />`;
+        }
+      }
     };
 
     window.closeDetailModal = () => document.getElementById("detail-modal").classList.add("hidden");
@@ -1049,23 +1199,30 @@
       const b = ARCHIVE_DATA.find((x) => x.id === compareIds[1]);
       if (!a || !b) return;
 
-      const buildCol = (item) => `
-        <div class="rounded-xl p-3.5 bg-zinc-950/70 border border-white/10 space-y-2.5">
-          <div>
-            <p class="text-[10px] font-mono-tech text-zinc-400">${esc(item.country)} • ${esc(item.faction)}</p>
-            <h4 class="text-sm font-bold text-white leading-snug">${esc(item.name)}</h4>
-            <p class="text-[11px] text-[#e8bd73]">${esc(item.role)}</p>
+      const buildCol = (item) => {
+        const imgUrl = getItemImage(item);
+        const meta = CAT_META[item.category] || { icon: "📄" };
+        return `
+          <div class="rounded-xl p-3 bg-zinc-950/70 border border-white/10 space-y-2.5">
+            <div class="w-full aspect-video rounded-lg overflow-hidden bg-[#0d1116] flex items-center justify-center text-2xl text-zinc-700">
+              ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover" />` : meta.icon}
+            </div>
+            <div>
+              <p class="text-[10px] font-mono-tech text-zinc-400">${esc(item.country)} • ${esc(item.faction)}</p>
+              <h4 class="text-sm font-bold text-white leading-snug">${esc(item.name)}</h4>
+              <p class="text-[11px] text-[#e8bd73]">${esc(item.role)}</p>
+            </div>
+            <div class="space-y-1.5 text-[11px] border-t border-white/5 pt-2">
+              ${Object.entries(item.specs || {}).map(([k, v]) => `
+                <div class="flex flex-col">
+                  <span class="text-zinc-500 font-mono-tech text-[10px]">${esc(k)}</span>
+                  <span class="text-zinc-100 font-medium">${esc(v)}</span>
+                </div>
+              `).join("")}
+            </div>
           </div>
-          <div class="space-y-1.5 text-[11px] border-t border-white/5 pt-2">
-            ${Object.entries(item.specs || {}).map(([k, v]) => `
-              <div class="flex flex-col">
-                <span class="text-zinc-500 font-mono-tech text-[10px]">${esc(k)}</span>
-                <span class="text-zinc-100 font-medium">${esc(v)}</span>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
+        `;
+      };
 
       document.getElementById("compare-content").innerHTML = `
         <div class="grid grid-cols-2 gap-3">
@@ -1089,6 +1246,7 @@
 
     initFilters();
     renderCards();
+    hydrateImages();
   </script>
 </body>
 </html>
