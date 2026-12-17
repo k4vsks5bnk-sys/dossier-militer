@@ -199,7 +199,8 @@
       "Indonesia": "🇮🇩",
       "Prancis": "🇫🇷",
       "Turki": "🇹🇷",
-      "Korea Selatan": "🇰🇷"
+      "Korea Selatan": "🇰🇷",
+      "Internasional": "🌐"
     };
     const flagOf = (country) => COUNTRY_FLAGS[country] || "🏳️";
 
@@ -703,6 +704,139 @@
         pros: ["Sangat senyap saat memakai baterai listrik", "Ukuran ringkas, cocok bermanuver di perairan dangkal & selat Indonesia", "Harga jauh lebih terjangkau dibanding kapal selam nuklir"],
         cons: ["Harus naik ke dekat permukaan untuk menyalakan mesin diesel & isi baterai (rawan terlacak)", "Jumlah armada Indonesia saat ini masih sangat terbatas (4 unit aktif total)"],
         wiki_title: "Nagapasa-class_submarine", image_url: "", is_portrait: false
+      },
+      // === ALIANSI & PAKTA PERTAHANAN ===
+      {
+        id: "ally-nato", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "NATO (North Atlantic Treaty Organization)", subtitle: "Pakta Pertahanan Atlantik Utara", role: "Aliansi Pertahanan Kolektif", active_years: "4 April 1949–sekarang",
+        summary: "Aliansi militer dan politik terbesar di dunia yang awalnya dibentuk untuk menahan ancaman ekspansi Uni Soviet pasca-WWII. Prinsip intinya ada di Pasal 5: serangan terhadap satu anggota dianggap serangan terhadap seluruh anggota.",
+        why_important: "Menjadi tulang punggung keamanan Eropa Barat & Amerika Utara serta salah satu kekuatan militer gabungan paling canggih di dunia dengan integrasi komando dan standar senjata (NATO standard).",
+        specs: { "Markas Besar": "Brussels, Belgia", "Jumlah Anggota": "32 negara (per 2024)", "Pasal Kunci": "Pasal 5 (Pertahanan Kolektif)", "Anggota Terbaru": "Finlandia (2023) & Swedia (2024)", "Target Belanja": "Minimal 2% PDB per anggota" },
+        members: "🇺🇸 Amerika Serikat, 🇬🇧 Inggris, 🇫🇷 Prancis, 🇩🇪 Jerman, 🇮🇹 Italia, 🇹🇷 Turki, Kanada, Polandia, Belanda, Spanyol, Norwegia, Finlandia, Swedia, dan 19 negara Eropa lainnya (total 32 anggota).",
+        pros: ["Payung pertahanan kolektif (Pasal 5) memberi efek gentar sangat tinggi", "Standarisasi senjata, amunisi, dan radar memudahkan operasi gabungan", "Memiliki 3 negara pemilik nuklir (AS, Inggris, Prancis)"],
+        cons: ["Pengambilan keputusan butuh konsensus semua anggota sehingga bisa lambat", "Beban anggaran pertahanan tidak merata antarnegara anggota", "Memicu ketegangan geopolitik dengan Rusia akibat perluasan ke timur"],
+        wiki_title: "NATO", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-csto", category: "alliances", era: "Modern", faction: "Rusia/Eurasia", country: "Internasional",
+        name: "CSTO (Collective Security Treaty Organization)", subtitle: "Pakta Keamanan Kolektif Eurasia", role: "Aliansi Pertahanan Kolektif", active_years: "1992/2002–sekarang",
+        summary: "Organisasi keamanan kolektif negara-negara bekas Uni Soviet yang dipimpin Rusia. Serupa NATO, CSTO punya klausul pertahanan bersama (Pasal 4) jika salah satu anggotanya diserang negara lain.",
+        why_important: "Menjadi wadah utama Rusia menjaga pengaruh militer dan keamanan regional di kawasan Asia Tengah dan Eropa Timur.",
+        specs: { "Markas Besar": "Moskow, Rusia", "Jumlah Anggota": "6 negara", "Pasal Kunci": "Pasal 4 (Pertahanan Bersama)", "Dasar Hukum": "Traktat Tashkent (1992)" },
+        members: "🇷🇺 Rusia, Belarus, Kazakhstan, Kirgizstan, Tajikistan, dan Armenia (Armenia membekukan partisipasi aktifnya sejak 2024).",
+        pros: ["Memungkinkan penempatan pangkalan & latihan militer gabungan di Asia Tengah", "Fokus cepat pada ancaman lintas batas, terorisme, dan stabilitas regional"],
+        cons: ["Kekuatan dan kendali sangat didominasi oleh Rusia", "Kepercayaan internal sempat retak saat Armenia merasa tidak dibantu dalam konflik regional"],
+        wiki_title: "Collective_Security_Treaty_Organization", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-aukus", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "AUKUS", subtitle: "Kemitraan Keamanan Indo-Pasifik", role: "Pakta Teknologi & Keamanan", active_years: "15 Sep 2021–sekarang",
+        summary: "Pakta keamanan trilateral antara Australia, Inggris, dan Amerika Serikat. Fokus utamanya adalah membantu Australia memiliki kapal selam bertenaga nuklir (konvensional/non-nuklir senjata) serta berbagi teknologi tempur canggih.",
+        why_important: "Mengubah peta kekuatan bawah laut di Indo-Pasifik dan menjadi respons strategis Barat terhadap meningkatnya kekuatan laut Tiongkok.",
+        specs: { "Jenis": "Pakta Keamanan Trilateral", "Pilar 1": "Kapal selam bertenaga nuklir Australia", "Pilar 2": "AI, kuantum, siber & hipersonik", "Kawasan": "Indo-Pasifik" },
+        members: "🇦🇺 Australia, 🇬🇧 Inggris, 🇺🇸 Amerika Serikat.",
+        pros: ["Berbagi teknologi militer sangat sensitif yang jarang dibuka ke negara lain", "Memperkuat kehadiran maritim negara Barat di sekitar Pasifik & Samudra Hindia"],
+        cons: ["Bukan pakta pertahanan kolektif penuh dengan pasukan bersama seperti NATO", "Menimbulkan kekhawatiran perlombaan senjata & proliferasi nuklir di Asia Tenggara"],
+        wiki_title: "AUKUS", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-five-eyes", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "Five Eyes (FVEY)", subtitle: "Aliansi Intelijen Sinyal Global", role: "Aliansi Intelijen", active_years: "1941/1946–sekarang",
+        summary: "Aliansi berbagi intelijen sinyal (SIGINT) paling erat di dunia antara lima negara berbahasa Inggris. Mereka bertukar data penyadapan, satelit, dan keamanan siber secara rutin.",
+        why_important: "Bukan pakta pasukan tempur, tetapi menjadi 'mata dan telinga' utama Blok Barat untuk mendeteksi ancaman militer maupun siber secara global.",
+        specs: { "Dasar Perjanjian": "Perjanjian UKUSA (1946)", "Fokus": "Intelijen Sinyal (SIGINT) & Siber", "Jumlah Anggota": "5 negara" },
+        members: "🇺🇸 Amerika Serikat, 🇬🇧 Inggris, Kanada, Australia, Selandia Baru.",
+        pros: ["Tingkat kepercayaan dan pertukaran data intelijen tertinggi di dunia", "Cakupan pengawasan global lintas samudra"],
+        cons: ["Tidak memiliki pasukan bersama atau kewajiban ikut perang", "Kerap dikritik terkait isu privasi dan pengawasan massal"],
+        wiki_title: "Five_Eyes", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-fpda", category: "alliances", era: "Modern", faction: "Bebas-Aktif", country: "Internasional",
+        name: "FPDA (Five Power Defence Arrangements)", subtitle: "Pengaturan Pertahanan Lima Negara", role: "Konsultasi Pertahanan Bersama", active_years: "1971–sekarang",
+        summary: "Kesepakatan konsultasi pertahanan di Asia Tenggara yang dibentuk setelah Inggris menarik pasukan besarnya dari wilayah timur Suez. Jika Malaysia atau Singapura diserang, kelima negara wajib segera berkonsultasi.",
+        why_important: "Salah satu mekanisme pertahanan lintas negara tertua yang masih aktif rutin menggelar latihan udara-laut tepat di sekitar Selat Malaka.",
+        specs: { "Didirikan": "1971", "Jumlah Anggota": "5 negara", "Pusat Komando": "IADS, Butterworth, Malaysia", "Status": "Konsultasi (bukan perang otomatis)" },
+        members: "🇬🇧 Inggris, Australia, Selandia Baru, Malaysia, Singapura.",
+        pros: ["Latihan rutin menjaga stabilitas ruang udara & laut sekitar Semenanjung Malaya", "Menghubungkan negara Persemakmuran di Eropa, Oseania, dan Asia Tenggara"],
+        cons: ["Tidak mengikat secara otomatis untuk berperang seperti Pasal 5 NATO", "Skala pengerahan pasukan negara anggota Eropa/Oseania terbatas"],
+        wiki_title: "Five_Power_Defence_Arrangements", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-quad", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "Quad (Quadrilateral Security Dialogue)", subtitle: "Dialog Keamanan Empat Negara", role: "Forum Keamanan Maritim", active_years: "2007 (aktif kembali 2017)–sekarang",
+        summary: "Forum strategis informal antara empat negara demokrasi Indo-Pasifik untuk menjaga kebebasan navigasi laut, keamanan rantai pasok, dan bantuan bencana.",
+        why_important: "Sering dijuluki media sebagai 'mini-NATO Asia', walau sebenarnya bukan pakta militer resmi dan tidak memiliki kewajiban perang bersama.",
+        specs: { "Status": "Forum Strategis Informal", "Jumlah Anggota": "4 negara", "Fokus": "Keamanan maritim, teknologi & rantai pasok" },
+        members: "🇺🇸 Amerika Serikat, 🇯🇵 Jepang, India, Australia.",
+        pros: ["Fleksibel karena tidak terikat traktat militer kaku", "Menjaga keseimbangan maritim di Indo-Pasifik"],
+        cons: ["Tidak punya komando militer gabungan atau klausul bela diri bersama", "India tetap menjaga prinsip otonomi strategis dan bukan sekutu resmi AS"],
+        wiki_title: "Quadrilateral_Security_Dialogue", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-sco", category: "alliances", era: "Modern", faction: "Rusia/Eurasia", country: "Internasional",
+        name: "SCO (Shanghai Cooperation Organisation)", subtitle: "Organisasi Kerja Sama Shanghai", role: "Keamanan Regional & Ekonomi", active_years: "2001–sekarang",
+        summary: "Organisasi keamanan, politik, dan ekonomi Eurasia yang dipimpin bersama oleh Tiongkok dan Rusia. Fokusnya memerangi terorisme, separatisme, ekstremisme, serta kerja sama energi/perdagangan.",
+        why_important: "Mewakili hampir separuh populasi dunia dan menjadi forum tandingan penting terhadap dominasi Barat di Eurasia.",
+        specs: { "Markas Besar": "Beijing, Tiongkok", "Jumlah Anggota": "10 anggota penuh (termasuk Belarus 2024)", "Fokus": "Keamanan regional, kontra-terorisme & ekonomi" },
+        members: "🇨🇳 Tiongkok, 🇷🇺 Rusia, India, Pakistan, Iran, Belarus, Kazakhstan, Kirgizstan, Tajikistan, Uzbekistan.",
+        pros: ["Cakupan geografis dan ekonomi sangat luas di Eurasia", "Wadah dialog negara besar yang berbeda kepentingan (seperti India & Tiongkok/Pakistan)"],
+        cons: ["Bukan aliansi militer pertahanan bersama seperti NATO", "Kepentingan anggota sering bertabrakan (misal sengketa perbatasan India–Tiongkok)"],
+        wiki_title: "Shanghai_Cooperation_Organisation", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-warsaw-pact", category: "alliances", era: "Modern", faction: "Rusia/Eurasia", country: "Uni Soviet",
+        name: "Pakta Warsawa (Warsaw Pact)", subtitle: "Tandingan NATO Era Perang Dingin", role: "Aliansi Militer (Bubar)", active_years: "14 Mei 1955–1 Juli 1991",
+        summary: "Aliansi pertahanan kolektif negara-negara Blok Timur yang dibentuk Uni Soviet sebagai respons langsung atas masuknya Jerman Barat ke dalam NATO.",
+        why_important: "Menjadi salah satu dari dua blok militer raksasa sepanjang Perang Dingin sebelum bubar seiring runtuhnya rezim komunis Eropa Timur dan Uni Soviet.",
+        specs: { "Status": "Bubar (1 Juli 1991)", "Pemimpin Utama": "Uni Soviet", "Jumlah Anggota": "8 negara (saat puncak)", "Tandingan": "NATO" },
+        members: "☭ Uni Soviet, Polandia, Jerman Timur, Cekoslowakia, Hungaria, Rumania, Bulgaria, Albania (keluar 1968).",
+        pros: ["Kekuatan darat & tank masif yang terpadu di Eropa Timur", "Berhasil menjaga keseimbangan blok selama Perang Dingin"],
+        cons: ["Sangat tersentralisasi di bawah kendali Moskow", "Sering dipakai untuk menekan gerakan reformasi di dalam negara anggotanya sendiri"],
+        wiki_title: "Warsaw_Pact", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-rio-pact", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "Rio Pact (TIAR)", subtitle: "Pakta Pertahanan Bersama Benua Amerika", role: "Aliansi Pertahanan Regional", active_years: "1947–sekarang",
+        summary: "Perjanjian Pertahanan Timbal Balik Antar-Amerika yang menyatakan bahwa serangan bersenjata terhadap satu negara Amerika dianggap sebagai serangan terhadap seluruh anggota.",
+        why_important: "Menjadi inspirasi awal konsep pertahanan kolektif yang dua tahun kemudian dipakai NATO (1949).",
+        specs: { "Didirikan": "2 September 1947", "Lokasi Teken": "Rio de Janeiro, Brasil", "Kawasan": "Amerika Utara, Tengah & Selatan" },
+        members: "🇺🇸 Amerika Serikat, Brasil, Argentina, Chile, Kolombia, Peru, dan belasan negara Amerika lainnya (beberapa negara sempat keluar/meninjau ulang).",
+        pros: ["Kerangka hukum pertahanan bersama lintas benua Amerika"],
+        cons: ["Pengaruhnya melemah sejak Perang Malvinas (1982) saat AS mendukung Inggris alih-alih Argentina"],
+        wiki_title: "Inter-American_Treaty_of_Reciprocal_Assistance", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-wwii-allies", category: "alliances", era: "WWII", faction: "Sekutu", country: "Internasional",
+        name: "Sekutu (Allies of World War II)", subtitle: "Koalisi Besar Anti-Poros", role: "Koalisi Militer Global", active_years: "1939–1945",
+        summary: "Aliansi negara-negara yang bersatu melawan kekuatan Poros (Jerman Nazi, Kekaisaran Jepang, dan Italia Fasis) selama Perang Dunia II.",
+        why_important: "Kemenangan koalisi ini mengakhiri Perang Dunia II dan melahirkan tatanan dunia modern termasuk Perserikatan Bangsa-Bangsa (PBB).",
+        specs: { "Tiga Besar": "AS, Inggris, Uni Soviet", "Total Negara": "50+ negara (termasuk Prancis & Tiongkok)", "Tujuan": "Menyerah tanpa syarat blok Poros" },
+        members: "🇺🇸 Amerika Serikat, 🇬🇧 Inggris (+Persemakmuran), ☭ Uni Soviet, 🇫🇷 Prancis, 🇨🇳 Tiongkok, Polandia, Belanda, dll.",
+        pros: ["Kapasitas industri, populasi, dan sumber daya alam jauh melampaui Poros", "Koordinasi perang lintas samudra yang sangat besar"],
+        cons: ["Perbedaan ideologi tajam antara Barat dan Soviet memicu Perang Dingin segera setelah perang usai"],
+        wiki_title: "Allies_of_World_War_II", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-wwii-axis", category: "alliances", era: "WWII", faction: "Poros", country: "Internasional",
+        name: "Poros (Axis Powers)", subtitle: "Pakta Tripartit Berlin–Roma–Tokyo", role: "Aliansi Militer WWII", active_years: "1936–1945",
+        summary: "Koalisi militer utama pimpinan Jerman Nazi, Italia Fasis, dan Kekaisaran Jepang yang berambisi memperluas wilayah masing-masing di Eropa, Afrika, dan Asia-Pasifik.",
+        why_important: "Memicu perang global paling mematikan sepanjang sejarah sebelum akhirnya kalah total pada tahun 1945.",
+        specs: { "Traktat Utama": "Pakta Tripartit (27 Sep 1940)", "Inti Blok": "Jerman, Italia, Jepang", "Status": "Kalah & Bubar (1945)" },
+        members: "🇩🇪 Jerman Nazi, 🇮🇹 Italia Fasis, 🇯🇵 Kekaisaran Jepang (serta sekutu regional Eropa seperti Hungaria, Rumania, Bulgaria).",
+        pros: ["Keunggulan taktis awal (Blitzkrieg & ekspansi cepat 1939–1942)"],
+        cons: ["Koordinasi strategis antar-Jerman dan Jepang sangat lemah", "Sumber daya minyak, industri, dan jumlah penduduk kalah jauh dari Sekutu"],
+        wiki_title: "Axis_powers", image_url: "", is_portrait: false
+      },
+      {
+        id: "ally-seato", category: "alliances", era: "Modern", faction: "NATO/Barat", country: "Internasional",
+        name: "SEATO (Southeast Asia Treaty Organization)", subtitle: "Pakta Asia Tenggara Era Perang Dingin", role: "Aliansi Pertahanan (Bubar)", active_years: "1954–1977",
+        summary: "Organisasi pertahanan kolektif bentukan AS dan sekutunya di Asia Tenggara untuk membendung penyebaran komunisme selama Perang Dingin.",
+        why_important: "Sering dibandingkan dengan NATO di Asia, meski akhirnya bubar pada 1977 karena kurang efektif dan minim dukungan negara lokal (Indonesia menolak bergabung karena politik Bebas-Aktif).",
+        specs: { "Markas Besar": "Bangkok, Thailand", "Status": "Bubar (30 Juni 1977)", "Alasan Gagal": "Kurang komitmen militer & beda kepentingan" },
+        members: "🇺🇸 AS, 🇬🇧 Inggris, 🇫🇷 Prancis, Australia, Selandia Baru, Pakistan, Filipina, Thailand.",
+        pros: ["Menjadi forum kerja sama ekonomi & keamanan Barat di Asia pada 1950–1960an"],
+        cons: ["Tidak punya pasukan tetap dan gagal mencegah konflik regional (Perang Vietnam)", "Hanya 2 negara Asia Tenggara yang benar-benar bergabung"],
+        wiki_title: "Southeast_Asia_Treaty_Organization", image_url: "", is_portrait: false
       }
     ];
 
@@ -829,8 +963,9 @@
       }
     ];
 
-    const CAT_ORDER = ["leaders", "commanders", "units", "armor", "aircraft", "submarines", "warships"];
+    const CAT_ORDER = ["alliances", "leaders", "commanders", "units", "armor", "aircraft", "submarines", "warships"];
     const CAT_META = {
+      alliances: { label: "Aliansi & Pakta Pertahanan", icon: "🌐" },
       leaders: { label: "Pemimpin Negara", icon: "👑" },
       commanders: { label: "Jenderal & Prajurit", icon: "🎖️" },
       units: { label: "Pasukan", icon: "🪖" },
@@ -1230,6 +1365,11 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">${specsHtml}</div>
+          ${item.members ? `
+            <div class="rounded-xl p-3.5 bg-sky-500/8 border border-sky-500/25 space-y-1">
+              <p class="text-[10px] font-mono-tech text-sky-300 uppercase font-semibold">🌐 Negara Anggota</p>
+              <p class="text-xs text-zinc-200 leading-relaxed">${esc(item.members)}</p>
+            </div>` : ""}
           ${prosConsHtml}
         </div>`;
       document.getElementById("detail-modal").classList.remove("hidden");
