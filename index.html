@@ -1,2194 +1,989 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Dossier Militer — Arsip, Cerita & Simulator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #0b0e11;
-      color: #e6edf3;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem);
-    }
-    .font-mono-tech { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-    .dossier-card {
-      background: #12171d;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .dossier-card:hover { border-color: rgba(217, 160, 74, 0.45); background: #161c24; }
-    .card-img { transition: transform 0.3s ease; }
-    .dossier-card:hover .card-img { transform: scale(1.04); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .subtle-grid {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🇺🇸 AS vs 🇮🇩 Indonesia — Simulasi Strategis &amp; Alutsista</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #131c31;
+    --card-2: #19243d;
+    --border: #263455;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --us: #3b82f6;
+    --us-bg: rgba(59,130,246,0.14);
+    --id: #ef4444;
+    --id-bg: rgba(239,68,68,0.14);
+    --accent: #f59e0b;
+    --ok: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 50%, #450a0a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner { max-width: 1120px; margin: 0 auto; }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  .badge {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245,158,11,0.18);
+    color: #fcd34d;
+    border: 1px solid rgba(245,158,11,0.35);
+    font-weight: 600;
+  }
+  .subtitle { color: #cbd5e1; font-size: 0.85rem; margin-top: 4px; }
+  nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: rgba(15,23,42,0.75);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #fff; border-color: #475569; }
+  .tab-btn.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(245,158,11,0.35);
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+  .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 760px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    h1 { font-size: 1.08rem; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-us { border-top: 3px solid var(--us); }
+  .card-id { border-top: 3px solid var(--id); }
+  .card h2 { font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { font-size: 0.94rem; margin: 12px 0 6px; color: #f8fafc; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .small { font-size: 0.8rem; color: var(--muted); }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(38,52,85,0.65);
+    font-size: 0.88rem;
+    gap: 10px;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-val { font-weight: 700; color: #fff; text-align: right; }
+
+  .bar-wrap { margin: 10px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+  .bar-track {
+    height: 10px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border);
+  }
+  .bar-us { background: linear-gradient(90deg, #2563eb, #60a5fa); height: 100%; }
+  .bar-id { background: linear-gradient(90deg, #dc2626, #f87171); height: 100%; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .tag-us { background: var(--us-bg); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+  .tag-id { background: var(--id-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .tag-warn { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+
+  /* Phase timeline */
+  .phase-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .phase-btn {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1 1 130px;
+    text-align: left;
+  }
+  .phase-btn strong { display: block; color: #fff; font-size: 0.82rem; }
+  .phase-btn.active { border-color: var(--accent); background: rgba(245,158,11,0.12); color: #fde68a; }
+  .phase-detail-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .phase-nav-row { display: flex; justify-content: space-between; margin-top: 14px; gap: 10px; }
+  .btn {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: #2563eb; border-color: #3b82f6; }
+
+  ul.clean { padding-left: 18px; margin: 6px 0; font-size: 0.88rem; }
+  ul.clean li { margin-bottom: 5px; }
+  .callout {
+    background: rgba(245,158,11,0.09);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+
+  /* Map */
+  .map-container {
+    background: #07101f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    overflow: hidden;
+  }
+  .map-container svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  @keyframes pulse {
+    0%, 100% { r: 6; opacity: 1; }
+    50% { r: 10; opacity: 0.45; }
+  }
+  .pulse-ring { animation: pulse 1.9s infinite; }
+
+  /* Filter pills */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active { background: #334155; color: #fff; border-color: #94a3b8; }
+
+  /* Alutsista cards */
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .unit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .unit-art {
+    background: linear-gradient(180deg, #0e1729 0%, #16223a 100%);
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+  }
+  .unit-art svg { width: 100%; height: 100%; max-width: 280px; max-height: 126px; display: block; }
+  .unit-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+  .unit-title { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+  .spec-list { margin: 8px 0; font-size: 0.82rem; background: var(--card-2); border-radius: 10px; padding: 8px 10px; border: 1px solid rgba(38,52,85,0.6); }
+  .spec-item { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,0.16); }
+  .spec-item:last-child { border-bottom: none; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; font-size: 0.78rem; }
+  .pro-box { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: 8px; padding: 8px; }
+  .con-box { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); border-radius: 8px; padding: 8px; }
+
+  /* Duel */
+  select {
+    width: 100%;
+    background: var(--card-2);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+  }
+  .duel-result {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 14px;
+  }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 16px 28px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+</style>
 </head>
-<body class="min-h-screen antialiased subtle-grid">
+<body>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-[#0b0e11]/92 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-[#d9a04a]/15 border border-[#d9a04a]/40 flex items-center justify-center text-[#d9a04a] font-mono-tech font-bold text-xs shrink-0">
-          D/0
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm font-bold tracking-tight truncate leading-tight">Dossier Militer</h1>
-          <p class="text-[10px] font-mono-tech text-zinc-400 truncate">WWII • MODERN • WAR ROOM</p>
-        </div>
-      </div>
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>🇺🇸 Amerika Serikat vs 🇮🇩 Indonesia — Simulasi Strategis</h1>
+      <span class="badge">Estimasi Data Publik • Edukasi</span>
+    </div>
+    <p class="subtitle">Analisis realistis: kronologi 6 fase, strategi kedua pihak, peta teater operasi Nusantara, ensiklopedia alutsista &amp; duel interaktif.</p>
+    <nav id="tabs">
+      <button class="tab-btn active" data-tab="overview">1. Profil &amp; Ringkasan</button>
+      <button class="tab-btn" data-tab="timeline">2. Kronologi &amp; Simulasi 6 Fase</button>
+      <button class="tab-btn" data-tab="map">3. Peta Teater Operasi</button>
+      <button class="tab-btn" data-tab="arsenal">4. Ensiklopedia Alutsista</button>
+      <button class="tab-btn" data-tab="duel">5. Duel Head-to-Head</button>
+    </nav>
+  </div>
+</header>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="view-toggle-btn" onclick="toggleViewMode()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-white/10 text-zinc-200 hover:border-[#d9a04a]/50 transition">
-          ☰ List
-        </button>
-        <button onclick="openGuideModal()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#d9a04a]/15 border border-[#d9a04a]/40 text-[#e8bd73] transition">
-          ?
-        </button>
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="overview" class="tab-panel active">
+    <div class="card">
+      <h2>Konteks Skenario Hipotetis (Realistis)</h2>
+      <p class="muted">Secara dunia nyata, 🇺🇸 Amerika Serikat dan 🇮🇩 Indonesia tidak sedang bermusuhan. Simulasi ini dibuat murni sebagai <strong>latihan analisis geopolitik &amp; militer</strong> untuk menjawab pertanyaan: <em>&ldquo;Kalau konflik terbuka benar-benar terjadi, kira-kira apa yang dilakukan AS terlebih dahulu dan bagaimana Indonesia bertahan?&rdquo;</em></p>
+      <div class="callout">
+        <strong>Catatan Penting:</strong> Kekuatan militer kedua negara sangat timpang secara teknologi dan proyeksi daya global. Karena itu, skenario yang realistis bukanlah duel imbang di lautan terbuka, melainkan <strong>🇺🇸 AS mengandalkan keunggulan udara-laut, satelit, dan rudal jarak jauh</strong>, sementara <strong>🇮🇩 Indonesia menerapkan pertahanan berlapis Nusantara (Sishankamrata)</strong> untuk membuat biaya operasi lawan sangat mahal.
       </div>
     </div>
 
-    <!-- Navigasi Utama 3 Tab -->
-    <div class="max-w-5xl mx-auto px-4 pb-2 flex gap-1.5">
-      <button data-main="archive" onclick="switchTab('archive')" class="main-tab flex-1 py-1.5 rounded-lg text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition">
-        📚 Arsip
-      </button>
-      <button data-main="stories" onclick="switchTab('stories')" class="main-tab flex-1 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">
-        📖 Cerita Perang
-      </button>
-      <button data-main="sim" onclick="switchTab('sim')" class="main-tab flex-1 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">
-        ⚔️ Simulator
-      </button>
+    <div class="grid-2">
+      <div class="card card-us">
+        <h2>🇺🇸 Amerika Serikat</h2>
+        <span class="tag tag-us">Superpower Global</span>
+        <span class="tag tag-us">Angkatan Laut Samudra Biru</span>
+        <div class="stat-row"><span>Anggaran Pertahanan</span><span class="stat-val">±$850+ Miliar/tahun</span></div>
+        <div class="stat-row"><span>Personel Aktif</span><span class="stat-val">±1,3 juta personel</span></div>
+        <div class="stat-row"><span>Pesawat Tempur &amp; Pendukung</span><span class="stat-val">±13.000+ unit</span></div>
+        <div class="stat-row"><span>Kapal Induk (Carrier)</span><span class="stat-val">11 unit (nuklir)</span></div>
+        <div class="stat-row"><span>Kapal Selam</span><span class="stat-val">±68–70 unit (seluruhnya nuklir)</span></div>
+        <div class="stat-row"><span>Tank Tempur Utama</span><span class="stat-val">±4.600+ (M1 Abrams)</span></div>
+        <div class="stat-row"><span>Basis Dekat Indonesia</span><span class="stat-val">Guam, Darwin (AU), Filipina, Jepang</span></div>
+        <h3>Strategi Utama</h3>
+        <p class="small">Menghancurkan radar, komunikasi, dan pangkalan udara dari jarak aman dulu (<em>Stand-Off Strike</em>) tanpa harus langsung mendaratkan pasukan. Setelah langit dan laut dikuasai, barulah blokade ekonomi/logistik dilakukan.</p>
+      </div>
+
+      <div class="card card-id">
+        <h2>🇮🇩 Indonesia</h2>
+        <span class="tag tag-id">Kekuatan Regional ASEAN</span>
+        <span class="tag tag-id">Pertahanan Nusantara (Sishankamrata)</span>
+        <div class="stat-row"><span>Anggaran Pertahanan</span><span class="stat-val">±$9–10 Miliar/tahun</span></div>
+        <div class="stat-row"><span>Personel Aktif TNI</span><span class="stat-val">±400.000 personel</span></div>
+        <div class="stat-row"><span>Pesawat Tempur Aktif</span><span class="stat-val">±100+ unit (campuran)</span></div>
+        <div class="stat-row"><span>Kapal Induk</span><span class="stat-val">0 unit</span></div>
+        <div class="stat-row"><span>Kapal Selam</span><span class="stat-val">4 unit (diesel-listrik)</span></div>
+        <div class="stat-row"><span>Tank Tempur Utama</span><span class="stat-val">±100+ Leopard 2 + tank ringan</span></div>
+        <div class="stat-row"><span>Geografi Strategis</span><span class="stat-val">17.000+ pulau &amp; 3 ALKI</span></div>
+        <h3>Strategi Utama</h3>
+        <p class="small">Tidak menantang armada kapal induk AS di laut lepas. Sebaliknya, Indonesia menyebar kekuatan di banyak pulau, memanfaatkan selat sempit (Sunda, Lombok, Makassar, Malaka), serangan asimetris (kapal selam senyap, kapal cepat rudal), dan perang gerilya darat jika ada pendaratan.</p>
+      </div>
     </div>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-4">
+    <div class="card">
+      <h2>Perbandingan Rasio Kekuatan (Skala Visual)</h2>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>🇺🇸 Anggaran Pertahanan</span><span>98% vs 2%</span></div>
+        <div class="bar-track"><div class="bar-us" style="width:98%"></div><div class="bar-id" style="width:2%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>✈️ Kekuatan Udara &amp; Stealth</span><span>93% vs 7%</span></div>
+        <div class="bar-track"><div class="bar-us" style="width:93%"></div><div class="bar-id" style="width:7%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>🚢 Kekuatan Laut Proyeksi Global</span><span>94% vs 6%</span></div>
+        <div class="bar-track"><div class="bar-us" style="width:94%"></div><div class="bar-id" style="width:6%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>👥 Personel Aktif</span><span>76% vs 24%</span></div>
+        <div class="bar-track"><div class="bar-us" style="width:76%"></div><div class="bar-id" style="width:24%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>🌴 Keuntungan Geografi &amp; Bertahan di Rumah Sendiri</span><span>30% vs 70%</span></div>
+        <div class="bar-track"><div class="bar-us" style="width:30%"></div><div class="bar-id" style="width:70%"></div></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- ================= TAB 1: ARSIP ================= -->
-    <section id="tab-archive" class="space-y-4">
-      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+  <!-- TAB 2: TIMELINE -->
+  <section id="timeline" class="tab-panel">
+    <div class="card">
+      <h2>Kronologi &amp; Simulasi Perang 6 Fase</h2>
+      <p class="muted" style="margin-bottom:12px;">Klik tiap fase untuk melihat urutan realistis <strong>apa yang dilakukan 🇺🇸 AS dulu</strong>, siapa saja yang terlibat, dan bagaimana respons <strong>🇮🇩 Indonesia</strong>.</p>
+      <div class="phase-selector" id="phaseSelector"></div>
+      <div class="phase-detail-box" id="phaseDetail"></div>
+      <div class="phase-nav-row">
+        <button class="btn" id="prevPhase">← Fase Sebelumnya</button>
+        <button class="btn btn-primary" id="nextPhase">Fase Berikutnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MAP -->
+  <section id="map" class="tab-panel">
+    <div class="card">
+      <h2>Peta Teater Operasi Nusantara (Interaktif)</h2>
+      <p class="muted" style="margin-bottom:10px;">Pilih fase di bawah untuk melihat pergerakan armada, jalur rudal, dan titik pertahanan utama di wilayah Indonesia.</p>
+      <div class="filters" id="mapPhaseFilters"></div>
+      <div class="map-container">
+        <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" id="theaterMap">
+          <defs>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b1f3a"/>
+              <stop offset="100%" stop-color="#071224"/>
+            </linearGradient>
+            <marker id="arrowUS" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#60a5fa"/>
+            </marker>
+            <marker id="arrowID" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="900" height="420" fill="url(#seaGrad)"/>
+          <!-- Grid lines -->
+          <g stroke="#1e3a5f" stroke-width="0.6" stroke-dasharray="4 4" opacity="0.55">
+            <line x1="0" y1="105" x2="900" y2="105"/>
+            <line x1="0" y1="210" x2="900" y2="210"/>
+            <line x1="0" y1="315" x2="900" y2="315"/>
+            <line x1="180" y1="0" x2="180" y2="420"/>
+            <line x1="360" y1="0" x2="360" y2="420"/>
+            <line x1="540" y1="0" x2="540" y2="420"/>
+            <line x1="720" y1="0" x2="720" y2="420"/>
+          </g>
+          <!-- Simplified stylized islands (clean SVG, never cropped) -->
+          <g fill="#1f3529" stroke="#3b6e52" stroke-width="1.5">
+            <!-- Sumatra -->
+            <path d="M85,115 L145,140 L235,235 L205,255 L120,175 L70,130 Z"/>
+            <!-- Java -->
+            <path d="M232,262 L390,278 L420,295 L235,282 Z"/>
+            <!-- Kalimantan -->
+            <path d="M285,115 L370,105 L415,145 L395,215 L325,220 L275,180 Z"/>
+            <!-- Sulawesi -->
+            <path d="M460,150 L505,155 L495,185 L525,205 L515,245 L490,242 L485,205 L455,225 L442,205 L470,180 Z"/>
+            <!-- Bali/Nusa Tenggara -->
+            <path d="M430,286 L465,289 L460,298 L428,295 Z"/>
+            <path d="M475,289 L535,293 L532,302 L473,298 Z"/>
+            <!-- Maluku / Halmahera -->
+            <path d="M565,150 L590,145 L595,190 L570,192 Z"/>
+            <!-- Papua -->
+            <path d="M625,185 L775,190 L800,255 L710,250 L665,225 L620,210 Z"/>
+          </g>
+          <!-- Nearby foreign regions -->
+          <g fill="#1e293b" stroke="#475569" stroke-width="1.2">
+            <!-- Darwin / Australia North -->
+            <path d="M545,355 L745,355 L790,420 L515,420 Z"/>
+            <!-- Philippines south -->
+            <path d="M475,30 L565,20 L575,65 L510,75 Z"/>
+            <!-- Malay Peninsula -->
+            <path d="M125,25 L165,30 L215,110 L185,120 Z"/>
+          </g>
+          <!-- Geographic labels -->
+          <g fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">
+            <text x="150" y="190">Sumatra</text>
+            <text x="320" y="299">Jawa</text>
+            <text x="345" y="168">Kalimantan</text>
+            <text x="488" y="198">Sulawesi</text>
+            <text x="705" y="220">Papua</text>
+            <text x="645" y="390" fill="#93c5fd">Darwin (AU) • Akses AS</text>
+            <text x="530" y="48" fill="#93c5fd">Filipina (Akses AS)</text>
+            <text x="805" y="55" fill="#93c5fd">Arah Guam / Pasifik</text>
+          </g>
+          <!-- Strategic choke points -->
+          <g fill="#fde68a" font-size="9.5" text-anchor="middle">
+            <text x="200" y="242">Selat Sunda</text>
+            <text x="255" y="102">Laut Natuna</text>
+            <text x="435" y="245">Selat Makassar</text>
+            <text x="470" y="275">Selat Lombok</text>
+          </g>
+
+          <!-- Dynamic phase overlay group -->
+          <g id="mapOverlay"></g>
+        </svg>
+      </div>
+      <div class="map-legend">
+        <span><span class="dot" style="background:#60a5fa"></span>Arah Operasi 🇺🇸 AS</span>
+        <span><span class="dot" style="background:#f87171"></span>Pertahanan / Balasan 🇮🇩 Indonesia</span>
+        <span><span class="dot" style="background:#f59e0b"></span>Titik Kritis / Radar / Choke Point</span>
+      </div>
+      <div class="callout" id="mapCaption"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ARSENAL -->
+  <section id="arsenal" class="tab-panel">
+    <div class="card">
+      <h2>Ensiklopedia Alutsista (Bahasa Santai &amp; Lengkap)</h2>
+      <p class="muted" style="margin-bottom:10px;">Berisi perbandingan pesawat tempur, tank, kapal perang permukaan, dan kapal selam lengkap dengan ilustrasi siluet SVG kustom (dijamin rapi &amp; tidak terpotong di layar HP).</p>
+      <div class="filters" id="arsenalCountryFilter">
+        <button class="pill active" data-country="all">Semua Negara</button>
+        <button class="pill" data-country="us">🇺🇸 Amerika Serikat</button>
+        <button class="pill" data-country="id">🇮🇩 Indonesia</button>
+      </div>
+      <div class="filters" id="arsenalCatFilter">
+        <button class="pill active" data-cat="all">Semua Jenis</button>
+        <button class="pill" data-cat="pesawat">✈️ Pesawat</button>
+        <button class="pill" data-cat="tank">🛡️ Tank</button>
+        <button class="pill" data-cat="kapal">🚢 Kapal Perang</button>
+        <button class="pill" data-cat="selam">🌊 Kapal Selam</button>
+      </div>
+    </div>
+    <div class="unit-grid" id="unitGrid"></div>
+  </section>
+
+  <!-- TAB 5: DUEL -->
+  <section id="duel" class="tab-panel">
+    <div class="card">
+      <h2>Duel Head-to-Head Interaktif</h2>
+      <p class="muted" style="margin-bottom:12px;">Pilih satu unit 🇺🇸 AS dan satu unit 🇮🇩 Indonesia dari kategori yang sama (atau bebas) untuk melihat simulasi perbandingan cepat.</p>
+      <div class="grid-2">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Ensiklopedia WWII & Modern</h2>
-          <p class="text-[11px] sm:text-xs text-zinc-400">Pemimpin, jenderal, pasukan, serta senjata darat, udara, laut, dan kapal selam.</p>
+          <label class="small" style="display:block;margin-bottom:6px;">Pilih Unit 🇺🇸 Amerika Serikat</label>
+          <select id="duelUS"></select>
         </div>
-        <span id="img-sync-status" class="text-[10px] font-mono-tech text-emerald-400 shrink-0">MEMUAT FOTO...</span>
-      </div>
-
-      <!-- Filter Era + Cari -->
-      <div class="space-y-2.5">
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="search-input" type="text" oninput="renderArchive()"
-            placeholder="Cari pemimpin, tank, jet, kapal, negara..."
-            class="flex-1 bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#d9a04a]/70" />
-          <select id="country-filter" onchange="renderArchive()"
-            class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-[#d9a04a]/70 sm:w-44">
-            <option value="all">Semua Negara</option>
-          </select>
+        <div>
+          <label class="small" style="display:block;margin-bottom:6px;">Pilih Unit 🇮🇩 Indonesia</label>
+          <select id="duelID"></select>
         </div>
-
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="inline-flex p-1 rounded-xl bg-[#12171d] border border-white/10 gap-1">
-            <button data-era="all" onclick="setEra('all')" class="era-tab px-3 py-1 rounded-lg text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition">Semua Era</button>
-            <button data-era="WWII" onclick="setEra('WWII')" class="era-tab px-3 py-1 rounded-lg text-[11px] font-medium text-zinc-300 transition">WWII</button>
-            <button data-era="Modern" onclick="setEra('Modern')" class="era-tab px-3 py-1 rounded-lg text-[11px] font-medium text-zinc-300 transition">Modern</button>
-          </div>
-          <span id="archive-count" class="text-[11px] font-mono-tech text-zinc-400">0 entri</span>
-        </div>
-
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="category-pills"></div>
       </div>
-
-      <div id="sections-container" class="space-y-7"></div>
-    </section>
-
-    <!-- ================= TAB 2: CERITA PERANG ================= -->
-    <section id="tab-stories" class="hidden space-y-4">
-      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
-        <h2 class="text-base sm:text-lg font-bold text-white">📖 Cerita Perang & Kisah Heroik</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Kumpulan narasi pertempuran penting, kisah heroik prajurit, dan operasi militer dari WWII hingga era modern.</p>
-      </div>
-      <div id="stories-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-    </section>
-
-    <!-- ================= TAB 3: SIMULATOR WAR ROOM ================= -->
-    <section id="tab-sim" class="hidden space-y-4">
-      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
-        <h2 class="text-base sm:text-lg font-bold text-white">⚔️ War Room Simulator</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Simulasi estimasi kekuatan konvensional (non-nuklir) antara Negara A vs Negara B berdasarkan domain & medan konflik.</p>
-      </div>
-
-      <div class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1.5">
-            <label class="text-[10px] font-mono-tech text-sky-400 uppercase">Negara A</label>
-            <select id="sim-country-a" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-sky-400"></select>
-          </div>
-          <div class="space-y-1.5">
-            <label class="text-[10px] font-mono-tech text-rose-400 uppercase">Negara B</label>
-            <select id="sim-country-b" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-rose-400"></select>
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <label class="text-[10px] font-mono-tech text-zinc-400 uppercase">Skenario / Medan Konflik</label>
-          <select id="sim-scenario" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#d9a04a]">
-            <option value="total">Perang Terbuka (Semua Domain Seimbang)</option>
-            <option value="air">Superioritas Udara (Dominasi Jet, Rudal & Drone)</option>
-            <option value="naval">Invasi Amfibi & Laut (Kapal Induk, Fregat & Kapal Selam)</option>
-            <option value="defense">Perang Bertahan / Gerilya (Keunggulan Logistik & Medan Lokal Negara B)</option>
-          </select>
-        </div>
-
-        <button onclick="runSimulation()" class="w-full py-2.5 rounded-xl bg-[#d9a04a] hover:bg-[#e5b05e] text-zinc-950 font-bold text-sm transition active:scale-[0.99]">
-          ▶ Jalankan Simulasi
-        </button>
-      </div>
-
-      <div id="sim-result" class="hidden space-y-4"></div>
-    </section>
-
-  </main>
-
-  <!-- MODAL DETAIL -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
-    <div class="bg-[#12171d] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-4">
-      <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto sm:hidden"></div>
-      <div id="detail-content"></div>
+      <div class="duel-result" id="duelResult"></div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <!-- MODAL PANDUAN -->
-  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
-    <div class="bg-[#12171d] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2">
-        <h3 class="text-sm sm:text-base font-bold text-white">Panduan & Cache Foto</h3>
-        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg">×</button>
-      </div>
-      <p>Semua foto ditarik otomatis dari Wikipedia dan disimpan di <em>localStorage</em> agar cepat dibuka ulang di HP.</p>
-      <p>Untuk mengganti foto manual atau menambah entri baru, cukup edit bagian <code class="font-mono-tech text-[#e8bd73]">ARCHIVE_DATA</code> di GitHub lalu commit.</p>
-      <div class="pt-2 flex justify-end">
-        <button onclick="refreshWikiImages()" class="px-3 py-1.5 rounded-lg bg-zinc-800 border border-white/10 text-xs font-semibold text-zinc-200 hover:border-[#d9a04a]/50">
-          ↻ Muat Ulang Semua Foto
-        </button>
-      </div>
-    </div>
-  </div>
+<footer>
+  Dibuat untuk edukasi geopolitik &amp; analisis militer menggunakan estimasi data publik terbuka. Bukan prediksi kejadian nyata.
+</footer>
 
-  <script>
-    const ARCHIVE_DATA = [
+<script>
+// === TAB SWITCHING ===
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// === TIMELINE DATA ===
+const PHASES = [
   {
-    "id": "lead-us-fdr",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "Franklin D. Roosevelt",
-    "subtitle": "Presiden ke-32 Amerika Serikat",
-    "role": "Pemimpin Negara",
-    "active_years": "1933–1945",
-    "summary": "Pemimpin Amerika Serikat yang membawa negaranya keluar dari Depresi Besar dan memimpin mobilisasi industri perang terbesar dalam sejarah ('Arsenal of Democracy').",
-    "why_important": "Membentuk aliansi Sekutu bersama Winston Churchill dan Joseph Stalin untuk mengalahkan kekuatan Poros, serta memprakarsai pendirian PBB sebelum wafat pada April 1945.",
-    "specs": {
-      "Jabatan": "Presiden Amerika Serikat",
-      "Masa Jabatan": "1933–1945 (4 periode)",
-      "Kebijakan Kunci": "Lend-Lease Act & Deklarasi PBB",
-      "Lahir–Wafat": "1882–1945"
-    },
-    "commanders": [
-      "Dwight D. Eisenhower",
-      "George Marshall",
-      "Chester W. Nimitz"
+    id: 1,
+    short: "Fase 1",
+    title: "Krisis Diplomatik, Intelijen & Perang Siber",
+    time: "Hari 1 – 7 (Pra-Tempur)",
+    involved: "🇺🇸 US Cyber Command, CIA/Satelit, Armada ke-7 Pasifik vs 🇮🇩 Kemhan/TNI, BSSN, Kominfo/Jaringan Strategis.",
+    usMoves: [
+      "Mengaktifkan sanksi ekonomi, blokade aset keuangan, dan menutup akses suku cadang/perawatan senjata buatan Barat (termasuk F-16 & dukungan satelit GPS).",
+      "Melakukan pengintaian penuh lewat satelit & pesawat mata-mata dari arah Guam, Filipina, dan Darwin untuk memetakan semua radar serta posisi kapal TNI.",
+      "Melancarkan serangan siber ke jaringan komunikasi militer, listrik, dan sistem logistik pelabuhan utama agar respons awal melambat."
     ],
-    "operations": [
-      "Konferensi Teheran (1943)",
-      "Konferensi Yalta (1945)",
-      "Serangan Balik Pasifik & Eropa"
+    idMoves: [
+      "Meningkatkan status siaga nasional (Siaga I) dan menyebar pesawat tempur serta kapal perang dari pangkalan utama ke pangkalan cadangan supaya tidak menumpuk.",
+      "Mengaktifkan komunikasi cadangan analog/radio taktis dan melindungi infrastruktur vital bersama BSSN.",
+      "Melakukan lobi diplomatik di ASEAN, PBB, dan negara besar lain untuk menekan agar eskalasi berhenti sebelum perang pecah."
     ],
-    "wiki_title": "Franklin_D._Roosevelt",
-    "image_url": "",
-    "is_portrait": true
+    lesson: "Di era modern, perang dimulai jauh sebelum bom pertama jatuh. Siapa yang 'buta' radar dan terputus komunikasinya akan langsung kalah langkah.",
+    mapCaption: "Fase 1: Satelit dan kapal pengintai 🇺🇸 AS memantau dari Pasifik, Filipina, dan Darwin. 🇮🇩 Indonesia menyebar aset dari Jawa & Natuna ke titik tersembunyi."
   },
   {
-    "id": "lead-uk-churchill",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Inggris",
-    "name": "Winston Churchill",
-    "subtitle": "Perdana Menteri Britania Raya",
-    "role": "Pemimpin Negara",
-    "active_years": "1940–1945",
-    "summary": "Perdana Menteri Inggris yang menolak mentah-mentah menyerah kepada Jerman Nazi pada tahun 1940 saat hampir seluruh Eropa Barat telah jatuh.",
-    "why_important": "Pidato-pidatonya menjaga moral rakyat Inggris bertahan selama Battle of Britain hingga AS dan Soviet masuk ke medan perang.",
-    "specs": {
-      "Jabatan": "Perdana Menteri Britania Raya",
-      "Masa Jabatan": "1940–1945",
-      "Julukan": "The British Bulldog",
-      "Lahir–Wafat": "1874–1965"
-    },
-    "commanders": [
-      "Bernard Montgomery",
-      "Hugh Dowding",
-      "Alan Brooke"
+    id: 2,
+    short: "Fase 2",
+    title: "Serangan Jarak Jauh (Rudal Tomahawk & SEAD)",
+    time: "Hari 8 – 10",
+    involved: "🇺🇸 Kapal Destroyer Arleigh Burke, Kapal Selam Virginia, Pembom B-52/B-2 vs 🇮🇩 Kohanudnas/Radar, Arhanud, Pangkalan Udara (Lanud) Utama.",
+    usMoves: [
+      "Menembakkan ratusan rudal jelajah Tomahawk dari luar jangkauan radar Indonesia untuk menghancurkan radar peringatan dini, landasan pacu utama (Madiun, Halim, Pekanbaru, Makassar), dan gudang BBM.",
+      "Mengerahkan jet siluman F-35 dan pesawat perang elektronik untuk 'membutakan' pertahanan udara Indonesia (operasi SEAD)."
     ],
-    "operations": [
-      "Evakuasi Dunkirk (1940)",
-      "Battle of Britain (1940)",
-      "Konferensi Yalta & Potsdam (1945)"
+    idMoves: [
+      "Mematikan sebagian radar aktif agar tidak langsung terlacak rudal anti-radar (menghindari jebakan).",
+      "Mengandalkan radar bergerak (mobile), kamuflase, serta tembakan pertahanan udara jarak menengah/pendek (NASAMS, Mistral, Oerlikon) di sekitar objek vital.",
+      "Menyiapkan tim perbaikan landasan cepat dan menyimpan bahan bakar di lokasi terpisah."
     ],
-    "wiki_title": "Winston_Churchill",
-    "image_url": "",
-    "is_portrait": true
+    lesson: "Ini langkah militer pertama yang paling realistis dari 🇺🇸 AS: melumpuhkan 'mata dan sayap' lawan dari jarak aman lebih dari 1.000 km.",
+    mapCaption: "Fase 2: Hujan rudal jelajah jarak jauh dari kapal & pembom 🇺🇸 AS menghantam radar dan pangkalan udara utama di Sumatra, Jawa, dan Sulawesi."
   },
   {
-    "id": "lead-su-stalin",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Uni Soviet",
-    "name": "Joseph Stalin",
-    "subtitle": "Pemimpin Uni Soviet",
-    "role": "Pemimpin Negara",
-    "active_years": "1924–1953",
-    "summary": "Pemimpin tertinggi Uni Soviet yang mengendalikan pertahanan dan serangan balik masif Tentara Merah di Front Timur setelah invasi Jerman pada Juni 1941.",
-    "why_important": "Relokasi pabrik ke timur pegunungan Ural dan ketahanan di Stalingrad menjadi penentu runtuhnya Jerman Nazi.",
-    "specs": {
-      "Jabatan": "Sekretaris Jenderal PKUS & Premier",
-      "Front Utama": "Front Timur",
-      "Kebijakan Kunci": "Perintah No. 227",
-      "Lahir–Wafat": "1878–1953"
-    },
-    "commanders": [
-      "Georgy Zhukov",
-      "Konstantin Rokossovsky",
-      "Ivan Konev"
+    id: 3,
+    short: "Fase 3",
+    title: "Perebutan Dominasi Udara (Air Superiority)",
+    time: "Hari 11 – 18",
+    involved: "🇺🇸 F-35C, F/A-18 Super Hornet (dari Kapal Induk), Pesawat AWACS & Tanker vs 🇮🇩 F-16 Fighting Falcon, Su-27/Su-30 Flanker (dan proyeksi Rafale).",
+    usMoves: [
+      "Memasukkan pesawat AWACS (radar terbang) agar bisa melihat seluruh pergerakan udara Indonesia dari jarak ratusan kilometer.",
+      "Mengunci ruang udara di atas Laut Jawa, Selat Malaka, dan jalur laut strategis dengan keunggulan rudal udara-ke-udara jarak jauh (AIM-120 AMRAAM)."
     ],
-    "operations": [
-      "Pertempuran Moskow (1941)",
-      "Pertempuran Stalingrad (1942–1943)",
-      "Pertempuran Berlin (1945)"
+    idMoves: [
+      "Tidak memaksa duel udara frontal melawan formasi besar AS. Jet TNI AD/AU terbang rendah mengikuti kontur bukit untuk melakukan sergapan cepat ('hit and run').",
+      "Menghemat armada pesawat yang tersisa dan menggunakannya hanya saat peluang menyergap pesawat tanker atau angkut logistik terbuka."
     ],
-    "wiki_title": "Joseph_Stalin",
-    "image_url": "",
-    "is_portrait": true
+    lesson: "Menguasai langit berarti bebas mengamati dan mengebom target di darat maupun laut. Karena itu Indonesia wajib memprioritaskan rudal jarak jauh & pertahanan udara berlapis.",
+    mapCaption: "Fase 3: Patroli udara 🇺🇸 AS menutup koridor udara utama di atas Laut Jawa dan Selat Makassar; pesawat 🇮🇩 Indonesia bergerak cepat di koridor rendah."
   },
   {
-    "id": "lead-de-hitler",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Adolf Hitler",
-    "subtitle": "Führer Jerman Nazi",
-    "role": "Pemimpin Negara",
-    "active_years": "1933–1945",
-    "summary": "Diktator Jerman Nazi yang memicu pecahnya Perang Dunia II di Eropa melalui invasi ke Polandia pada 1 September 1939.",
-    "why_important": "Keputusan militernya yang sering mengabaikan saran para jenderal mempercepat kehancuran Jerman Nazi.",
-    "specs": {
-      "Jabatan": "Führer & Kanselir Jerman",
-      "Partai": "NSDAP (Nazi)",
-      "Lahir–Wafat": "1889–1945",
-      "Akhir": "Berlin (30 April 1945)"
-    },
-    "commanders": [
-      "Erich von Manstein",
-      "Erwin Rommel",
-      "Heinz Guderian"
+    id: 4,
+    short: "Fase 4",
+    title: "Blokade Laut & Pertempuran Selat Strategis",
+    time: "Hari 19 – 35",
+    involved: "🇺🇸 Gugus Tempur Kapal Induk (CSG) Nimitz/Ford, Kapal Selam Nuklir vs 🇮🇩 Kapal Selam Nagapasa/Cakra, Fregat Martadinata, Kapal Cepat Rudal (KCR).",
+    usMoves: [
+      "Menutup jalur perdagangan utama di Selat Malaka, Selat Sunda, dan Selat Lombok untuk menghentikan pasokan BBM impor dan logistik antar-pulau.",
+      "Menjaga jarak aman kapal induknya di luar jangkauan kapal cepat rudal Indonesia."
     ],
-    "operations": [
-      "Invasi Polandia (1939)",
-      "Operasi Barbarossa (1941)",
-      "Pertempuran Bulge (1944)"
+    idMoves: [
+      "Melancarkan perang asimetris laut: menyebar ranjau laut di selat sempit untuk memperlambat kapal lawan.",
+      "Menggunakan kapal selam diesel-listrik (yang sangat senyap saat mode baterai) dan KCR bersembunyi di balik ratusan pulau kecil untuk meluncurkan serangan rudal anti-kapal mendadak."
     ],
-    "wiki_title": "Adolf_Hitler",
-    "image_url": "",
-    "is_portrait": true
+    lesson: "Indonesia diuntungkan oleh ribuan pulau dan selat sempit (choke points). Di perairan dangkal dan ramai pulau, kapal besar AS jauh lebih waspada.",
+    mapCaption: "Fase 4: Blokade laut di Selat Malaka, Sunda, dan Lombok. 🇮🇩 Indonesia mengandalkan ranjau, kapal selam senyap, dan KCR di balik gugusan pulau."
   },
   {
-    "id": "lead-jp-tojo",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jepang",
-    "name": "Hideki Tojo",
-    "subtitle": "Perdana Menteri Kekaisaran Jepang",
-    "role": "Pemimpin Negara / Jenderal",
-    "active_years": "1941–1944",
-    "summary": "Jenderal Angkatan Darat sekaligus Perdana Menteri Jepang yang menyetujui serangan mendadak ke Pearl Harbor pada Desember 1941.",
-    "why_important": "Di bawah pemerintahannya, Jepang melakukan ekspansi cepat ke Asia Tenggara dan Pasifik sebelum akhirnya mundur.",
-    "specs": {
-      "Jabatan": "Perdana Menteri & Menteri Perang",
-      "Pangkat": "Jenderal",
-      "Lahir–Wafat": "1884–1948",
-      "Mundur": "Juli 1944"
-    },
-    "commanders": [
-      "Isoroku Yamamoto",
-      "Tomoyuki Yamashita"
+    id: 5,
+    short: "Fase 5",
+    title: "Tekanan Amfibi Terbatas vs Pertahanan Pulau",
+    time: "Hari 36 – 60",
+    involved: "🇺🇸 Korps Marinir AS (USMC) dengan kapal serbu amfibi vs 🇮🇩 TNI AD (Kostrad, Kopassus, Kodam), Marinir TNI AL, Tank Leopard 2 & Harimau.",
+    usMoves: [
+      "Realistisnya, AS kecil kemungkinan menginvasi seluruh Jawa atau Indonesia sekaligus (terlalu luas & terlalu banyak penduduk).",
+      "AS cenderung hanya merebut beberapa pulau kecil, pelabuhan kunci, atau landasan udara terdepan (seperti di perbatasan laut) untuk dijadikan pangkalan logistik."
     ],
-    "operations": [
-      "Serangan Pearl Harbor (1941)",
-      "Ekspansi Asia Tenggara (1941–1942)"
+    idMoves: [
+      "Menggunakan pertahanan berlapis di darat: menghambat pendaratan pantai, lalu memotong jalur suplai pasukan lawan.",
+      "Menerapkan doktrin Sishankamrata (pertahanan rakyat semesta): pertempuran kota dan gerilya di medan hutan/pegunungan yang sangat akrab bagi TNI."
     ],
-    "wiki_title": "Hideki_Tojo",
-    "image_url": "",
-    "is_portrait": true
+    lesson: "Sejarah menunjukkan (seperti di Vietnam & Irak), mengalahkan tentara konvensional berbeda jauh dengan menguasai wilayah berpenduduk ratusan juta jiwa.",
+    mapCaption: "Fase 5: Tekanan amfibi terbatas 🇺🇸 AS di titik gerbang strategis. Di daratan utama, pertahanan 🇮🇩 Indonesia beralih ke perang berlarut."
   },
   {
-    "id": "lead-it-mussolini",
-    "category": "leaders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Italia",
-    "name": "Benito Mussolini",
-    "subtitle": "Il Duce (Italia Fasis)",
-    "role": "Pemimpin Negara",
-    "active_years": "1922–1943",
-    "summary": "Diktator fasis Italia yang bersekutu dengan Jerman Nazi melalui Pakta Baja untuk memperluas wilayah di Mediterania dan Afrika.",
-    "why_important": "Kegagalan militer Italia di Yunani dan Afrika Utara memaksa Jerman memecah konsentrasi pasukannya di Eropa.",
-    "specs": {
-      "Jabatan": "Perdana Menteri Italia",
-      "Aliansi": "Pakta Baja (Poros)",
-      "Lahir–Wafat": "1883–1945",
-      "Terguling": "Juli 1943"
-    },
-    "commanders": [
-      "Rodolfo Graziani",
-      "Pietro Badoglio"
-    ],
-    "operations": [
-      "Kampanye Afrika Utara (1940–1943)",
-      "Invasi Yunani (1940)"
-    ],
-    "wiki_title": "Benito_Mussolini",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-us-eisenhower",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "Dwight D. Eisenhower",
-    "subtitle": "Panglima Tertinggi Sekutu Eropa",
-    "role": "Jenderal Bintang Lima",
-    "active_years": "1942–1945",
-    "summary": "Arsitek utama operasi pendaratan terbesar sepanjang sejarah (D-Day) yang jago menyatukan jenderal dari AS, Inggris, dan Prancis.",
-    "why_important": "Kepemimpinannya yang fokus pada logistik berhasil membebaskan Eropa Barat hingga Jerman menyerah pada Mei 1945.",
-    "specs": {
-      "Pangkat": "General of the Army",
-      "Jabatan": "Supreme Allied Commander",
-      "Lahir–Wafat": "1890–1969"
-    },
-    "commanders": [
-      "George S. Patton",
-      "Omar Bradley",
-      "Bernard Montgomery"
-    ],
-    "operations": [
-      "Operasi Torch (1942)",
-      "Operasi Overlord / D-Day (1944)"
-    ],
-    "wiki_title": "Dwight_D._Eisenhower",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-us-patton",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "George S. Patton",
-    "subtitle": "Old Blood and Guts",
-    "role": "Jenderal Lapis Baja",
-    "active_years": "1942–1945",
-    "summary": "Komandan pasukan tank AS yang terkenal agresif, cepat, disiplin ekstrem, dan sangat ditakuti oleh perwira Jerman.",
-    "why_important": "Memutar balik seluruh 3rd Army sejauh 160 km di tengah badai salju untuk membebaskan Bastogne saat Pertempuran Bulge.",
-    "specs": {
-      "Pangkat": "Jenderal (4 Bintang)",
-      "Unit": "U.S. Third Army",
-      "Lahir–Wafat": "1885–1945"
-    },
-    "commanders": [
-      "Creighton Abrams"
-    ],
-    "operations": [
-      "Kampanye Sisilia (1943)",
-      "Pembebasan Bastogne (1944)"
-    ],
-    "wiki_title": "George_S._Patton",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-us-murphy",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "Audie Murphy",
-    "subtitle": "Prajurit AS dengan Medali Terbanyak",
-    "role": "Prajurit / Perwira Infanteri",
-    "active_years": "1942–1945",
-    "summary": "Pemuda Texas yang menjelma menjadi salah satu prajurit paling berani dalam sejarah militer AS.",
-    "why_important": "Naik ke atas tank penghancur yang terbakar di Prancis (1945) dan menembaki musuh sendirian hampir satu jam.",
-    "specs": {
-      "Penghargaan": "Medal of Honor",
-      "Unit": "3rd Infantry Division",
-      "Lahir–Wafat": "1925–1971"
-    },
-    "commanders": [
-      "—"
-    ],
-    "operations": [
-      "Pertempuran Holtzwihr, Prancis (1945)"
-    ],
-    "wiki_title": "Audie_Murphy",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-uk-montgomery",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Inggris",
-    "name": "Bernard Montgomery",
-    "subtitle": "Monty — Pahlawan El Alamein",
-    "role": "Field Marshal",
-    "active_years": "1940–1945",
-    "summary": "Jenderal top Inggris yang terkenal sangat teliti menyiapkan logistik sebelum melancarkan serangan.",
-    "why_important": "Memberikan kemenangan darat besar pertama bagi Inggris melawan Erwin Rommel di El Alamein (1942).",
-    "specs": {
-      "Pangkat": "Field Marshal",
-      "Unit": "British Eighth Army",
-      "Lahir–Wafat": "1887–1976"
-    },
-    "commanders": [
-      "Miles Dempsey"
-    ],
-    "operations": [
-      "El Alamein (1942)",
-      "Operasi Overlord (1944)"
-    ],
-    "wiki_title": "Bernard_Montgomery",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-su-zhukov",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Uni Soviet",
-    "name": "Georgy Zhukov",
-    "subtitle": "Marshal Kemenangan Soviet",
-    "role": "Marshal Uni Soviet",
-    "active_years": "1941–1945",
-    "summary": "Komandan militer paling sukses Uni Soviet yang paling sering dikirim ke front paling kritis.",
-    "why_important": "Merancang pertahanan Moskow, pengepungan Stalingrad, kemenangan Kursk, hingga masuk ke Berlin.",
-    "specs": {
-      "Pangkat": "Marshal Uni Soviet",
-      "Penghargaan": "4× Hero of the Soviet Union",
-      "Lahir–Wafat": "1896–1974"
-    },
-    "commanders": [
-      "Konstantin Rokossovsky",
-      "Vasily Chuikov"
-    ],
-    "operations": [
-      "Pertempuran Moskow (1941)",
-      "Stalingrad (1942–1943)",
-      "Pertempuran Berlin (1945)"
-    ],
-    "wiki_title": "Georgy_Zhukov",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-su-pavlichenko",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Uni Soviet",
-    "name": "Lyudmila Pavlichenko",
-    "subtitle": "Lady Death",
-    "role": "Sniper Legendaris",
-    "active_years": "1941–1942",
-    "summary": "Mahasiswi sejarah yang menjadi penembak jitu wanita tersukses sepanjang sejarah.",
-    "why_important": "Tercatat mengonfirmasi 309 target musuh dalam kurang dari satu tahun di Odessa dan Sevastopol.",
-    "specs": {
-      "Unit": "25th Rifle Division",
-      "Rekor": "309 konfirmasi sniper",
-      "Lahir–Wafat": "1916–1974"
-    },
-    "commanders": [
-      "—"
-    ],
-    "operations": [
-      "Pengepungan Odessa (1941)",
-      "Pengepungan Sevastopol (1941–1942)"
-    ],
-    "wiki_title": "Lyudmila_Pavlichenko",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-de-rommel",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Erwin Rommel",
-    "subtitle": "The Desert Fox",
-    "role": "Field Marshal",
-    "active_years": "1940–1944",
-    "summary": "Komandan Afrikakorps Jerman yang terkenal memimpin langsung dari garis depan dan cerdas dalam perang manuver gurun.",
-    "why_important": "Dihormati sekutu maupun lawan atas kecerdasan taktisnya di Afrika Utara.",
-    "specs": {
-      "Pangkat": "Generalfeldmarschall",
-      "Unit": "Afrikakorps",
-      "Lahir–Wafat": "1891–1944"
-    },
-    "commanders": [
-      "Hans-Jürgen von Arnim"
-    ],
-    "operations": [
-      "Tobruk & Gazala (1941–1942)",
-      "Pertahanan Normandia (1944)"
-    ],
-    "wiki_title": "Erwin_Rommel",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-de-hartmann",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Erich Hartmann",
-    "subtitle": "Pilot Ace Tertinggi",
-    "role": "Pilot Tempur (Luftwaffe)",
-    "active_years": "1942–1945",
-    "summary": "Pilot tempur Jerman yang menerbangkan Messerschmitt Bf 109 di Front Timur.",
-    "why_important": "Mencetak rekor 352 kemenangan duel udara—tertinggi sepanjang sejarah penerbangan militer.",
-    "specs": {
-      "Pesawat": "Messerschmitt Bf 109",
-      "Rekor": "352 kemenangan udara",
-      "Lahir–Wafat": "1922–1993"
-    },
-    "commanders": [
-      "Adolf Galland"
-    ],
-    "operations": [
-      "Pertempuran Kursk (1943)",
-      "Front Timur (1943–1945)"
-    ],
-    "wiki_title": "Erich_Hartmann",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "cmd-jp-yamamoto",
-    "category": "commanders",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jepang",
-    "name": "Isoroku Yamamoto",
-    "subtitle": "Arsitek Pearl Harbor",
-    "role": "Laksamana Armada",
-    "active_years": "1939–1943",
-    "summary": "Panglima Angkatan Laut Kekaisaran Jepang yang merancang serangan Pearl Harbor.",
-    "why_important": "Mengubah doktrin perang laut menuju kekuatan kapal induk dan penerbangan angkatan laut.",
-    "specs": {
-      "Pangkat": "Laksamana Armada",
-      "Fokus": "Kapal induk",
-      "Lahir–Wafat": "1884–1943"
-    },
-    "commanders": [
-      "Chuichi Nagumo"
-    ],
-    "operations": [
-      "Serangan Pearl Harbor (1941)",
-      "Pertempuran Midway (1942)"
-    ],
-    "wiki_title": "Isoroku_Yamamoto",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "us-101st-airborne",
-    "category": "units",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "101st Airborne Division",
-    "subtitle": "Screaming Eagles",
-    "role": "Pasukan Lintas Udara",
-    "active_years": "1942–1945",
-    "summary": "Divisi pasukan terjun payung elit Amerika Serikat yang diterjunkan ke belakang garis musuh.",
-    "why_important": "Aksi di D-Day (Normandia) dan bertahan mati-matian di Bastogne menjadi legenda militer.",
-    "specs": {
-      "Kekuatan": "±11.000–14.000 personel",
-      "Spesialisasi": "Terjun payung"
-    },
-    "commanders": [
-      "Maxwell D. Taylor",
-      "Anthony McAuliffe"
-    ],
-    "operations": [
-      "D-Day (1944)",
-      "Bastogne (1944–1945)"
-    ],
-    "wiki_title": "101st_Airborne_Division",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "uk-sas",
-    "category": "units",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Inggris",
-    "name": "Special Air Service (SAS)",
-    "subtitle": "Who Dares Wins",
-    "role": "Pasukan Khusus",
-    "active_years": "1941–1945",
-    "summary": "Unit komando kecil bentukan David Stirling untuk menyusup dan menyabotase pangkalan musuh.",
-    "why_important": "Menjadi cetak biru hampir semua pasukan khusus modern di seluruh dunia.",
-    "specs": {
-      "Pendiri": "David Stirling",
-      "Spesialisasi": "Sabotase & intelijen"
-    },
-    "commanders": [
-      "David Stirling",
-      "Paddy Mayne"
-    ],
-    "operations": [
-      "Serbuan Afrika Utara (1941–1942)",
-      "D-Day (1944)"
-    ],
-    "wiki_title": "Special_Air_Service",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "de-afrika-korps",
-    "category": "units",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Deutsches Afrikakorps",
-    "subtitle": "Pasukan Gurun Jerman",
-    "role": "Korps Ekspedisi Mekanis",
-    "active_years": "1941–1943",
-    "summary": "Pasukan gabungan Jerman di Libya dan Mesir menghadapi tentara Inggris di gurun pasir.",
-    "why_important": "Terkenal lihai dalam perang manuver cepat meski selalu kekurangan bahan bakar.",
-    "specs": {
-      "Medan": "Afrika Utara",
-      "Tank Utama": "Panzer III & IV"
-    },
-    "commanders": [
-      "Erwin Rommel"
-    ],
-    "operations": [
-      "Tobruk (1941–1942)",
-      "El Alamein (1942)"
-    ],
-    "wiki_title": "Afrika_Korps",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "us-m4-sherman",
-    "category": "armor",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "M4 Sherman",
-    "subtitle": "Tulang Punggung Lapis Baja Sekutu",
-    "role": "Medium Tank",
-    "active_years": "1942–1945",
-    "summary": "Tank medium utama AS dan Sekutu yang dirancang mudah diproduksi massal dan andal.",
-    "why_important": "Keandalan mesin dan jumlah produksinya yang hampir 50.000 unit membantu memenangkan perang.",
-    "specs": {
-      "Berat": "±30,3 ton",
-      "Meriam": "75 mm / 76 mm",
-      "Produksi": "±49.234 unit"
-    },
-    "commanders": [
-      "George S. Patton"
-    ],
-    "operations": [
-      "El Alamein (1942)",
-      "Normandia (1944)"
-    ],
-    "wiki_title": "M4_Sherman",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "su-t34-85",
-    "category": "armor",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Uni Soviet",
-    "name": "T-34/85",
-    "subtitle": "Ikon Front Timur",
-    "role": "Medium Tank",
-    "active_years": "1944–1945",
-    "summary": "Versi peningkatan T-34 Soviet dengan meriam 85 mm lebih besar dan kubah 3 kru.",
-    "why_important": "Memadukan armor miring, mobilitas salju/lumpur, dan daya tembak kuat.",
-    "specs": {
-      "Berat": "±32 ton",
-      "Meriam": "85 mm",
-      "Kecepatan": "53 km/jam"
-    },
-    "commanders": [
-      "Mikhail Katukov"
-    ],
-    "operations": [
-      "Operasi Bagration (1944)",
-      "Pertempuran Berlin (1945)"
-    ],
-    "wiki_title": "T-34",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "de-panzer-vi-tiger",
-    "category": "armor",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Panzer VI Tiger I",
-    "subtitle": "Monster Baja Jerman",
-    "role": "Heavy Tank",
-    "active_years": "1942–1945",
-    "summary": "Tank berat Jerman dengan meriam legendaris 88 mm yang menghancurkan tank dari jarak jauh.",
-    "why_important": "Sangat ditakuti karena hampir kebal dari depan pada 1942–1943, meski boros dan langka.",
-    "specs": {
-      "Berat": "57 ton",
-      "Meriam": "88 mm KwK 36",
-      "Produksi": "1.347 unit"
-    },
-    "commanders": [
-      "Michael Wittmann",
-      "Otto Carius"
-    ],
-    "operations": [
-      "Kursk (1943)",
-      "Normandia (1944)"
-    ],
-    "wiki_title": "Tiger_I",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "us-p51-mustang",
-    "category": "aircraft",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "P-51 Mustang",
-    "subtitle": "Pengawal Pembom Jarak Jauh",
-    "role": "Fighter / Escort",
-    "active_years": "1942–1945",
-    "summary": "Pesawat tempur piston cepat AS dengan mesin Rolls-Royce Merlin dan jangkauan sangat jauh.",
-    "why_important": "Memungkinkan pembom Sekutu dikawal penuh sampai Berlin dan pulang lagi.",
-    "specs": {
-      "Kecepatan": "703 km/jam",
-      "Jangkauan": "±2.655 km",
-      "Produksi": "±15.000+ unit"
-    },
-    "commanders": [
-      "Chuck Yeager",
-      "Jimmy Doolittle"
-    ],
-    "operations": [
-      "Pengawalan Pemboman Berlin (1944)"
-    ],
-    "wiki_title": "North_American_P-51_Mustang",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "uk-spitfire",
-    "category": "aircraft",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Inggris",
-    "name": "Supermarine Spitfire",
-    "subtitle": "Pelindung Langit Inggris",
-    "role": "Interceptor / Fighter",
-    "active_years": "1938–1945",
-    "summary": "Pesawat tempur ikonik Inggris bersayap elips yang sangat lincah saat dogfight.",
-    "why_important": "Simbol perlawanan Inggris selama Battle of Britain pada 1940.",
-    "specs": {
-      "Kecepatan": "594–650 km/jam",
-      "Produksi": "±20.351 unit"
-    },
-    "commanders": [
-      "Hugh Dowding"
-    ],
-    "operations": [
-      "Battle of Britain (1940)"
-    ],
-    "wiki_title": "Supermarine_Spitfire",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "de-bf109",
-    "category": "aircraft",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Messerschmitt Bf 109",
-    "subtitle": "Andalan Luftwaffe",
-    "role": "Fighter",
-    "active_years": "1937–1945",
-    "summary": "Pesawat tempur utama Angkatan Udara Jerman sejak awal hingga akhir WWII.",
-    "why_important": "Diterbangkan oleh banyak pilot ace Jerman di berbagai front.",
-    "specs": {
-      "Kecepatan": "640 km/jam",
-      "Produksi": "±33.984 unit"
-    },
-    "commanders": [
-      "Erich Hartmann",
-      "Adolf Galland"
-    ],
-    "operations": [
-      "Battle of Britain (1940)",
-      "Front Timur"
-    ],
-    "wiki_title": "Messerschmitt_Bf_109",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "jp-a6m-zero",
-    "category": "aircraft",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jepang",
-    "name": "Mitsubishi A6M Zero",
-    "subtitle": "Raja Udara Pasifik Awal",
-    "role": "Carrier Fighter",
-    "active_years": "1940–1945",
-    "summary": "Pesawat tempur kapal induk Jepang yang ringan, sangat lincah, dan berjangkauan jauh.",
-    "why_important": "Mendominasi langit Pasifik di awal perang termasuk Pearl Harbor.",
-    "specs": {
-      "Kecepatan": "533 km/jam",
-      "Jangkauan": "±3.105 km"
-    },
-    "commanders": [
-      "Saburo Sakai"
-    ],
-    "operations": [
-      "Pearl Harbor (1941)",
-      "Midway (1942)"
-    ],
-    "wiki_title": "Mitsubishi_A6M_Zero",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "de-uboat-type-vii",
-    "category": "submarines",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "U-boat Type VII",
-    "subtitle": "Serigala Atlantik",
-    "role": "Attack Submarine",
-    "active_years": "1936–1945",
-    "summary": "Tulang punggung kapal selam Jerman dengan taktik serangan kelompok 'Wolfpack'.",
-    "why_important": "Hampir memutus jalur pasokan makanan dan senjata dari AS menuju Inggris.",
-    "specs": {
-      "Panjang": "67,1 m",
-      "Dibangun": "703 unit"
-    },
-    "commanders": [
-      "Karl Dönitz"
-    ],
-    "operations": [
-      "Pertempuran Atlantik (1939–1945)"
-    ],
-    "wiki_title": "German_Type_VII_submarine",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "us-uss-enterprise-cv6",
-    "category": "warships",
-    "era": "WWII",
-    "faction": "Sekutu",
-    "country": "Amerika Serikat",
-    "name": "USS Enterprise (CV-6)",
-    "subtitle": "The Big E",
-    "role": "Aircraft Carrier",
-    "active_years": "1938–1945",
-    "summary": "Kapal induk AS paling berjasa sepanjang Perang Dunia II di Pasifik.",
-    "why_important": "Terlibat hampir di semua pertempuran laut besar melawan Jepang dengan 20 bintang tempur.",
-    "specs": {
-      "Bobot": "±25.500 ton",
-      "Pesawat": "±90 pesawat"
-    },
-    "commanders": [
-      "William Halsey",
-      "Raymond Spruance"
-    ],
-    "operations": [
-      "Midway (1942)",
-      "Teluk Leyte (1944)"
-    ],
-    "wiki_title": "USS_Enterprise_(CV-6)",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "de-bismarck",
-    "category": "warships",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jerman",
-    "name": "Bismarck",
-    "subtitle": "Raksasa Atlantik",
-    "role": "Battleship",
-    "active_years": "1940–1941",
-    "summary": "Kapal tempur terbesar Jerman saat itu untuk berburu konvoi di Atlantik.",
-    "why_important": "Menenggelamkan HMS Hood sebelum akhirnya diburu armada Inggris.",
-    "specs": {
-      "Bobot": "±50.300 ton",
-      "Meriam": "8× 380 mm"
-    },
-    "commanders": [
-      "Günther Lütjens"
-    ],
-    "operations": [
-      "Selat Denmark (1941)"
-    ],
-    "wiki_title": "German_battleship_Bismarck",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "jp-yamato",
-    "category": "warships",
-    "era": "WWII",
-    "faction": "Poros",
-    "country": "Jepang",
-    "name": "Yamato",
-    "subtitle": "Kapal Tempur Terbesar Dunia",
-    "role": "Super-Battleship",
-    "active_years": "1941–1945",
-    "summary": "Kapal tempur terberat dengan meriam terbesar (460 mm) yang pernah dibuat manusia.",
-    "why_important": "Simbol berakhirnya era kapal tempur meriam raksasa di hadapan kapal induk.",
-    "specs": {
-      "Bobot": "±71.659 ton",
-      "Meriam": "9× 460 mm"
-    },
-    "commanders": [
-      "Isoroku Yamamoto"
-    ],
-    "operations": [
-      "Teluk Leyte (1944)",
-      "Operasi Ten-Go (1945)"
-    ],
-    "wiki_title": "Japanese_battleship_Yamato",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-lead-us-trump",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "Donald Trump",
-    "subtitle": "Presiden Amerika Serikat",
-    "role": "Pemimpin Negara",
-    "active_years": "2017–2021, 2025–sekarang",
-    "summary": "Panglima tertinggi angkatan bersenjata Amerika Serikat yang memimpin kekuatan militer dan ekonomi terbesar di dunia dengan pendekatan 'America First'.",
-    "why_important": "Keputusannya menentukan arah NATO, keamanan Indo-Pasifik, dukungan senjata global, serta postur pertahanan AS modern.",
-    "specs": {
-      "Jabatan": "Presiden Amerika Serikat",
-      "Blok": "NATO / Sekutu AS",
-      "Kekuatan": "Superpower Global"
-    },
-    "commanders": [
-      "Department of Defense (Pentagon)"
-    ],
-    "operations": [
-      "Modernisasi Armada & Angkatan Antariksa AS"
-    ],
-    "wiki_title": "Donald_Trump",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-lead-ru-putin",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Rusia",
-    "name": "Vladimir Putin",
-    "subtitle": "Presiden Federasi Rusia",
-    "role": "Pemimpin Negara",
-    "active_years": "2000–sekarang",
-    "summary": "Presiden sekaligus Panglima Tertinggi Angkatan Bersenjata Rusia yang mengendalikan persenjataan nuklir dan militer darat besar di Eurasia.",
-    "why_important": "Menggerakkan modernisasi misil hipersonik, kapal selam nuklir, dan mengubah peta keamanan Eropa Timur secara drastis.",
-    "specs": {
-      "Jabatan": "Presiden Rusia",
-      "Blok": "CSTO / Eurasia",
-      "Doktrin": "Penggentaran Nuklir & Artileri Berat"
-    },
-    "commanders": [
-      "Kementerian Pertahanan Rusia"
-    ],
-    "operations": [
-      "Modernisasi Rudal Hipersonik",
-      "Operasi Militer Eropa Timur"
-    ],
-    "wiki_title": "Vladimir_Putin",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-lead-cn-xi",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Tiongkok",
-    "name": "Xi Jinping",
-    "subtitle": "Presiden Republik Rakyat Tiongkok",
-    "role": "Pemimpin Negara",
-    "active_years": "2013–sekarang",
-    "summary": "Presiden Tiongkok dan Ketua Komisi Militer Pusat yang memodernisasi Tentara Pembebasan Rakyat (PLA) menjadi kekuatan teknologi tinggi.",
-    "why_important": "Di era kepemimpinannya, Tiongkok membangun angkatan laut dengan jumlah kapal terbesar di dunia, jet siluman J-20, dan kapal induk Fujian.",
-    "specs": {
-      "Jabatan": "Presiden & Ketua CMC",
-      "Kekuatan": "PLA / Industri Militer Cepat"
-    },
-    "commanders": [
-      "Central Military Commission (CMC)"
-    ],
-    "operations": [
-      "Modernisasi PLA Navy & Rocket Force"
-    ],
-    "wiki_title": "Xi_Jinping",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-lead-id-prabowo",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "Bebas-Aktif",
-    "country": "Indonesia",
-    "name": "Prabowo Subianto",
-    "subtitle": "Presiden Republik Indonesia",
-    "role": "Pemimpin Negara",
-    "active_years": "2024–sekarang",
-    "summary": "Presiden ke-8 Republik Indonesia dan mantan Menteri Pertahanan yang menggerakkan modernisasi alutsista TNI lintas matra (darat, laut, udara).",
-    "why_important": "Menjaga politik luar negeri bebas-aktif sambil memperkuat daya tangkal pertahanan nusantara (Sishankamrata) melalui akuisisi Rafale, kapal selam, dan fregat baru.",
-    "specs": {
-      "Jabatan": "Presiden RI",
-      "Doktrin": "Bebas-Aktif & Sishankamrata",
-      "Latar Belakang": "Purnawirawan Jenderal"
-    },
-    "commanders": [
-      "Panglima TNI",
-      "Kementerian Pertahanan RI"
-    ],
-    "operations": [
-      "Modernisasi Alutsista TNI (Rafale, Fregat Merah Putih)"
-    ],
-    "wiki_title": "Prabowo_Subianto",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-lead-uk-starmer",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Inggris",
-    "name": "Keir Starmer",
-    "subtitle": "Perdana Menteri Britania Raya",
-    "role": "Pemimpin Negara",
-    "active_years": "2024–sekarang",
-    "summary": "Perdana Menteri Inggris yang memimpin salah satu pilar utama NATO dengan kekuatan kapal induk Queen Elizabeth-class dan armada kapal selam nuklir.",
-    "why_important": "Inggris tetap menjadi penghubung strategis antara Eropa, Amerika Serikat, dan aliansi Indo-Pasifik (AUKUS).",
-    "specs": {
-      "Jabatan": "Perdana Menteri Inggris",
-      "Aliansi": "NATO & AUKUS"
-    },
-    "commanders": [
-      "Ministry of Defence UK"
-    ],
-    "operations": [
-      "Program Kapal Selam Nuklir AUKUS"
-    ],
-    "wiki_title": "Keir_Starmer",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-lead-fr-macron",
-    "category": "leaders",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Prancis",
-    "name": "Emmanuel Macron",
-    "subtitle": "Presiden Prancis",
-    "role": "Pemimpin Negara",
-    "active_years": "2017–sekarang",
-    "summary": "Presiden Prancis yang mendorong kemandirian pertahanan Eropa sekaligus satu-satunya negara Uni Eropa yang memiliki senjata nuklir dan kapal induk bertenaga nuklir.",
-    "why_important": "Industri pertahanan Prancis (Rafale, kapal selam Scorpène, meriam Caesar) menjadi tulang punggung ekspor alutsista global.",
-    "specs": {
-      "Jabatan": "Presiden Prancis",
-      "Industri Utama": "Dassault & Naval Group"
-    },
-    "commanders": [
-      "Chef d'État-Major des Armées"
-    ],
-    "operations": [
-      "Ekspor Pertahanan & Otonomi Strategis Eropa"
-    ],
-    "wiki_title": "Emmanuel_Macron",
-    "image_url": "",
-    "is_portrait": true
-  },
-  {
-    "id": "mod-gnd-abrams",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "M1A2 Abrams",
-    "subtitle": "Main Battle Tank Andalan AS",
-    "role": "Main Battle Tank (MBT)",
-    "active_years": "1980–sekarang",
-    "summary": "Tank tempur utama AS yang menggunakan mesin turbin gas bertenaga besar, armor komposit Chobham/depleted uranium, dan sistem pengendali tembakan digital.",
-    "why_important": "Membuktikan dominasinya di Perang Teluk (1991) dengan menghancurkan ratusan tank musuh dalam pertempuran jarak jauh malam hari.",
-    "specs": {
-      "Berat": "±66 ton",
-      "Meriam": "120 mm M256 smoothbore",
-      "Kecepatan": "67 km/jam",
-      "Kru": "4 orang"
-    },
-    "commanders": [
-      "U.S. Army Armor Branch"
-    ],
-    "operations": [
-      "Operasi Badai Gurun (1991)",
-      "Perang Irak (2003)"
-    ],
-    "wiki_title": "M1_Abrams",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-gnd-leopard2",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Jerman",
-    "name": "Leopard 2A7",
-    "subtitle": "Standar Emas Tank Eropa",
-    "role": "Main Battle Tank (MBT)",
-    "active_years": "1979–sekarang",
-    "summary": "Tank tempur utama buatan Jerman yang dipakai oleh belasan negara NATO dan sekutu di seluruh dunia karena keseimbangan mobilitas, proteksi, dan akurasi.",
-    "why_important": "Meriam Rheinmetall 120 mm miliknya menjadi acuan standar bagi tank modern di Blok Barat (termasuk Abrams).",
-    "specs": {
-      "Berat": "±64 ton",
-      "Meriam": "120 mm L/55",
-      "Kecepatan": "68–70 km/jam",
-      "Pengguna": "18+ negara (termasuk TNI AD varian RI)"
-    },
-    "commanders": [
-      "Bundeswehr"
-    ],
-    "operations": [
-      "Misi NATO & Pertahanan Eropa"
-    ],
-    "wiki_title": "Leopard_2",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-gnd-t90m",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Rusia",
-    "name": "T-90M Proryv",
-    "subtitle": "Ujung Tombak Lapis Baja Rusia",
-    "role": "Main Battle Tank (MBT)",
-    "active_years": "2020–sekarang",
-    "summary": "Evolusi paling modern dari seri T-90 Rusia yang dilengkapi armor reaktif Relikt, sistem pengendali tembakan baru Kalina, dan perlindungan aktif.",
-    "why_important": "Berbobot lebih ringan dari tank Barat sehingga lincah melintasi jembatan dan medan berlumpur Eropa Timur.",
-    "specs": {
-      "Berat": "±48 ton",
-      "Meriam": "125 mm smoothbore",
-      "Kecepatan": "60 km/jam",
-      "Kru": "3 orang (autoloader)"
-    },
-    "commanders": [
-      "Angkatan Darat Rusia"
-    ],
-    "operations": [
-      "Konflik Eropa Timur Modern"
-    ],
-    "wiki_title": "T-90",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-gnd-type99a",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Tiongkok",
-    "name": "Type 99A",
-    "subtitle": "Tank Terkuat PLA Tiongkok",
-    "role": "Main Battle Tank (MBT)",
-    "active_years": "2011–sekarang",
-    "summary": "Tank tempur utama generasi ketiga Tiongkok dengan mesin diesel 1.500 hp, armor reaktif, dan sistem peperangan elektronik terintegrasi.",
-    "why_important": "Menunjukkan lompatan besar industri militer Tiongkok dari sekadar meniru desain Soviet ke teknologi mandiri.",
-    "specs": {
-      "Berat": "±55 ton",
-      "Meriam": "125 mm smoothbore",
-      "Kecepatan": "75–80 km/jam",
-      "Kru": "3 orang"
-    },
-    "commanders": [
-      "PLA Ground Force"
-    ],
-    "operations": [
-      "Patroli & Latihan Strategis Dataran Tinggi"
-    ],
-    "wiki_title": "Type_99_tank",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-gnd-himars",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "M142 HIMARS",
-    "subtitle": "Artileri Roket Presisi Tinggi",
-    "role": "Multiple Rocket Launcher",
-    "active_years": "2010–sekarang",
-    "summary": "Peluncur roket beroda truk ringan yang bisa menembakkan 6 roket presisi GPS (GMLRS) atau 1 rudal balistik taktis ATACMS lalu langsung berpindah posisi dalam hitungan menit.",
-    "why_important": "Mengubah taktik perang modern karena sanggup menghancurkan gudang amunisi dan pusat komando musuh dari jarak 70–300 km dengan akurasi hitungan meter.",
-    "specs": {
-      "Jangkauan": "70 km (GMLRS) – 300 km (ATACMS)",
-      "Mobilitas": "Truk 6×6, angkut pesawat C-130",
-      "Taktik": "Shoot-and-scoot"
-    },
-    "commanders": [
-      "U.S. Army & USMC"
-    ],
-    "operations": [
-      "Peperangan Presisi Modern"
-    ],
-    "wiki_title": "M142_HIMARS",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-gnd-harimau",
-    "category": "armor",
-    "era": "Modern",
-    "faction": "Bebas-Aktif",
-    "country": "Indonesia",
-    "name": "Harimau (Kaplan MT)",
-    "subtitle": "Medium Tank Buatan Bersama RI–Turki",
-    "role": "Medium Tank",
-    "active_years": "2022–sekarang",
-    "summary": "Tank medium hasil kolaborasi PT Pindad (Indonesia) dan FNSS (Turki) yang dirancang khusus untuk medan tropis, jembatan ringan, dan kepulauan Indonesia.",
-    "why_important": "Menjadi tonggak penting kemandirian industri pertahanan nasional karena membawa meriam kaliber besar 105 mm dalam bobot yang lebih gesit dari MBT berat.",
-    "specs": {
-      "Berat": "±30–35 ton",
-      "Meriam": "105 mm rifled gun",
-      "Kecepatan": "70 km/jam",
-      "Pabrikan": "PT Pindad & FNSS"
-    },
-    "commanders": [
-      "TNI Angkatan Darat"
-    ],
-    "operations": [
-      "Penguatan Kavaleri Nusantara"
-    ],
-    "wiki_title": "Kaplan_MT",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-f35",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "F-35 Lightning II",
-    "subtitle": "Jet Siluman Multiperan Generasi ke-5",
-    "role": "Stealth Multirole Fighter",
-    "active_years": "2015–sekarang",
-    "summary": "Pesawat tempur siluman generasi ke-5 yang tidak hanya sulit terdeteksi radar, tetapi juga berfungsi sebagai 'komputer terbang' yang membagikan data target ke kapal, tank, dan jet lain.",
-    "why_important": "Tulang punggung kekuatan udara masa depan AS dan belasan sekutunya (Inggris, Jepang, Australia, Italia, dll.).",
-    "specs": {
-      "Kecepatan": "Mach 1,6",
-      "Tipe": "A (darat), B (STOVL), C (kapal induk)",
-      "Keunggulan": "Sensor fusion & stealth"
-    },
-    "commanders": [
-      "USAF, USN, USMC & NATO"
-    ],
-    "operations": [
-      "Superioritas Udara & Intelijen Global"
-    ],
-    "wiki_title": "Lockheed_Martin_F-35_Lightning_II",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-f22",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "F-22 Raptor",
-    "subtitle": "Raja Superioritas Udara",
-    "role": "Air Superiority Stealth Fighter",
-    "active_years": "2005–sekarang",
-    "summary": "Jet tempur siluman pertama generasi ke-5 di dunia yang dibuat khusus untuk mendominasi duel udara dan tidak pernah diekspor AS ke negara mana pun.",
-    "why_important": "Mampu terbang supersonik tanpa afterburner (supercruise) dan memiliki kelincahan luar biasa berkat thrust vectoring.",
-    "specs": {
-      "Kecepatan": "Mach 2,25",
-      "Status": "Khusus USAF (tidak diekspor)",
-      "Jumlah": "±187 unit operasional"
-    },
-    "commanders": [
-      "U.S. Air Force"
-    ],
-    "operations": [
-      "Pencegahan Strategis & Pertahanan Udara AS"
-    ],
-    "wiki_title": "Lockheed_Martin_F-22_Raptor",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-su57",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Rusia",
-    "name": "Sukhoi Su-57 Felon",
-    "subtitle": "Jet Siluman Generasi ke-5 Rusia",
-    "role": "Stealth Multirole Fighter",
-    "active_years": "2020–sekarang",
-    "summary": "Jet tempur siluman bermesin ganda milik Rusia yang mengutamakan manuver ekstrem (supermaneuverability) serta kemampuan membawa rudal udara-ke-udara jarak jauh.",
-    "why_important": "Dirancang sebagai jawaban Rusia terhadap dominasi F-22 dan F-35 di udara.",
-    "specs": {
-      "Kecepatan": "Mach 2",
-      "Keunggulan": "Thrust vectoring 3D & radar AESA",
-      "Pabrikan": "Sukhoi / UAC"
-    },
-    "commanders": [
-      "Angkatan Kedirgantaraan Rusia (VKS)"
-    ],
-    "operations": [
-      "Pertahanan Udara & Serangan Jarak Jauh"
-    ],
-    "wiki_title": "Sukhoi_Su-57",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-j20",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Tiongkok",
-    "name": "Chengdu J-20 Mighty Dragon",
-    "subtitle": "Penjaga Langit Indo-Pasifik Tiongkok",
-    "role": "Stealth Air Superiority Fighter",
-    "active_years": "2017–sekarang",
-    "summary": "Jet tempur siluman berat berjarak jauh buatan Tiongkok yang dirancang untuk mencegat pesawat tanker, AWACS, dan pesawat tempur lawan jauh di atas Samudra Pasifik.",
-    "why_important": "Menjadikan Tiongkok negara kedua di dunia (setelah AS) yang memproduksi jet siluman generasi ke-5 secara massal.",
-    "specs": {
-      "Kecepatan": "Mach 2+",
-      "Desain": "Canard delta stealth",
-      "Pabrikan": "Chengdu Aircraft Corp."
-    },
-    "commanders": [
-      "PLA Air Force (PLAAF)"
-    ],
-    "operations": [
-      "Pengawalan & Dominasi Udara Pasifik Barat"
-    ],
-    "wiki_title": "Chengdu_J-20",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-rafale",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "Bebas-Aktif",
-    "country": "Prancis",
-    "name": "Dassault Rafale",
-    "subtitle": "Jet Omnirole Eropa & Calon Andalan TNI AU",
-    "role": "Multirole Fighter (Gen 4.5)",
-    "active_years": "2001–sekarang",
-    "summary": "Jet tempur serba bisa buatan Prancis yang mampu menjalankan misi superioritas udara, serangan darat presisi, serangan kapal laut, hingga pengintaian dalam satu penerbangan.",
-    "why_important": "Dikenal tangguh dan telah dipesan Indonesia untuk memodernisasi tulang punggung pertahanan udara TNI AU.",
-    "specs": {
-      "Kecepatan": "Mach 1,8",
-      "Rudal Kunci": "Meteor (jarak jauh), MICA, Exocet",
-      "Pabrikan": "Dassault Aviation"
-    },
-    "commanders": [
-      "Armée de l'Air",
-      "TNI AU (pesanan 42 unit)"
-    ],
-    "operations": [
-      "Pertahanan Udara Multi-Negara"
-    ],
-    "wiki_title": "Dassault_Rafale",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-air-tb2",
-    "category": "aircraft",
-    "era": "Modern",
-    "faction": "Bebas-Aktif",
-    "country": "Turki",
-    "name": "Bayraktar TB2",
-    "subtitle": "Ikon Perang Drone Modern",
-    "role": "UCAV (Drone Tempur)",
-    "active_years": "2014–sekarang",
-    "summary": "Drone tempur kelas menengah berbiaya terjangkau buatan Turki yang mampu terbang hingga 27 jam sambil membawa bom pintar pemandu laser.",
-    "why_important": "Membuktikan bahwa drone kecil dan murah sanggup melumpuhkan sistem pertahanan udara dan tank bernilai jutaan dolar.",
-    "specs": {
-      "Durasi Terbang": "±27 jam",
-      "Senjata": "4× amunisi pintar MAM-L / MAM-C",
-      "Pabrikan": "Baykar (Turki)"
-    },
-    "commanders": [
-      "Angkatan Udara Turki & 30+ negara"
-    ],
-    "operations": [
-      "Peperangan Asimetris & Drone Modern"
-    ],
-    "wiki_title": "Baykar_Bayraktar_TB2",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sea-ford",
-    "category": "warships",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "USS Gerald R. Ford (CVN-78)",
-    "subtitle": "Kapal Induk Nuklir Terbesar Dunia",
-    "role": "Supercarrier (Kapal Induk Nuklir)",
-    "active_years": "2017–sekarang",
-    "summary": "Kapal induk generasi terbaru Angkatan Laut AS bertenaga dua reaktor nuklir dengan sistem ketapel elektromagnetik (EMALS) untuk meluncurkan jet tempur lebih cepat.",
-    "why_important": "Satu kapal induk ini membawa lebih banyak kekuatan udara dibanding angkatan udara banyak negara.",
-    "specs": {
-      "Bobot": "±100.000 ton",
-      "Panjang": "337 meter",
-      "Kapasitas": "75+ pesawat tempur & drone",
-      "Tenaga": "2× reaktor nuklir A1B"
-    },
-    "commanders": [
-      "U.S. Navy"
-    ],
-    "operations": [
-      "Proyeksi Kekuatan Global AS"
-    ],
-    "wiki_title": "USS_Gerald_R._Ford",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sea-fujian",
-    "category": "warships",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Tiongkok",
-    "name": "Fujian (Type 003)",
-    "subtitle": "Kapal Induk Super Pertama Tiongkok",
-    "role": "Aircraft Carrier",
-    "active_years": "2024–sekarang",
-    "summary": "Kapal induk ketiga dan terbesar Tiongkok yang telah menggunakan teknologi peluncur ketapel elektromagnetik (EMALS) setara kapal induk AS.",
-    "why_important": "Menandai perubahan PLA Navy dari penjaga pantai menjadi armada laut biru (blue-water navy) yang mampu beroperasi jauh di Pasifik.",
-    "specs": {
-      "Bobot": "±80.000+ ton",
-      "Panjang": "±316 meter",
-      "Sistem Peluncur": "EMALS (ketapel elektromagnetik)"
-    },
-    "commanders": [
-      "PLA Navy"
-    ],
-    "operations": [
-      "Uji Laut & Ekspansi Indo-Pasifik"
-    ],
-    "wiki_title": "Chinese_aircraft_carrier_Fujian",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sea-burke",
-    "category": "warships",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "Arleigh Burke-class",
-    "subtitle": "Benteng Pertahanan Udara Laut AS",
-    "role": "Guided-Missile Destroyer",
-    "active_years": "1991–sekarang",
-    "summary": "Kapal perusak berpeluru kendali dengan sistem radar Aegis yang sanggup melacak ratusan target udara, rudal balistik, dan kapal selam secara bersamaan.",
-    "why_important": "Menjadi tulang punggung pengawal gugus tugas kapal induk AS di seluruh samudra dunia.",
-    "specs": {
-      "Bobot": "±9.700 ton",
-      "Peluncur": "90–96 sel VLS (Tomahawk, SM-6, dll.)",
-      "Radar": "Aegis Combat System"
-    },
-    "commanders": [
-      "U.S. Navy"
-    ],
-    "operations": [
-      "Pertahanan Rudal & Pengawalan Armada"
-    ],
-    "wiki_title": "Arleigh_Burke-class_destroyer",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sea-martadinata",
-    "category": "warships",
-    "era": "Modern",
-    "faction": "Bebas-Aktif",
-    "country": "Indonesia",
-    "name": "KRI Raden Eddy Martadinata",
-    "subtitle": "Fregat PKR Andalan TNI AL",
-    "role": "Guided-Missile Frigate",
-    "active_years": "2017–sekarang",
-    "summary": "Fregat modern kelas Martadinata (desain SIGMA 10514 Damen) yang dirakit bersama di PT PAL Surabaya sebagai perusak kawal rudal utama TNI AL.",
-    "why_important": "Dilengkapi rudal anti-kapal Exocet, pertahanan udara VL MICA, dan torpedo untuk menjaga perairan strategis seperti Laut Natuna Utara.",
-    "specs": {
-      "Bobot": "±2.365 ton",
-      "Panjang": "105,1 meter",
-      "Senjata": "Exocet MM40, VL MICA, meriam 76 mm",
-      "Pembuat": "Damen & PT PAL"
-    },
-    "commanders": [
-      "TNI Angkatan Laut"
-    ],
-    "operations": [
-      "Patroli Kedaulatan Natuna & Selat Malaka"
-    ],
-    "wiki_title": "Martadinata-class_frigate",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sub-virginia",
-    "category": "submarines",
-    "era": "Modern",
-    "faction": "NATO/Barat",
-    "country": "Amerika Serikat",
-    "name": "Virginia-class Submarine",
-    "subtitle": "Pemburu Senyap Bawah Laut AS",
-    "role": "Nuclear Attack Submarine (SSN)",
-    "active_years": "2004–sekarang",
-    "summary": "Kapal selam serang bertenaga nuklir generasi terbaru AS yang sangat senyap, mampu menyelam berbulan-bulan, dan menembakkan rudal jelajah Tomahawk.",
-    "why_important": "Menjaga dominasi AS di bawah permukaan laut sekaligus menjalankan misi intelijen dan pasukan khusus.",
-    "specs": {
-      "Tenaga": "Reaktor nuklir S9G",
-      "Senjata": "Torpedo Mk 48 & Rudal Tomahawk",
-      "Panjang": "115 meter"
-    },
-    "commanders": [
-      "U.S. Navy"
-    ],
-    "operations": [
-      "Patroli Bawah Laut Global"
-    ],
-    "wiki_title": "Virginia-class_submarine",
-    "image_url": "",
-    "is_portrait": false
-  },
-  {
-    "id": "mod-sub-borei",
-    "category": "submarines",
-    "era": "Modern",
-    "faction": "Rusia/Eurasia",
-    "country": "Rusia",
-    "name": "Borei-class Submarine",
-    "subtitle": "Benteng Nuklir Bawah Laut Rusia",
-    "role": "Ballistic Missile Submarine (SSBN)",
-    "active_years": "2013–sekarang",
-    "summary": "Kapal selam rudal balistik bertenaga nuklir paling modern milik Rusia yang dirancang sebagai kekuatan penggentar nuklir utama (second-strike capability).",
-    "why_important": "Membawa 16 rudal balistik antarbenua RSM-56 Bulava yang sanggup menjangkau target ribuan kilometer dari bawah es Arktik.",
-    "specs": {
-      "Bobot": "24.000 ton (selam)",
-      "Senjata": "16× rudal balistik Bulava",
-      "Tenaga": "Reaktor nuklir OK-650V"
-    },
-    "commanders": [
-      "Angkatan Laut Rusia"
-    ],
-    "operations": [
-      "Penggentaran Strategis Arktik"
-    ],
-    "wiki_title": "Borei-class_submarine",
-    "image_url": "",
-    "is_portrait": false
-  }
-];
-    const STORIES_DATA = [
-  {
-    "id": "st-doss",
-    "era": "WWII",
-    "country": "Amerika Serikat",
-    "faction": "Sekutu",
-    "title": "Desmond Doss — Pahlawan Tanpa Senjata",
-    "subtitle": "Hacksaw Ridge, Okinawa (1945)",
-    "date": "Mei 1945",
-    "summary": "Petugas medis yang menolak membawa senjata namun menyelamatkan sekitar 75 rekannya seorang diri di bawah hujan peluru.",
-    "body": "Saat Pertempuran Okinawa mencapai puncaknya di tebing curam Maeda Escarpment (Hacksaw Ridge), kompi AS terpukul mundur oleh tembakan hebat Jepang. Desmond Doss, seorang conscientious objector yang menolak menyentuh senjata, memilih bertahan di atas tebing sendirian. Dengan seutas tali dan simpul khusus yang ia pelajari sendiri, ia menurunkan satu per satu prajurit yang terluka menuruni tebing setinggi 120 meter sepanjang malam sambil terus berdoa: 'Tuhan, tolong izinkan aku menyelamatkan satu orang lagi.' Atas keberaniannya, ia menjadi penolak wajib militer pertama yang menerima Medal of Honor.",
-    "wiki_title": "Desmond_Doss",
-    "is_portrait": true
-  },
-  {
-    "id": "st-bastogne",
-    "era": "WWII",
-    "country": "Amerika Serikat",
-    "faction": "Sekutu",
-    "title": "Pengepungan Bastogne ('NUTS!')",
-    "subtitle": "Pertahanan Musim Dingin 101st Airborne (1944)",
-    "date": "20–27 Desember 1944",
-    "summary": "Balasan satu kata yang legendaris saat pasukan AS terkepung total dalam suhu beku di Belgia.",
-    "body": "Dalam serangan balik terakhir Jerman di Ardennes (Battle of the Bulge), pasukan lintas udara 101st Airborne terjebak di kota strategis Bastogne tanpa pakaian musim dingin, pasokan medis, atau amunisi yang memadai. Ketika komandan Jerman mengirim ultimatum resmi agar mereka menyerah demi menghindari pembantaian, Brigadir Jenderal Anthony McAuliffe hanya menulis satu kata di atas kertas: 'NUTS!'. Mereka berhasil bertahan hingga barisan tank 3rd Army pimpinan Jenderal George S. Patton membelah badai salju dan membuka kepungan.",
-    "wiki_title": "Siege_of_Bastogne",
-    "is_portrait": false
-  },
-  {
-    "id": "st-dunkirk",
-    "era": "WWII",
-    "country": "Inggris",
-    "faction": "Sekutu",
-    "title": "Keajaiban Evakuasi Dunkirk",
-    "subtitle": "Operasi Dynamo & Armada Kapal Kecil (1940)",
-    "date": "26 Mei – 4 Juni 1940",
-    "summary": "Ratusan warga sipil Inggris menyeberangi lautan dengan perahu kecil demi menyelamatkan 338.000 tentara.",
-    "body": "Saat Prancis hampir jatuh pada Mei 1940, lebih dari 338.000 tentara Sekutu terjepit di pantai Dunkirk dengan lautan di belakang dan panzer Jerman di depan. Karena kapal perang besar tidak bisa merapat ke pantai dangkal, Angkatan Laut Inggris memanggil bantuan warga sipil. Lebih dari 850 kapal—termasuk perahu nelayan, feri, dan kapal pesiar pribadi—berlayar bolak-balik di bawah serangan udara Jerman. Operasi Dynamo menyelamatkan pasukan inti Inggris yang kelak menjadi fondasi serangan balik D-Day empat tahun kemudian.",
-    "wiki_title": "Dunkirk_evacuation",
-    "is_portrait": false
-  },
-  {
-    "id": "st-pavlov",
-    "era": "WWII",
-    "country": "Uni Soviet",
-    "faction": "Sekutu",
-    "title": "Pertahanan Rumah Pavlov",
-    "subtitle": "Benteng 60 Hari di Stalingrad (1942)",
-    "date": "September–November 1942",
-    "summary": "Sekitar 25 prajurit mempertahankan satu gedung apartemen hancur selama hampir dua bulan dari serangan Jerman.",
-    "body": "Di tengah puing-puing Stalingrad, sebuah gedung apartemen empat lantai menjadi titik pengamatan strategis di tepi Sungai Volga. Dipimpin Sersan Yakov Pavlov, sekelompok kecil prajurit Soviet menyulap gedung itu menjadi benteng hidup: mereka memasang ranjau di sekitarnya, melubangi tembok untuk berpindah posisi, dan menempatkan senapan mesin di lantai atas serta senapan anti-tank di ruang bawah tanah. Selama hampir 60 hari penuh mereka menahan gelombang serangan Jerman hingga bantuan tiba.",
-    "wiki_title": "Pavlov%27s_House",
-    "is_portrait": false
-  },
-  {
-    "id": "st-stigler",
-    "era": "WWII",
-    "country": "Jerman",
-    "faction": "Poros",
-    "title": "Insiden Charlie Brown & Franz Stigler",
-    "subtitle": "Kemanusiaan di Langit Perang (1943)",
-    "date": "20 Desember 1943",
-    "summary": "Pilot tempur Jerman mengawal pesawat pembom AS yang sekarat sampai keluar wilayah musuh.",
-    "body": "Setelah membom Bremen, pesawat pembom B-17 'Ye Olde Pub' milik Charlie Brown rusak parah: tiga mesin rusak/mati, ekor terkoyak, dan hampir seluruh krunya terluka. Pilot ace Jerman Franz Stigler memburunya dengan Bf 109 untuk mencetak kemenangan mudah. Namun saat mendekat dan melihat wajah krunya yang tak berdaya lewat lubang badan pesawat, Stigler teringat pesan komandannya: 'Jika aku melihatmu menembak musuh yang memakai parasut, aku sendiri yang akan menembakmu.' Alih-alih menembak, Stigler terbang di samping sayap B-17 dan mengawalnya melewati pertahanan anti-pesawat Jerman menuju Laut Utara. Keduanya bertemu kembali pada tahun 1990 dan bersahabat hingga akhir hayat.",
-    "wiki_title": "Charlie_Brown_and_Franz_Stigler_incident",
-    "is_portrait": false
-  },
-  {
-    "id": "st-iwo-jima",
-    "era": "WWII",
-    "country": "Jepang",
-    "faction": "Poros",
-    "title": "Pertahanan Pulau Iwo Jima",
-    "subtitle": "Jaringan Terowongan Gunung Suribachi (1945)",
-    "date": "Februari–Maret 1945",
-    "summary": "Strategi pertahanan bawah tanah sepanjang 18 km yang menahan armada terbesar Pasifik selama 36 hari.",
-    "body": "Menyadari tidak ada lagi bantuan laut atau udara yang akan datang, Jenderal Tadamichi Kuribayashi membuang taktik serangan bunuh diri (banzai) dan mengubah seluruh pulau vulkanik Iwo Jima menjadi labirin bunker beton dan terowongan bawah tanah sepanjang 18 km. Sekitar 21.000 prajurit Jepang menahan serbuan puluhan ribu Marinir AS selama 36 hari dalam salah satu pertempuran paling sengit di Pasifik.",
-    "wiki_title": "Battle_of_Iwo_Jima",
-    "is_portrait": false
-  },
-  {
-    "id": "st-desert-storm",
-    "era": "Modern",
-    "country": "Amerika Serikat",
-    "faction": "NATO/Barat",
-    "title": "Operasi Badai Gurun (Desert Storm)",
-    "subtitle": "Revolusi Perang Udara & Presisi (1991)",
-    "date": "Januari–Februari 1991",
-    "summary": "Kampanye udara 38 hari dan serangan darat 'Left Hook' 100 jam yang mengubah wajah perang modern.",
-    "body": "Ketika Irak menginvasi Kuwait pada 1990, koalisi pimpinan AS meluncurkan Operasi Badai Gurun pada Januari 1991. Selama 38 hari pertama, pesawat siluman F-117, rudal jelajah Tomahawk, dan jet tempur koalisi melumpuhkan radar, jaringan komunikasi, dan pusat komando Irak sebelum pasukan darat bergerak. Begitu serangan darat dimulai, tank M1 Abrams dan kendaraan tempur Bradley melesat memutari padang pasir lewat manuver 'Left Hook' dan menyelesaikan perang darat dalam waktu sekitar 100 jam. Pertempuran ini menjadi cetak biru doktrin perang modern berbasis jaringan dan presisi.",
-    "wiki_title": "Gulf_War",
-    "is_portrait": false
-  },
-  {
-    "id": "st-natuna",
-    "era": "Modern",
-    "country": "Indonesia",
-    "faction": "Bebas-Aktif",
-    "title": "Penjaga Beranda Depan: Laut Natuna Utara",
-    "subtitle": "Strategi Daya Tangkal Maritim Nusantara",
-    "date": "Era Modern",
-    "summary": "Bagaimana Indonesia menjaga kedaulatan dan hak berdaulat di perairan strategis Natuna tanpa terseret konflik terbuka.",
-    "body": "Berada di persimpangan jalur pelayaran dunia yang menghubungkan Samudra Hindia dan Pasifik, Laut Natuna Utara adalah titik paling sensitif bagi keamanan maritim Indonesia. Tanpa niat ofensif dan memegang teguh prinsip Bebas-Aktif, strategi Indonesia memadukan diplomasi hukum internasional (UNCLOS 1982), patroli gabungan TNI AL & Bakamla, serta pembangunan pangkalan terpadu dan modernisasi alutsista (seperti fregat, kapal selam, dan jet tempur Rafale). Tujuannya jelas: membangun daya tangkal (deterrence) agar setiap pihak menghormati kedaulatan wilayah NKRI.",
-    "wiki_title": "Natuna_Regency",
-    "is_portrait": false
+    id: 6,
+    short: "Fase 6",
+    title: "Kebuntuan Politik, Biaya Perang & Gencatan Senjata",
+    time: "Hari 60+ (Resolusi)",
+    involved: "🇺🇸 Kongres & Publik AS, Sekutu Regional vs 🇮🇩 Pemerintah RI, Diplomasi Internasional (PBB/ASEAN/Tiongkok/Rusia/Timur Tengah).",
+    usMoves: [
+      "Mengevaluasi biaya ekonomi, gangguan perdagangan global (jalur ALKI terganggu parah), dan risiko reaksi negara besar lain.",
+      "Mendorong perundingan dengan syarat politik/ekonomi sesuai tujuan awalnya."
+    ],
+    idMoves: [
+      "Memanfaatkan tekanan dunia internasional karena terganggunya Selat Malaka berdampak langsung ke ekonomi Jepang, Korea, China, Eropa, dan global.",
+      "Bernegosiasi mempertahankan kedaulatan wilayah selama struktur pemerintahan & ketahanan nasional masih berdiri."
+    ],
+    lesson: "Dalam konflik modern melawan negara kuat, tujuan utama negara bertahan bukan menghancurkan seluruh militer lawan, melainkan membuat biaya perang terlalu mahal hingga lawan memilih berhenti.",
+    mapCaption: "Fase 6: Jalur dagang global macet total. Tekanan internasional memaksa jalur diplomasi dan gencatan senjata di meja perundingan."
   }
 ];
 
-    const CAT_ORDER = ["leaders", "commanders", "units", "armor", "aircraft", "submarines", "warships"];
-    const CAT_META = {
-      leaders: { label: "Pemimpin Negara", icon: "👑" },
-      commanders: { label: "Jenderal & Prajurit", icon: "🎖️" },
-      units: { label: "Pasukan", icon: "🪖" },
-      armor: { label: "Darat / Tank & Artileri", icon: "🛡️" },
-      aircraft: { label: "Udara / Jet & Drone", icon: "✈️" },
-      submarines: { label: "Kapal Selam", icon: "🌊" },
-      warships: { label: "Laut / Kapal Perang", icon: "⚓" }
-    };
+let currentPhase = 0;
 
-    const SIM_COUNTRIES = [
-      { id: "us", name: "Amerika Serikat", land: 90, air: 99, sea: 99, log: 98, note: "Superioritas global lewat kapal induk nuklir, jet siluman F-22/F-35, dan jaringan logistik dunia." },
-      { id: "cn", name: "Tiongkok", land: 92, air: 88, sea: 89, log: 90, note: "Industri produksi kapal & misil terbesar di dunia, kuat di perairan Pasifik Barat." },
-      { id: "ru", name: "Rusia", land: 89, air: 84, sea: 76, log: 75, note: "Kekuatan artileri, tank masif, dan kapal selam nuklir besar dengan fokus Eurasia." },
-      { id: "fr", name: "Prancis", land: 74, air: 84, sea: 82, log: 80, note: "Otonomi industri pertahanan Eropa dengan jet Rafale dan kapal induk nuklir Charles de Gaulle." },
-      { id: "uk", name: "Inggris", land: 70, air: 83, sea: 84, log: 82, note: "Armada laut biru yang solid dengan 2 kapal induk kelas Queen Elizabeth dan jet F-35B." },
-      { id: "jp", name: "Jepang", land: 72, air: 85, sea: 83, log: 84, note: "Teknologi pertahanan laut dan kapal selam diesel-elektrik sangat tinggi di Asia Timur." },
-      { id: "de", name: "Jerman", land: 76, air: 76, sea: 68, log: 83, note: "Kekuatan teknologi darat (Leopard 2) dan industri manufaktur pertahanan Eropa." },
-      { id: "kr", name: "Korea Selatan", land: 84, air: 81, sea: 78, log: 82, note: "Industri artileri (K9), tank (K2), dan galangan kapal sangat modern." },
-      { id: "tr", name: "Turki", land: 79, air: 77, sea: 74, log: 78, note: "Pionir drone tempur (Bayraktar) dan posisi strategis menghubungkan Eropa–Timur Tengah." },
-      { id: "id", name: "Indonesia", land: 73, air: 68, sea: 72, log: 74, note: "Unggul dalam pertahanan kepulauan, doktrin Sishankamrata, dan geografi maritim yang luas." }
-    ];
+function renderTimeline() {
+  const sel = document.getElementById('phaseSelector');
+  sel.innerHTML = PHASES.map((p, idx) => `
+    <button class="phase-btn ${idx === currentPhase ? 'active' : ''}" onclick="setPhase(${idx})">
+      <strong>${p.short}</strong>
+      <span>${p.time}</span>
+    </button>
+  `).join('');
 
-    const IMG_CACHE_KEY = "dossier_v3_img_cache";
-    let imageCache = {};
-    try { imageCache = JSON.parse(localStorage.getItem(IMG_CACHE_KEY) || "{}"); } catch (e) { imageCache = {}; }
+  const p = PHASES[currentPhase];
+  document.getElementById('phaseDetail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:1.05rem;">${p.short}: ${p.title}</h3>
+      <span class="tag tag-warn">${p.time}</span>
+    </div>
+    <p class="small" style="margin-bottom:10px;"><strong>Siapa yang terlibat:</strong> ${p.involved}</p>
+    <div class="grid-2">
+      <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.28);border-radius:10px;padding:12px;">
+        <h3 style="margin-top:0;color:#93c5fd;">🇺🇸 Langkah Amerika Serikat</h3>
+        <ul class="clean">${p.usMoves.map(m => `<li>${m}</li>`).join('')}</ul>
+      </div>
+      <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.28);border-radius:10px;padding:12px;">
+        <h3 style="margin-top:0;color:#fca5a5;">🇮🇩 Respons &amp; Strategi Indonesia</h3>
+        <ul class="clean">${p.idMoves.map(m => `<li>${m}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="callout"><strong>Inti Pelajaran Realistis:</strong> ${p.lesson}</div>
+  `;
+  document.getElementById('prevPhase').disabled = currentPhase === 0;
+  document.getElementById('nextPhase').disabled = currentPhase === PHASES.length - 1;
+}
 
-    let activeEra = "all";
-    let activeCategory = "all";
-    let viewMode = window.innerWidth < 640 ? "list" : "grid";
+function setPhase(idx) {
+  currentPhase = idx;
+  renderTimeline();
+  renderMap(idx);
+}
+document.getElementById('prevPhase').addEventListener('click', () => { if (currentPhase > 0) setPhase(currentPhase - 1); });
+document.getElementById('nextPhase').addEventListener('click', () => { if (currentPhase < PHASES.length - 1) setPhase(currentPhase + 1); });
 
-    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
+// === MAP OVERLAY ===
+function renderMapFilters() {
+  const wrap = document.getElementById('mapPhaseFilters');
+  wrap.innerHTML = PHASES.map((p, idx) => `
+    <button class="pill ${idx === currentPhase ? 'active' : ''}" onclick="setMapPhase(${idx})">${p.short}</button>
+  `).join('');
+}
+function setMapPhase(idx) {
+  currentPhase = idx;
+  renderMapFilters();
+  renderMap(idx);
+  renderTimeline();
+}
+function renderMap(idx) {
+  const g = document.getElementById('mapOverlay');
+  let svg = '';
+  if (idx === 0) {
+    svg = `
+      <line x1="780" y1="70" x2="480" y2="145" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowUS)"/>
+      <line x1="635" y1="360" x2="495" y2="285" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowUS)"/>
+      <line x1="530" y1="60" x2="365" y2="135" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowUS)"/>
+      <circle cx="305" cy="275" r="7" fill="#ef4444"/><circle cx="305" cy="275" r="9" fill="none" stroke="#f59e0b" stroke-width="2" class="pulse-ring"/>
+      <circle cx="255" cy="115" r="6" fill="#ef4444"/><circle cx="255" cy="115" r="9" fill="none" stroke="#f59e0b" stroke-width="2" class="pulse-ring"/>
+      <text x="690" y="102" fill="#93c5fd" font-size="11" font-weight="700">Intai Satelit &amp; Siber</text>
+    `;
+  } else if (idx === 1) {
+    svg = `
+      <path d="M770,80 Q610,95 340,268" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <path d="M635,355 Q520,320 390,282" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <path d="M525,65 Q410,120 175,180" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <circle cx="340" cy="272" r="8" fill="#f59e0b"/><circle cx="340" cy="272" r="10" fill="none" stroke="#ef4444" stroke-width="2.5" class="pulse-ring"/>
+      <circle cx="170" cy="182" r="7" fill="#f59e0b"/><circle cx="485" cy="225" r="7" fill="#f59e0b"/>
+      <text x="455" y="120" fill="#fde68a" font-size="11" font-weight="700">Rudal Tomahawk / SEAD → Radar &amp; Lanud</text>
+    `;
+  } else if (idx === 2) {
+    svg = `
+      <ellipse cx="325" cy="225" rx="145" ry="52" fill="rgba(59,130,246,0.18)" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="325" y="229" fill="#bfdbfe" font-size="11" font-weight="700" text-anchor="middle">Zona Kontrol Udara 🇺🇸 AS (AWACS + F-35)</text>
+      <path d="M160,185 Q210,205 245,220" fill="none" stroke="#f87171" stroke-width="2.2" marker-end="url(#arrowID)"/>
+      <path d="M475,215 Q430,222 395,225" fill="none" stroke="#f87171" stroke-width="2.2" marker-end="url(#arrowID)"/>
+    `;
+  } else if (idx === 3) {
+    svg = `
+      <rect x="190" y="228" width="24" height="32" rx="6" fill="rgba(239,68,68,0.45)" stroke="#f87171" stroke-width="1.5"/>
+      <rect x="454" y="274" width="26" height="22" rx="6" fill="rgba(239,68,68,0.45)" stroke="#f87171" stroke-width="1.5"/>
+      <rect x="148" y="88" width="46" height="20" rx="6" fill="rgba(239,68,68,0.45)" stroke="#f87171" stroke-width="1.5"/>
+      <path d="M620,340 Q520,320 468,302" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <path d="M720,90 Q580,100 440,125" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <text x="530" y="340" fill="#93c5fd" font-size="11" font-weight="700">Blokade Kapal Induk AS</text>
+      <text x="205" y="220" fill="#fca5a5" font-size="10" font-weight="700" text-anchor="middle">Ranjau &amp; KCR</text>
+    `;
+  } else if (idx === 4) {
+    svg = `
+      <path d="M510,330 L450,296" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <path d="M520,105 L482,145" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrowUS)"/>
+      <circle cx="445" cy="292" r="9" fill="none" stroke="#ef4444" stroke-width="2.5" class="pulse-ring"/>
+      <circle cx="325" cy="276" r="14" fill="rgba(239,68,68,0.28)" stroke="#f87171" stroke-width="1.8"/>
+      <text x="325" y="255" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">Pertahanan Berlapis &amp; Gerilya (Jawa)</text>
+    `;
+  } else {
+    svg = `
+      <line x1="120" y1="65" x2="210" y2="250" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <line x1="210" y1="250" x2="470" y2="288" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <line x1="470" y1="288" x2="770" y2="110" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <rect x="265" y="135" width="370" height="58" rx="12" fill="rgba(15,23,42,0.9)" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="450" y="160" fill="#fde68a" font-size="13" font-weight="800" text-anchor="middle">Jalur Dagang Global Terganggu</text>
+      <text x="450" y="179" fill="#e2e8f0" font-size="11" text-anchor="middle">Tekanan PBB / ASEAN → Gencatan Senjata</text>
+    `;
+  }
+  g.innerHTML = svg;
+  document.getElementById('mapCaption').innerHTML = `<strong>${PHASES[idx].short}:</strong> ${PHASES[idx].mapCaption}`;
+  renderMapFilters();
+}
 
-    function getImg(item) {
-      if (item.image_url && item.image_url.trim()) return item.image_url.trim();
-      return imageCache[item.id] || "";
-    }
+// === ARSENAL SVG ART (clean vector silhouettes, zero clipping) ===
+function getUnitSVG(cat, color) {
+  if (cat === 'pesawat') {
+    return `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+      <g fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M25,58 L82,50 L125,22 L152,22 L138,50 L198,46 L236,54 L198,64 L138,60 L152,88 L125,88 L82,60 Z"/>
+        <path d="M180,49 L208,43 L222,49 L208,52 Z" fill="${color}" fill-opacity="0.65"/>
+        <line x1="25" y1="58" x2="10" y2="58" stroke-width="3" stroke="#f59e0b"/>
+      </g>
+    </svg>`;
+  }
+  if (cat === 'tank') {
+    return `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+      <g fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="40" y="64" width="165" height="24" rx="12"/>
+        <path d="M55,64 L78,44 L165,44 L182,64 Z"/>
+        <path d="M98,44 L108,28 L158,28 L168,44 Z"/>
+        <line x1="168" y1="35" x2="238" y2="33" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="62" cy="76" r="6"/><circle cx="88" cy="76" r="6"/><circle cx="114" cy="76" r="6"/>
+        <circle cx="140" cy="76" r="6"/><circle cx="166" cy="76" r="6"/><circle cx="188" cy="76" r="6"/>
+      </g>
+    </svg>`;
+  }
+  if (cat === 'kapal') {
+    return `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+      <g fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M18,70 L242,70 L226,88 L36,88 Z"/>
+        <path d="M88,70 L96,46 L148,46 L154,70 Z"/>
+        <path d="M112,46 L118,22 L134,22 L140,46 Z"/>
+        <line x1="126" y1="22" x2="126" y2="10" stroke-width="2"/>
+        <rect x="164" y="58" width="26" height="12"/>
+        <line x1="190" y1="62" x2="208" y2="56" stroke-width="3"/>
+        <line x1="10" y1="92" x2="250" y2="92" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      </g>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+    <g fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M22,60 C22,42 58,40 130,40 C205,40 232,48 238,60 C232,72 205,78 130,78 C58,78 22,76 22,60 Z"/>
+      <path d="M108,40 L114,20 L146,20 L152,40 Z"/>
+      <line x1="130" y1="20" x2="130" y2="10" stroke-width="2.2"/>
+      <path d="M24,60 L10,48 L10,72 Z"/>
+      <line x1="8" y1="90" x2="252" y2="90" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+  </svg>`;
+}
 
-    async function fetchWikiThumb(item) {
-      if (item.image_url && item.image_url.trim()) return item.image_url.trim();
-      if (imageCache[item.id]) return imageCache[item.id];
-      if (!item.wiki_title) return "";
-      try {
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${item.wiki_title}`);
-        if (!res.ok) return "";
-        const data = await res.json();
-        const url = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || "";
-        if (url) {
-          imageCache[item.id] = url;
-          try { localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(imageCache)); } catch (e) {}
-          return url;
-        }
-      } catch (e) {}
-      return "";
-    }
+const ARSENAL = [
+  {
+    id: 'f35', country: 'us', flag: '🇺🇸', name: 'F-35A/C Lightning II', cat: 'pesawat', role: 'Jet Tempur Siluman (Gen 5)', power: 96,
+    speed: '±Mach 1,6 (1.960 km/jam)', range: '±2.200 km', weapon: 'Rudal AIM-120, bom pintar (disimpan di perut pesawat)',
+    pro: 'Hampir tak terlihat radar biasa, sensor & komputer sangat canggih, bisa berbagi data otomatis ke unit lain.',
+    con: 'Biaya beli dan perawatan sangat mahal, sangat bergantung pada rantai logistik dan dukungan software.'
+  },
+  {
+    id: 'fa18', country: 'us', flag: '🇺🇸', name: 'F/A-18E/F Super Hornet', cat: 'pesawat', role: 'Jet Tempur Kapal Induk', power: 86,
+    speed: '±Mach 1,8', range: '±2.300 km', weapon: 'Rudal udara-ke-udara & anti-kapal Harpoon',
+    pro: 'Tangguh beroperasi dari kapal induk, serbaguna (bisa serang udara maupun laut/darat), suku cadang melimpah.',
+    con: 'Bukan jet siluman sejati sehingga lebih mudah dideteksi radar modern dibanding F-35.'
+  },
+  {
+    id: 'f16id', country: 'id', flag: '🇮🇩', name: 'F-16C/D Fighting Falcon (ID)', cat: 'pesawat', role: 'Jet Tempur Multiperan (Gen 4)', power: 72,
+    speed: '±Mach 2,0', range: '±2.000+ km (dengan tangki luar)', weapon: 'AIM-120, Sidewinder, bom serbaguna',
+    pro: 'Lincah, teruji dalam banyak operasi, biaya terbang jauh lebih masuk akal untuk Indonesia.',
+    con: 'Tidak siluman; jika berkonflik dengan AS, pasokan suku cadang dan pembaruan software bisa langsung terhambat.'
+  },
+  {
+    id: 'su30id', country: 'id', flag: '🇮🇩', name: 'Su-27 / Su-30 Flanker', cat: 'pesawat', role: 'Jet Tempur Berat (Superioritas Udara)', power: 76,
+    speed: '±Mach 2,0', range: '±3.000 km', weapon: 'Rudal jarak menengah & jauh seri R-27 / R-77',
+    pro: 'Jangkauan terbang sangat jauh (cocok untuk wilayah Indonesia yang luas) dan sangat lincah saat duel jarak dekat.',
+    con: 'Tidak siluman, pantulan radar cukup besar, dan perawatan mesin lebih menuntut serta butuh logistik non-Barat.'
+  },
+  {
+    id: 'm1a2', country: 'us', flag: '🇺🇸', name: 'M1A2 Abrams', cat: 'tank', role: 'Tank Tempur Utama (MBT)', power: 92,
+    speed: '±67 km/jam', range: '±420 km', weapon: 'Meriam 120 mm halus',
+    pro: 'Lapis baja sangat tebal, sistem bidik akurat meski berjalan cepat, perlindungan awak sangat tinggi.',
+    con: 'Sangat berat (±65+ ton) sehingga sulit melewati jembatan kecil atau tanah berlumpur di Indonesia, serta sangat boros BBM.'
+  },
+  {
+    id: 'leopard2', country: 'id', flag: '🇮🇩', name: 'Leopard 2RI', cat: 'tank', role: 'Tank Tempur Utama (MBT)', power: 84,
+    speed: '±68 km/jam', range: '±450 km', weapon: 'Meriam 120 mm L44',
+    pro: 'Lapis baja modern & mobilitas bagus untuk kelas berat, sudah dioptimalkan dengan pendingin iklim tropis.',
+    con: 'Tetap berat untuk banyak infrastruktur jembatan luar Jawa dan jumlahnya relatif terbatas (±100 unit total varian).'
+  },
+  {
+    id: 'harimau', country: 'id', flag: '🇮🇩', name: 'Harimau (Kaplan MT)', cat: 'tank', role: 'Tank Sedang (Medium Tank)', power: 68,
+    speed: '±70 km/jam', range: '±450 km', weapon: 'Meriam 105 mm',
+    pro: 'Jauh lebih ringan (±30–35 ton) jadi cocok dengan jembatan, hutan, dan medan kepulauan Indonesia; dikembangkan bersama Turki.',
+    con: 'Lapis bajanya lebih tipis dari tank berat sehingga harus mengandalkan taktik posisi & penyergapan.'
+  },
+  {
+    id: 'arleigh', country: 'us', flag: '🇺🇸', name: 'USS Arleigh Burke (Destroyer)', cat: 'kapal', role: 'Kapal Perusak Aegis', power: 94,
+    speed: '30+ knot', range: '±8.000 km', weapon: '90–96 sel peluncur rudal (Tomahawk, SM-6)',
+    pro: 'Bisa menembak rudal jelajah ke darat dari ribuan kilometer sekaligus menangkis serangan udara secara bersamaan.',
+    con: 'Biaya operasional tinggi dan tetap waspada saat masuk selat sempit yang rawan kapal cepat rudal.'
+  },
+  {
+    id: 'ford', country: 'us', flag: '🇺🇸', name: 'Kapal Induk Kelas Ford / Nimitz', cat: 'kapal', role: 'Pangkalan Udara Terapung Nuklir', power: 99,
+    speed: '30+ knot', range: 'Hampir tak terbatas (reaktor nuklir)', weapon: '±70–90 pesawat tempur & pendukung',
+    pro: 'Memungkinkan AS memproyeksikan kekuatan udara penuh di dekat negara mana pun tanpa izin bandara lokal.',
+    con: 'Menjadi target utama sehingga selalu wajib dikawal kapal perusak dan kapal selam.'
+  },
+  {
+    id: 'martadinata', country: 'id', flag: '🇮🇩', name: 'KRI R.E. Martadinata (Fregat)', cat: 'kapal', role: 'Fregat Pengawal Ringan (SIGMA)', power: 70,
+    speed: '28 knot', range: '±9.000 km (kecepatan jelajah)', weapon: 'Rudal anti-kapal Exocet, pertahanan udara Mica, meriam 76 mm',
+    pro: 'Desain siluman ringan, modern, efisien, dan cocok berpatroli di laut Indonesia.',
+    con: 'Jumlah sel rudal pertahanan udaranya jauh lebih sedikit dibanding destroyer besar seperti Arleigh Burke.'
+  },
+  {
+    id: 'kcr', country: 'id', flag: '🇮🇩', name: 'Kapal Cepat Rudal (KCR 60m)', cat: 'kapal', role: 'Kapal Serang Cepat Pesisir', power: 62,
+    speed: '28+ knot', range: '±4.400 km', weapon: 'Rudal anti-kapal & meriam cepat',
+    pro: 'Murah, lincah, bisa sembunyi di antara ribuan pulau kecil untuk taktik tabrak-lari (hit and run).',
+    con: 'Pertahanan udara terbatas dan kurang nyaman untuk operasi laut lepas jangka panjang saat ombak besar.'
+  },
+  {
+    id: 'virginia', country: 'us', flag: '🇺🇸', name: 'USS Virginia (SSN)', cat: 'selam', role: 'Kapal Selam Serang Nuklir', power: 96,
+    speed: '25+ knot di bawah air', range: 'Tak terbatas (makanan awak)', weapon: 'Torpedo berat & rudal jelajah Tomahawk',
+    pro: 'Bisa menyelam terus selama berbulan-bulan, sangat cepat, dan mampu menyerang kapal maupun target darat.',
+    con: 'Ukurannya besar sehingga lebih terbatas saat beroperasi di selat sangat dangkal dan sangat mahal.'
+  },
+  {
+    id: 'nagapasa', country: 'id', flag: '🇮🇩', name: 'KRI Nagapasa (Type 209/1400)', cat: 'selam', role: 'Kapal Selam Diesel-Listrik', power: 72,
+    speed: '±21 knot di bawah air', range: '±18.000 km (permukaan)', weapon: '8 tabung torpedo 533 mm',
+    pro: 'Saat memakai baterai, suaranya bisa sangat senyap—ideal untuk menyergap diam-diam di selat Indonesia.',
+    con: 'Harus naik ke dekat permukaan untuk isi baterai (snorkel) dan jumlah armada Indonesia masih sedikit (4 unit).'
+  }
+];
 
-    async function hydrateAllImages() {
-      const statusEl = document.getElementById("img-sync-status");
-      const allTargets = [...ARCHIVE_DATA, ...STORIES_DATA];
-      const missing = allTargets.filter((x) => !getImg(x) && x.wiki_title);
-      if (missing.length === 0) {
-        statusEl.textContent = "FOTO SIAP";
-        return;
-      }
-      statusEl.textContent = `MEMUAT ${missing.length} FOTO...`;
-      const batchSize = 8;
-      for (let i = 0; i < missing.length; i += batchSize) {
-        const batch = missing.slice(i, i + batchSize);
-        await Promise.allSettled(batch.map(async (item) => {
-          const url = await fetchWikiThumb(item);
-          if (url) {
-            const posCls = item.is_portrait ? "object-top" : "object-center";
-            const els = document.querySelectorAll(`[data-img-id="${item.id}"]`);
-            els.forEach((wrap) => {
-              wrap.innerHTML = `<img src="${esc(url)}" alt="${esc(item.name || item.title)}" loading="lazy" class="card-img w-full h-full object-cover ${posCls}" />`;
-            });
-          }
-        }));
-        statusEl.textContent = `FOTO ${Math.min(i + batchSize, missing.length)}/${missing.length}`;
-      }
-      statusEl.textContent = "FOTO SIAP";
-    }
+let filterCountry = 'all';
+let filterCat = 'all';
 
-    window.refreshWikiImages = () => {
-      localStorage.removeItem(IMG_CACHE_KEY);
-      imageCache = {};
-      closeGuideModal();
-      renderArchive();
-      renderStories();
-      hydrateAllImages();
-    };
-
-    window.switchTab = (tab) => {
-      ["archive", "stories", "sim"].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-      });
-      document.querySelectorAll(".main-tab").forEach((btn) => {
-        const active = btn.dataset.main === tab;
-        btn.className = active
-          ? "main-tab flex-1 py-1.5 rounded-lg text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition"
-          : "main-tab flex-1 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition";
-      });
-    };
-
-    window.toggleViewMode = () => {
-      viewMode = viewMode === "grid" ? "list" : "grid";
-      document.getElementById("view-toggle-btn").textContent = viewMode === "grid" ? "☰ List" : "⊞ Grid";
-      renderArchive();
-    };
-
-    window.setEra = (era) => {
-      activeEra = era;
-      document.querySelectorAll(".era-tab").forEach((btn) => {
-        const active = btn.dataset.era === era;
-        btn.className = active
-          ? "era-tab px-3 py-1 rounded-lg text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition"
-          : "era-tab px-3 py-1 rounded-lg text-[11px] font-medium text-zinc-300 transition";
-      });
-      renderCategoryPills();
-      renderArchive();
-    };
-
-    window.setCategory = (cat) => {
-      activeCategory = cat;
-      renderCategoryPills();
-      renderArchive();
-    };
-
-    function renderCategoryPills() {
-      const base = activeEra === "all" ? ARCHIVE_DATA : ARCHIVE_DATA.filter((d) => d.era === activeEra);
-      const pill = (cat, label, count) => {
-        const active = activeCategory === cat;
-        const cls = active
-          ? "shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d9a04a] text-zinc-950 transition"
-          : "shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition";
-        return `<button onclick="setCategory('${cat}')" class="${cls}">${label} <span class="opacity-70">(${count})</span></button>`;
-      };
-      document.getElementById("category-pills").innerHTML =
-        pill("all", "Semua", base.length) +
-        CAT_ORDER.map((c) => pill(c, `${CAT_META[c].icon} ${CAT_META[c].label}`, base.filter((d) => d.category === c).length)).join("");
-    }
-
-    window.renderArchive = () => {
-      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
-      const country = document.getElementById("country-filter").value;
-
-      const filtered = ARCHIVE_DATA.filter((item) => {
-        if (activeEra !== "all" && item.era !== activeEra) return false;
-        if (activeCategory !== "all" && item.category !== activeCategory) return false;
-        if (country !== "all" && item.country !== country) return false;
-        if (q) {
-          const hay = [item.name, item.subtitle, item.role, item.country, item.era, item.faction, item.summary].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("archive-count").textContent = `${filtered.length} entri`;
-      const container = document.getElementById("sections-container");
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="rounded-2xl p-8 text-center text-xs text-zinc-400 bg-[#12171d] border border-white/10">Tidak ada entri yang cocok.</div>`;
-        return;
-      }
-
-      const cats = activeCategory === "all" ? CAT_ORDER : [activeCategory];
-      const gridCls = viewMode === "list"
-        ? "grid grid-cols-1 md:grid-cols-2 gap-2.5"
-        : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3";
-
-      container.innerHTML = cats.map((cat) => {
-        const items = filtered.filter((d) => d.category === cat);
-        if (!items.length) return "";
-        const meta = CAT_META[cat];
-        return `
-          <section class="space-y-2.5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
-              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2"><span>${meta.icon}</span><span>${meta.label}</span></h3>
-              <span class="text-[11px] font-mono-tech text-zinc-400">${items.length}</span>
-            </div>
-            <div class="${gridCls}">
-              ${items.map((item) => {
-                const imgUrl = getImg(item);
-                const posCls = item.is_portrait ? "object-top" : "object-center";
-                const eraBadge = item.era === "Modern" ? "text-emerald-300" : "text-amber-300";
-                if (viewMode === "list") {
-                  return `
-                    <button type="button" onclick="openDetail('${item.id}')" class="dossier-card rounded-xl p-2.5 text-left flex items-center gap-3 w-full">
-                      <div data-img-id="${item.id}" class="w-16 h-16 rounded-lg bg-[#0d1116] overflow-hidden shrink-0 flex items-center justify-center text-xl text-zinc-600 border border-white/5">
-                        ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="card-img w-full h-full object-cover ${posCls}" />` : meta.icon}
-                      </div>
-                      <div class="min-w-0 flex-1 space-y-0.5">
-                        <p class="text-[10px] font-mono-tech text-zinc-400"><span class="${eraBadge}">${item.era}</span> • ${esc(item.country)}</p>
-                        <h4 class="text-sm font-bold text-white truncate">${esc(item.name)}</h4>
-                        <p class="text-[11px] text-zinc-400 truncate">${esc(item.role)}</p>
-                      </div>
-                      <span class="text-zinc-600 pr-1">›</span>
-                    </button>`;
-                }
-                const aspect = item.is_portrait ? "aspect-[4/3]" : "aspect-video";
-                return `
-                  <button type="button" onclick="openDetail('${item.id}')" class="dossier-card rounded-2xl text-left flex flex-col overflow-hidden h-full">
-                    <div data-img-id="${item.id}" class="w-full ${aspect} bg-[#0d1116] overflow-hidden flex items-center justify-center text-3xl text-zinc-700 border-b border-white/5">
-                      ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="card-img w-full h-full object-cover ${posCls}" />` : meta.icon}
-                    </div>
-                    <div class="p-3 flex flex-col gap-0.5 flex-1">
-                      <p class="text-[10px] font-mono-tech text-zinc-400"><span class="${eraBadge}">${item.era}</span> • ${esc(item.country)}</p>
-                      <h4 class="text-sm font-bold text-white leading-snug">${esc(item.name)}</h4>
-                      <p class="text-[11px] text-[#e8bd73] line-clamp-1">${esc(item.role)}</p>
-                    </div>
-                  </button>`;
-              }).join("")}
-            </div>
-          </section>`;
-      }).join("");
-    };
-
-    window.renderStories = () => {
-      const container = document.getElementById("stories-container");
-      container.innerHTML = STORIES_DATA.map((st) => {
-        const imgUrl = getImg(st);
-        const posCls = st.is_portrait ? "object-top" : "object-center";
-        const eraCls = st.era === "Modern" ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border-amber-500/30";
-        return `
-          <article onclick="openStory('${st.id}')" class="dossier-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
-            <div data-img-id="${st.id}" class="w-full aspect-video bg-[#0d1116] overflow-hidden flex items-center justify-center text-4xl text-zinc-700 border-b border-white/5">
-              ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(st.title)}" class="card-img w-full h-full object-cover ${posCls}" />` : "📖"}
-            </div>
-            <div class="p-4 space-y-2 flex-1">
-              <div class="flex items-center gap-2 text-[10px] font-mono-tech">
-                <span class="px-2 py-0.5 rounded-full border ${eraCls}">${st.era}</span>
-                <span class="text-zinc-400">${esc(st.country)} • ${esc(st.date)}</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(st.title)}</h3>
-              <p class="text-xs text-zinc-300 leading-relaxed line-clamp-2">${esc(st.summary)}</p>
-            </div>
-          </article>`;
-      }).join("");
-    };
-
-    window.openDetail = (id) => {
-      const item = ARCHIVE_DATA.find((x) => x.id === id);
-      if (!item) return;
-      const meta = CAT_META[item.category];
-      const imgUrl = getImg(item);
-      const posCls = item.is_portrait ? "object-top" : "object-center";
-      const specsHtml = Object.entries(item.specs || {}).map(([k, v]) => `
-        <div class="bg-zinc-950/80 border border-white/5 rounded-xl p-2.5">
-          <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">${esc(k)}</p>
-          <p class="text-xs font-semibold text-zinc-100 mt-0.5">${esc(v)}</p>
-        </div>`).join("");
-
-      document.getElementById("detail-content").innerHTML = `
-        <div class="space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[10px] font-mono-tech text-[#e8bd73] mb-1">${item.era} • ${meta.icon} ${meta.label} • ${esc(item.country)}</p>
-              <h2 class="text-lg sm:text-xl font-bold text-white leading-tight">${esc(item.name)}</h2>
-              <p class="text-xs text-zinc-400 mt-0.5">${esc(item.subtitle)} (${esc(item.active_years)})</p>
-            </div>
-            <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg shrink-0">×</button>
+function renderArsenal() {
+  const list = ARSENAL.filter(u =>
+    (filterCountry === 'all' || u.country === filterCountry) &&
+    (filterCat === 'all' || u.cat === filterCat)
+  );
+  document.getElementById('unitGrid').innerHTML = list.map(u => {
+    const color = u.country === 'us' ? '#60a5fa' : '#f87171';
+    return `
+      <div class="unit-card">
+        <div class="unit-art">${getUnitSVG(u.cat, color)}</div>
+        <div class="unit-body">
+          <div class="unit-title">${u.flag} ${u.name}</div>
+          <div class="small" style="margin-bottom:6px;">${u.role}</div>
+          <div class="spec-list">
+            <div class="spec-item"><span class="muted">Kecepatan</span><strong>${u.speed}</strong></div>
+            <div class="spec-item"><span class="muted">Jangkauan</span><strong>${u.range}</strong></div>
+            <div class="spec-item"><span class="muted">Senjata</span><strong style="text-align:right">${u.weapon}</strong></div>
           </div>
-          <div data-img-id="${item.id}" class="w-full ${item.is_portrait ? 'aspect-[4/3] max-h-72 mx-auto' : 'aspect-video'} rounded-xl overflow-hidden bg-[#0d1116] border border-white/10 flex items-center justify-center text-4xl text-zinc-700">
-            ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" class="w-full h-full object-cover ${posCls}" />` : meta.icon}
+          <div class="pros-cons">
+            <div class="pro-box"><strong style="color:#6ee7b7">Kelebihan</strong><br>${u.pro}</div>
+            <div class="con-box"><strong style="color:#fca5a5">Kekurangan</strong><br>${u.con}</div>
           </div>
-          <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
-            <div class="rounded-xl p-3.5 bg-zinc-950/60 border border-white/5 space-y-1">
-              <p class="text-[10px] font-mono-tech text-zinc-400 uppercase">Ringkasan</p>
-              <p class="text-zinc-200">${esc(item.summary)}</p>
-            </div>
-            <div class="rounded-xl p-3.5 bg-[#d9a04a]/5 border border-[#d9a04a]/25 space-y-1">
-              <p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Peran Penting</p>
-              <p class="text-zinc-200">${esc(item.why_important)}</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">${specsHtml}</div>
-        </div>`;
-      document.getElementById("detail-modal").classList.remove("hidden");
-    };
+        </div>
+      </div>
+    `;
+  }).join('') || `<p class="muted">Tidak ada unit pada filter ini.</p>`;
+}
 
-    window.openStory = (id) => {
-      const st = STORIES_DATA.find((x) => x.id === id);
-      if (!st) return;
-      const imgUrl = getImg(st);
-      const posCls = st.is_portrait ? "object-top" : "object-center";
-      document.getElementById("detail-content").innerHTML = `
-        <div class="space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[10px] font-mono-tech text-[#e8bd73] mb-1">${st.era} • ${esc(st.country)} • ${esc(st.date)}</p>
-              <h2 class="text-lg sm:text-xl font-bold text-white leading-tight">${esc(st.title)}</h2>
-              <p class="text-xs text-zinc-400 mt-0.5">${esc(st.subtitle)}</p>
-            </div>
-            <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-lg shrink-0">×</button>
-          </div>
-          <div data-img-id="${st.id}" class="w-full aspect-video rounded-xl overflow-hidden bg-[#0d1116] border border-white/10 flex items-center justify-center text-4xl text-zinc-700">
-            ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(st.title)}" class="w-full h-full object-cover ${posCls}" />` : "📖"}
-          </div>
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-line">${esc(st.body)}</p>
-        </div>`;
-      document.getElementById("detail-modal").classList.remove("hidden");
-    };
+document.querySelectorAll('#arsenalCountryFilter .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#arsenalCountryFilter .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCountry = btn.dataset.country;
+    renderArsenal();
+  });
+});
+document.querySelectorAll('#arsenalCatFilter .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#arsenalCatFilter .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCat = btn.dataset.cat;
+    renderArsenal();
+  });
+});
 
-    window.closeDetailModal = () => document.getElementById("detail-modal").classList.add("hidden");
-    document.getElementById("detail-modal").addEventListener("click", (e) => { if (e.target.id === "detail-modal") closeDetailModal(); });
-    window.openGuideModal = () => document.getElementById("guide-modal").classList.remove("hidden");
-    window.closeGuideModal = () => document.getElementById("guide-modal").classList.add("hidden");
-    document.getElementById("guide-modal").addEventListener("click", (e) => { if (e.target.id === "guide-modal") closeGuideModal(); });
+// === DUEL HEAD TO HEAD ===
+function initDuel() {
+  const usList = ARSENAL.filter(u => u.country === 'us');
+  const idList = ARSENAL.filter(u => u.country === 'id');
+  const selUS = document.getElementById('duelUS');
+  const selID = document.getElementById('duelID');
+  selUS.innerHTML = usList.map(u => `<option value="${u.id}">${u.flag} ${u.name} (${u.cat})</option>`).join('');
+  selID.innerHTML = idList.map(u => `<option value="${u.id}">${u.flag} ${u.name} (${u.cat})</option>`).join('');
+  selUS.addEventListener('change', renderDuel);
+  selID.addEventListener('change', renderDuel);
+  renderDuel();
+}
 
-    // === SIMULATOR ===
-    function initSim() {
-      const opts = SIM_COUNTRIES.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
-      const selA = document.getElementById("sim-country-a");
-      const selB = document.getElementById("sim-country-b");
-      selA.innerHTML = opts; selB.innerHTML = opts;
-      selA.value = "us"; selB.value = "cn";
-    }
+function renderDuel() {
+  const uUS = ARSENAL.find(u => u.id === document.getElementById('duelUS').value);
+  const uID = ARSENAL.find(u => u.id === document.getElementById('duelID').value);
+  const total = uUS.power + uID.power;
+  const pctUS = Math.round((uUS.power / total) * 100);
+  const pctID = 100 - pctUS;
 
-    window.runSimulation = () => {
-      const idA = document.getElementById("sim-country-a").value;
-      const idB = document.getElementById("sim-country-b").value;
-      const scen = document.getElementById("sim-scenario").value;
-      const a = SIM_COUNTRIES.find((c) => c.id === idA);
-      const b = SIM_COUNTRIES.find((c) => c.id === idB);
+  let verdict = '';
+  if (uUS.cat !== uID.cat) {
+    verdict = `Catatan: Keduanya berasal dari kategori berbeda (<strong>${uUS.cat}</strong> vs <strong>${uID.cat}</strong>), jadi perbandingan ini lebih bersifat simulasi peran strategis.`;
+  } else if (uUS.power - uID.power >= 18) {
+    verdict = `${uUS.flag} <strong>${uUS.name}</strong> unggul jauh dalam duel langsung karena selisih generasi teknologi, sensor, dan daya jangkau. ${uID.flag} <strong>${uID.name}</strong> hanya realistis unggul jika bermain di medan sendiri secara keroyokan atau penyergapan.`;
+  } else {
+    verdict = `${uUS.flag} <strong>${uUS.name}</strong> tetap lebih unggul secara teknis, namun ${uID.flag} <strong>${uID.name}</strong> masih bisa memberi perlawanan berarti dalam skenario taktis dan jarak dekat.`;
+  }
 
-      const out = document.getElementById("sim-result");
-      out.classList.remove("hidden");
+  document.getElementById('duelResult').innerHTML = `
+    <div class="grid-2" style="align-items:center;">
+      <div style="text-align:center;">
+        <div style="height:105px;">${getUnitSVG(uUS.cat, '#60a5fa')}</div>
+        <strong>${uUS.flag} ${uUS.name}</strong>
+        <div class="small">Indeks Tempur: ${uUS.power}/100</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="height:105px;">${getUnitSVG(uID.cat, '#f87171')}</div>
+        <strong>${uID.flag} ${uID.name}</strong>
+        <div class="small">Indeks Tempur: ${uID.power}/100</div>
+      </div>
+    </div>
+    <div class="bar-wrap" style="margin-top:14px;">
+      <div class="bar-label"><span>🇺🇸 Peluang Estimasi: ${pctUS}%</span><span>🇮🇩 Peluang Estimasi: ${pctID}%</span></div>
+      <div class="bar-track" style="height:14px;">
+        <div class="bar-us" style="width:${pctUS}%"></div>
+        <div class="bar-id" style="width:${pctID}%"></div>
+      </div>
+    </div>
+    <div class="callout">${verdict}</div>
+  `;
+}
 
-      if (idA === idB) {
-        out.innerHTML = `<div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 text-xs text-zinc-300">Pilih dua negara yang berbeda untuk menjalankan simulasi.</div>`;
-        return;
-      }
-
-      const weights = {
-        total: { land: 0.3, air: 0.3, sea: 0.2, log: 0.2 },
-        air: { land: 0.1, air: 0.55, sea: 0.15, log: 0.2 },
-        naval: { land: 0.1, air: 0.25, sea: 0.45, log: 0.2 },
-        defense: { land: 0.35, air: 0.2, sea: 0.15, log: 0.3 }
-      }[scen];
-
-      const scoreA = a.land * weights.land + a.air * weights.air + a.sea * weights.sea + a.log * weights.log;
-      let scoreB = b.land * weights.land + b.air * weights.air + b.sea * weights.sea + b.log * weights.log;
-      if (scen === "defense") scoreB += 9; // Bonus medan lokal/gerilya
-
-      const total = scoreA + scoreB;
-      const pctA = Math.round((scoreA / total) * 100);
-      const pctB = 100 - pctA;
-      const winner = pctA >= pctB ? a : b;
-      const diff = Math.abs(pctA - pctB);
-
-      const bar = (label, vA, vB) => `
-        <div class="space-y-1">
-          <div class="flex justify-between text-[11px]">
-            <span class="text-sky-300 font-semibold">${vA}</span>
-            <span class="text-zinc-400 font-mono-tech uppercase text-[10px]">${label}</span>
-            <span class="text-rose-300 font-semibold">${vB}</span>
-          </div>
-          <div class="h-2 rounded-full bg-zinc-900 overflow-hidden flex">
-            <div style="width:${(vA / (vA + vB)) * 100}%" class="bg-sky-500 h-full"></div>
-            <div style="width:${(vB / (vA + vB)) * 100}%" class="bg-rose-500 h-full"></div>
-          </div>
-        </div>`;
-
-      const outcomeText = diff < 8
-        ? `Pertempuran diperkirakan berjalan <strong>sangat sengit dan buntu (stalemate)</strong>. Keduanya punya keunggulan di domain berbeda sehingga faktor logistik, ekonomi, dan aliansi akan jadi penentu utama.`
-        : `<strong>${winner.name}</strong> diproyeksikan memiliki keunggulan lebih jelas (${Math.max(pctA, pctB)}% vs ${Math.min(pctA, pctB)}%) pada skenario ini. Namun, dalam konflik modern nyata, biaya perang jangka panjang dan dampak ekonomi global tetap sangat besar.`;
-
-      out.innerHTML = `
-        <div class="rounded-2xl p-5 bg-[#12171d] border border-white/10 space-y-4">
-          <div class="flex items-center justify-between text-sm font-bold">
-            <span class="text-sky-400">${a.name} (${pctA}%)</span>
-            <span class="text-zinc-500 text-xs font-mono-tech">VS</span>
-            <span class="text-rose-400">${b.name} (${pctB}%)</span>
-          </div>
-          <div class="h-3 rounded-full bg-zinc-900 overflow-hidden flex">
-            <div style="width:${pctA}%" class="bg-sky-500 transition-all"></div>
-            <div style="width:${pctB}%" class="bg-rose-500 transition-all"></div>
-          </div>
-          <div class="space-y-3 pt-1">
-            ${bar("Darat", a.land, b.land)}
-            ${bar("Udara", a.air, b.air)}
-            ${bar("Laut", a.sea, b.sea)}
-            ${bar("Logistik", a.log, b.log)}
-          </div>
-          <div class="rounded-xl p-3.5 bg-[#d9a04a]/5 border border-[#d9a04a]/25 text-xs text-zinc-200 leading-relaxed space-y-1.5">
-            <p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase">Analisis Estimasi</p>
-            <p>${outcomeText}</p>
-            <p class="text-[11px] text-zinc-400 pt-1"><strong>${a.name}:</strong> ${a.note}</p>
-            <p class="text-[11px] text-zinc-400"><strong>${b.name}:</strong> ${b.note}</p>
-          </div>
-          <p class="text-[10px] text-zinc-500">*Simulasi ini bersifat ilustratif berbasis profil kekuatan konvensional (non-nuklir) untuk pembelajaran dan eksplorasi.</p>
-        </div>`;
-    };
-
-    // Init
-    (function init() {
-      const countries = [...new Set(ARCHIVE_DATA.map((d) => d.country))].sort();
-      document.getElementById("country-filter").innerHTML =
-        `<option value="all">Semua Negara</option>` +
-        countries.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      document.getElementById("view-toggle-btn").textContent = viewMode === "grid" ? "☰ List" : "⊞ Grid";
-      renderCategoryPills();
-      renderArchive();
-      renderStories();
-      initSim();
-      hydrateAllImages();
-    })();
-  </script>
+// INIT
+renderTimeline();
+renderMap(0);
+renderArsenal();
+initDuel();
+</script>
 </body>
 </html>
