@@ -63,19 +63,27 @@
     .history-map-filter{padding:.4rem .7rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;color:#d4d4d8;font-size:10px}.history-map-filter.active{background:#d9a04a;color:#111827;border-color:#d9a04a;font-weight:700}
 
 
-/* War Room: interactive strategic theatre */
-.wr-theatre{background:#0b1219;border:1px solid rgba(148,163,184,.2);border-radius:18px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.28)}
-.wr-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;background:linear-gradient(90deg,#111d29,#11151d);border-bottom:1px solid rgba(148,163,184,.15)}
-.wr-map{position:relative;min-height:300px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(39,91,96,.28),transparent 60%),linear-gradient(135deg,#0d1a23,#101a21 52%,#0b141d)}
-.wr-map:before{content:"";position:absolute;inset:0;opacity:.19;background-image:linear-gradient(rgba(148,163,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.18) 1px,transparent 1px);background-size:34px 34px}
-.wr-land{position:absolute;left:16%;top:12%;width:68%;height:78%;background:linear-gradient(135deg,rgba(76,116,101,.52),rgba(46,76,74,.18));clip-path:polygon(8% 20%,25% 8%,42% 16%,55% 4%,76% 18%,94% 37%,83% 54%,88% 72%,65% 91%,44% 78%,26% 95%,12% 70%,3% 48%);filter:drop-shadow(0 0 16px rgba(45,212,191,.12))}
-.wr-boundary{position:absolute;left:49%;top:18%;height:66%;border-left:2px dashed rgba(226,232,240,.55);transform:rotate(12deg)}
-.wr-region{position:absolute;top:28%;height:45%;width:29%;border-radius:48% 42% 55% 40%;filter:saturate(1.15)}.wr-region.a{left:22%;background:rgba(14,165,233,.2);border:1px solid rgba(56,189,248,.65)}.wr-region.b{right:20%;background:rgba(244,63,94,.17);border:1px solid rgba(251,113,133,.65)}
-.wr-unit{position:absolute;z-index:4;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#0b1520;border:1px solid currentColor;box-shadow:0 0 20px currentColor;font-size:17px;transition:left 1s ease,top 1s ease,transform .5s}.wr-unit.a{color:#38bdf8;left:32%;top:43%}.wr-unit.b{color:#fb7185;left:63%;top:51%}.wr-unit.c{color:#fbbf24;left:48%;top:22%;width:30px;height:30px;font-size:13px}.wr-radar{position:absolute;left:50%;top:50%;width:90px;height:90px;border:1px solid rgba(125,211,252,.35);border-radius:50%;transform:translate(-50%,-50%);animation:wrRadar 4s linear infinite}.wr-radar:after{content:"";position:absolute;inset:15px;border:1px solid rgba(125,211,252,.2);border-radius:50%}@keyframes wrRadar{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.wr-maplabel{position:absolute;z-index:5;font:700 9px monospace;letter-spacing:.12em;padding:5px 8px;border-radius:6px;background:rgba(3,8,14,.72);border:1px solid rgba(255,255,255,.12)}
-.wr-stagebtn{padding:9px 10px;border:1px solid rgba(148,163,184,.18);border-radius:10px;background:#111a23;color:#aab5c0;font-size:10px;text-align:left;min-width:0}.wr-stagebtn.active{border-color:#d9a04a;background:rgba(217,160,74,.13);color:#f5d79d}.wr-meter{height:5px;background:#26313a;border-radius:9px;overflow:hidden}.wr-meter>i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#e8bd73,#fb7185);transition:width .4s}.wr-control{border:1px solid rgba(148,163,184,.22);border-radius:9px;padding:8px 12px;background:#17222c;color:#e2e8f0;font-size:11px}.wr-control.primary{background:#d9a04a;color:#111827;border-color:#d9a04a;font-weight:800}
-@media(max-width:640px){.wr-map{min-height:250px}.wr-unit{width:32px;height:32px}.wr-land{left:9%;width:82%}}
-
+/* War Room — grand-strategy theatre (original HoI-inspired visual language) */
+.wr-theatre{background:#101820;border:1px solid #34414b;border-radius:12px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.32);color:#dce3e8}
+.wr-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 15px;background:linear-gradient(180deg,#26333d,#1a252e);border-bottom:1px solid #45515b}
+.wr-map{position:relative;min-height:390px;overflow:hidden;background:#243a43;isolation:isolate}
+.wr-map:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,16,22,.06),rgba(8,16,22,.32)),repeating-linear-gradient(0deg,transparent 0 39px,rgba(220,231,226,.09) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(220,231,226,.09) 40px)}
+.wr-map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.wr-map-hud{position:absolute;z-index:5;left:12px;right:12px;top:11px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.wr-map-chip{background:rgba(14,23,30,.88);border:1px solid rgba(215,225,229,.22);padding:6px 9px;border-radius:5px;font:700 9px/1.3 ui-monospace,monospace;letter-spacing:.08em;color:#dce5e8;box-shadow:0 2px 9px #10182066}
+.wr-map-legend{position:absolute;z-index:5;bottom:10px;left:12px;display:flex;gap:11px;flex-wrap:wrap;background:rgba(14,23,30,.9);border:1px solid #53616a;padding:7px 9px;border-radius:5px;font:700 9px ui-monospace,monospace;color:#d5dfe3}
+.wr-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.wr-dot.a{background:#5e9fc0}.wr-dot.b{background:#bd756a}.wr-dot.s{background:#d6b56c}
+.wr-territory{stroke:#d6d0b6;stroke-width:2;stroke-linejoin:round;transition:fill .5s,opacity .5s}.wr-front{fill:none;stroke:#e7d8b0;stroke-width:3;stroke-dasharray:8 5;filter:drop-shadow(0 1px 2px #15212b);transition:d .7s}
+.wr-supply{fill:none;stroke:#f0cf7a;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;opacity:.9;transition:opacity .5s}.wr-sea-route{fill:none;stroke:#92c6d4;stroke-width:2.5;stroke-dasharray:7 6;opacity:.75}
+.wr-counter{position:absolute;z-index:4;min-width:42px;height:30px;padding:2px 5px;border:2px solid #e5e8df;border-radius:3px;background:linear-gradient(180deg,#526f7c,#304b58);color:#fff;box-shadow:0 2px 5px #10182099;font:800 9px/1.1 ui-monospace,monospace;text-align:center;display:flex;flex-direction:column;justify-content:center;transition:left .7s,top .7s,transform .35s;transform:translate(-50%,-50%)}
+.wr-counter:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #e5e8df}.wr-counter.b{background:linear-gradient(180deg,#98665f,#69443f)}.wr-counter small{font-size:7px;opacity:.88}.wr-counter.air{min-width:28px;height:25px;border-radius:50%;background:#9b8652}.wr-counter.navy{min-width:34px;background:#527c83}
+.wr-map-label{position:absolute;z-index:3;color:#e4e2d1;text-shadow:0 1px 3px #18232a;font:800 9px ui-monospace,monospace;letter-spacing:.12em;pointer-events:none}
+.wr-stagebtn{padding:9px 8px;border:1px solid #46535d;border-radius:5px;background:linear-gradient(180deg,#26343e,#1b2730);color:#bdc8ce;font-size:10px;text-align:left;min-width:0}.wr-stagebtn.active{border-color:#d4b16a;background:linear-gradient(180deg,#5b4e34,#3d392e);color:#fff1c7;box-shadow:inset 0 0 0 1px #d4b16a55}
+.wr-meter{height:6px;background:#273640;border:1px solid #4b5a62;border-radius:2px;overflow:hidden}.wr-meter>i{display:block;height:100%;background:linear-gradient(90deg,#6b9bb1,#d5b56e);transition:width .5s}
+.wr-control{border:1px solid #59666e;border-radius:5px;padding:8px 12px;background:linear-gradient(180deg,#34434d,#26343d);color:#e5edf0;font-size:11px;box-shadow:0 2px 3px #0003}.wr-control.primary{background:linear-gradient(180deg,#d9bd7d,#a98a4e);color:#18232a;border-color:#e5cc91;font-weight:900}
+.wr-briefing{background:linear-gradient(180deg,#202d36,#17232c);border:1px solid #3e4c55;border-radius:6px;padding:11px}.wr-stat{background:#17232b;border:1px solid #3a4851;border-radius:5px;padding:9px}.wr-stat label{display:block;color:#9eafb8;font:700 8px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.wr-stat strong{display:block;color:#f0e6ce;font:800 17px ui-monospace,monospace;margin-top:4px}
+.wr-map[data-stage="0"] .wr-counter{filter:saturate(.65)}.wr-map[data-stage="1"] .wr-counter{transform:translate(-50%,-50%) scale(1.08)}.wr-map[data-stage="2"] .wr-counter{filter:drop-shadow(0 0 7px #f3d27c)}.wr-map[data-stage="3"] .wr-supply{opacity:.25}.wr-map[data-stage="4"] .wr-counter{filter:grayscale(.35)}
+@media(max-width:640px){.wr-map{min-height:300px}.wr-map-chip{font-size:8px;padding:5px 6px}.wr-map-legend{font-size:8px;gap:7px}.wr-stagebtn{font-size:9px;padding:8px 5px}.wr-counter{min-width:36px;height:27px}}
 </style>
 
 <style id="dossier-search-picker-style">
@@ -4100,11 +4108,11 @@
     // Interactive visual sequence: educational, strategic-level illustration only.
     let wrStageIndex = 0, wrTimer = null;
     const WR_STAGES = [
-      ['Krisis politik','Ketegangan meningkat. Kedua pihak menimbang tujuan politik, diplomasi, dan risiko eskalasi.','⚑','left:34%;top:42%','left:62%;top:52%'],
-      ['Kesiapan dan mobilisasi','Kesiapan personel, logistik, perlindungan infrastruktur, dan dukungan publik mulai menentukan daya tahan.','◈','left:39%;top:39%','left:58%;top:54%'],
-      ['Kontestasi multi-domain','Dinamika udara, laut, darat, informasi, dan komando saling memengaruhi. Visual ini tidak menggambarkan rute atau sasaran operasi nyata.','✦','left:43%;top:35%','left:54%;top:55%'],
-      ['Uji daya tahan','Pasokan, ekonomi, perawatan, energi, dan dukungan mitra menjadi faktor utama dalam konflik berkepanjangan.','◎','left:45%;top:37%','left:52%;top:53%'],
-      ['Hasil strategis','Konflik dapat berakhir melalui kesepakatan, gencatan senjata, kebuntuan, atau hasil terbatas—bukan selalu kemenangan total.','✓','left:43%;top:40%','left:54%;top:51%']
+      ['Krisis politik','Ketegangan diplomatik meningkat. Pemerintah menimbang tujuan politik, dukungan domestik, posisi mitra, dan ruang de-eskalasi.'],
+      ['Kesiapan nasional','Kedua negara mengaktifkan koordinasi pemerintahan, kesiapan logistik, perlindungan infrastruktur, dan komunikasi publik.'],
+      ['Tekanan multi-domain','Situasi udara, maritim, darat, ekonomi, dan informasi saling memengaruhi. Peta menyoroti perubahan tekanan strategis secara konseptual.'],
+      ['Uji daya tahan','Ketahanan industri, energi, perdagangan, perawatan, dan dukungan masyarakat semakin menentukan kemampuan mempertahankan kebijakan.'],
+      ['Akhir strategis','Pihak-pihak menghadapi pilihan antara kompromi, gencatan senjata, kebuntuan, atau tujuan politik terbatas. Tidak ada kemenangan otomatis.']
     ];
     window.wrSetStage = (n) => {
       wrStageIndex = Math.max(0, Math.min(4, Number(n)||0));
@@ -4112,11 +4120,20 @@
       const title=document.getElementById('wr-stage-title'), desc=document.getElementById('wr-stage-desc');
       if(!title || !desc) return;
       title.textContent=st[0]; desc.textContent=st[1];
-      const a=document.getElementById('wr-unit-a'), b=document.getElementById('wr-unit-b'), c=document.getElementById('wr-unit-c');
-      if(a) a.setAttribute('style',st[3]); if(b) b.setAttribute('style',st[4]); if(c) c.textContent=st[2];
+      const map=document.getElementById('wr-map'); if(map) map.dataset.stage=String(wrStageIndex);
+      const positions=[
+        [['31%','49%'],['70%','51%'],['48%','28%'],['82%','72%']],
+        [['34%','46%'],['67%','53%'],['45%','25%'],['79%','69%']],
+        [['39%','43%'],['62%','55%'],['50%','31%'],['75%','67%']],
+        [['39%','43%'],['62%','55%'],['50%','31%'],['75%','67%']],
+        [['36%','47%'],['65%','52%'],['48%','29%'],['79%','70%']]
+      ][wrStageIndex];
+      ['wr-counter-a','wr-counter-b','wr-counter-air','wr-counter-navy'].forEach((id,i)=>{const el=document.getElementById(id);if(el){el.style.left=positions[i][0];el.style.top=positions[i][1];}});
+      const front=document.getElementById('wr-frontline');
+      if(front){const paths=['M500 250Q520 290 555 300T650 280','M485 245Q510 285 550 300T650 275','M455 240Q490 280 540 300T665 270','M455 240Q490 280 540 300T665 270','M490 250Q520 285 560 300T650 280'];front.setAttribute('d',paths[wrStageIndex]);}
       const fill=document.getElementById('wr-progress-fill'); if(fill) fill.style.width=((wrStageIndex+1)*20)+'%';
       document.querySelectorAll('.wr-stagebtn').forEach((el,i)=>el.classList.toggle('active',i===wrStageIndex));
-      const count=document.getElementById('wr-stage-count'); if(count) count.textContent=`TAHAP ${wrStageIndex+1} / 5`;
+      const count=document.getElementById('wr-stage-count'); if(count) count.textContent=`PHASE 0${wrStageIndex+1} / 05`;
     };
     window.wrStop = () => { if(wrTimer) clearInterval(wrTimer); wrTimer=null; const b=document.getElementById('wr-play'); if(b) b.textContent='▶ Putar'; };
     window.wrPlay = () => { if(wrTimer){wrStop();return;} const b=document.getElementById('wr-play'); if(b) b.textContent='Ⅱ Jeda'; wrTimer=setInterval(()=>{if(wrStageIndex>=4){wrStop();return;}wrSetStage(wrStageIndex+1);},2300); };
@@ -4198,9 +4215,46 @@
       ];
       out.innerHTML = `
         <div class="wr-theatre">
-          <div class="wr-topline"><div><p class="text-[9px] font-mono-tech tracking-widest text-[#e8bd73]">STRATEGIC THEATRE</p><p class="text-xs font-bold text-white mt-1">${esc(a.name)} <span class="text-zinc-500">vs</span> ${esc(b.name)}</p></div><span id="wr-stage-count" class="text-[9px] font-mono-tech text-zinc-400">TAHAP 1 / 5</span></div>
-          <div class="wr-map"><div class="wr-land"></div><div class="wr-region a"></div><div class="wr-region b"></div><div class="wr-boundary"></div><div class="wr-radar"></div><span class="wr-maplabel" style="left:5%;top:8%;color:#7dd3fc">A · ${esc(a.name.toUpperCase())}</span><span class="wr-maplabel" style="right:5%;top:8%;color:#fda4af">B · ${esc(b.name.toUpperCase())}</span><span class="wr-maplabel" style="left:7%;bottom:8%">VISUALISASI KONSEPTUAL</span><div id="wr-unit-a" class="wr-unit a">✦</div><div id="wr-unit-b" class="wr-unit b">✦</div><div id="wr-unit-c" class="wr-unit c">⚑</div></div>
-          <div class="p-3 sm:p-4 space-y-3"><div class="flex items-center justify-between gap-2"><div><p class="text-[9px] uppercase tracking-widest text-[#e8bd73]">Tahap simulasi</p><p id="wr-stage-title" class="text-sm font-bold text-white mt-1">Krisis politik</p></div><span class="text-[9px] text-zinc-500">ANALISIS EDUKATIF</span></div><p id="wr-stage-desc" class="text-xs leading-relaxed text-zinc-300">Ketegangan meningkat. Kedua pihak menimbang tujuan politik, diplomasi, dan risiko eskalasi.</p><div class="wr-meter"><i id="wr-progress-fill" style="width:20%"></i></div><div class="grid grid-cols-5 gap-1.5">${WR_STAGES.map((st,i)=>`<button class="wr-stagebtn ${i===0?'active':''}" onclick="wrStop();wrSetStage(${i})"><span class="block text-[9px] opacity-60">0${i+1}</span><span class="block mt-1">${st[0]}</span></button>`).join('')}</div><div class="flex flex-wrap gap-2"><button id="wr-play" class="wr-control primary" onclick="wrPlay()">▶ Putar</button><button class="wr-control" onclick="wrStep(-1)">← Sebelumnya</button><button class="wr-control" onclick="wrStep(1)">Berikutnya →</button><button class="wr-control" onclick="wrStop();wrSetStage(0)">↺ Ulangi</button></div></div>
+          <div class="wr-topline"><div><p class="text-[9px] font-mono-tech tracking-widest text-[#e8bd73]">DOSSIER MILITER • STRATEGIC COMMAND</p><p class="text-sm font-bold text-white mt-1">${esc(a.name)} <span class="text-zinc-500">vs</span> ${esc(b.name)}</p></div><div class="text-right"><p class="text-[9px] font-mono-tech text-zinc-400">THEATRE STATUS</p><p id="wr-stage-count" class="text-[10px] font-bold text-amber-200 mt-1">PHASE 01 / 05</p></div></div>
+          <div class="wr-map" id="wr-map" data-stage="0">
+            <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta strategis konseptual dua wilayah">
+              <defs>
+                <pattern id="wrTerrain" width="72" height="54" patternUnits="userSpaceOnUse"><path d="M-8 38 Q15 8 38 30 T84 18 M-5 50 Q20 24 43 43 T82 34" fill="none" stroke="#d3d0ad" stroke-opacity=".13" stroke-width="2"/><path d="M15 0l12 12-12 12-12-12z" fill="#d8d1ae" opacity=".08"/></pattern>
+                <pattern id="wrHatchA" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V12" stroke="#a7d5e5" stroke-opacity=".18" stroke-width="4"/></pattern>
+                <pattern id="wrHatchB" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V12" stroke="#edb0a2" stroke-opacity=".18" stroke-width="4"/></pattern>
+                <filter id="wrShadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#111820" flood-opacity=".55"/></filter>
+              </defs>
+              <rect width="1000" height="560" fill="#29444c"/><path d="M0 0H1000V560H0Z" fill="url(#wrTerrain)"/>
+              <path d="M0 0H1000V92Q900 130 840 115T700 142L610 122 525 160 430 130 340 158 245 118 150 145 70 110 0 132Z" fill="#36535a" opacity=".9"/>
+              <path d="M0 560V415Q100 390 160 420T300 395L390 425 470 390 570 425 670 390 780 420 900 380 1000 410V560Z" fill="#35545a" opacity=".85"/>
+              <path d="M65 110L190 82 300 120 390 88 520 130 600 100 700 138 820 100 950 150 920 250 965 330 890 420 770 450 660 410 555 455 450 420 340 455 235 405 120 430 55 330 85 230Z" fill="#71806b" stroke="#d2cbb0" stroke-width="5" filter="url(#wrShadow)"/>
+              <path d="M65 110L190 82 300 120 390 88 520 130 600 100 700 138 820 100 950 150 920 250 965 330 890 420 770 450 660 410 555 455 450 420 340 455 235 405 120 430 55 330 85 230Z" fill="url(#wrTerrain)"/>
+              <path class="wr-territory" d="M65 110L190 82 300 120 390 88 520 130 500 250 420 285 350 270 260 315 180 270 85 230Z" fill="#477f99" fill-opacity=".72"/>
+              <path d="M65 110L190 82 300 120 390 88 520 130 500 250 420 285 350 270 260 315 180 270 85 230Z" fill="url(#wrHatchA)"/>
+              <path class="wr-territory" d="M500 250L520 130 600 100 700 138 820 100 950 150 920 250 965 330 890 420 770 450 660 410 555 455 450 420 420 285Z" fill="#a76860" fill-opacity=".68"/>
+              <path d="M500 250L520 130 600 100 700 138 820 100 950 150 920 250 965 330 890 420 770 450 660 410 555 455 450 420 420 285Z" fill="url(#wrHatchB)"/>
+              <path d="M85 230L180 270 260 315 350 270 420 285 500 250 555 300 650 280 740 310 820 270 920 250" fill="none" stroke="#ded7bb" stroke-width="4" stroke-dasharray="3 5"/>
+              <path d="M120 180Q240 220 320 190T500 245T690 210T870 235" fill="none" stroke="#d5c89f" stroke-width="7" opacity=".55"/>
+              <path d="M120 180Q240 220 320 190T500 245T690 210T870 235" fill="none" stroke="#9b8c68" stroke-width="2"/>
+              <path d="M165 350Q260 300 350 350T540 350T730 355T865 330" class="wr-supply"/>
+              <path d="M170 150Q280 80 400 155T660 155T850 160" class="wr-sea-route"/>
+              <g fill="#d5d0b7" opacity=".45"><path d="M260 130l22-36 22 36-22-8zM300 140l18-30 18 30-18-7zM730 370l25-42 25 42-25-10zM775 390l20-34 20 34-20-8z"/><path d="M430 385l22-35 22 35-22-8zM460 395l17-28 17 28-17-6z"/></g>
+              <g fill="#e6e0c8" stroke="#26353a" stroke-width="3"><circle cx="220" cy="210" r="8"/><circle cx="385" cy="180" r="8"/><circle cx="720" cy="220" r="8"/><circle cx="820" cy="340" r="8"/></g>
+              <g fill="#f4e8c6" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="2"><text x="130" y="165">THEATRE A</text><text x="690" y="175">THEATRE B</text><text x="435" y="510" font-size="12">CONCEPTUAL OPERATIONAL MAP • NOT GEOGRAPHICALLY ACCURATE</text></g>
+              <path id="wr-frontline" class="wr-front" d="M500 250Q520 290 555 300T650 280"/>
+              <g fill="none" stroke="#e9dfc1" stroke-width="2" opacity=".65"><circle cx="220" cy="210" r="22"/><circle cx="720" cy="220" r="22"/><path d="M220 180v-18m0 96v-18m-52-30h-18m122 0h-18M720 190v-18m0 96v-18m-52-30h-18m122 0h-18"/></g>
+            </svg>
+            <div class="wr-map-hud"><span class="wr-map-chip">MAP MODE: STRATEGIC</span><span class="wr-map-chip">SCALE: THEATRE OVERVIEW</span></div>
+            <span class="wr-map-label" style="left:16%;top:34%">${esc(a.name.toUpperCase())}</span><span class="wr-map-label" style="right:15%;top:34%">${esc(b.name.toUpperCase())}</span>
+            <div id="wr-counter-a" class="wr-counter" style="left:31%;top:49%">A1<small>LAND</small></div><div id="wr-counter-b" class="wr-counter b" style="left:70%;top:51%">B1<small>LAND</small></div><div id="wr-counter-air" class="wr-counter air" style="left:48%;top:28%">✈</div><div id="wr-counter-navy" class="wr-counter navy" style="left:82%;top:72%">⚓</div>
+            <div class="wr-map-legend"><span><i class="wr-dot a"></i>FAKSI A</span><span><i class="wr-dot b"></i>FAKSI B</span><span><i class="wr-dot s"></i>JALUR SUPLAI</span></div>
+          </div>
+          <div class="p-3 sm:p-4 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="wr-stat"><label>Land capability</label><strong>${Math.round(a.land)} <span class="text-xs text-zinc-500">/ ${Math.round(b.land)}</span></strong></div><div class="wr-stat"><label>Air capability</label><strong>${Math.round(a.air)} <span class="text-xs text-zinc-500">/ ${Math.round(b.air)}</span></strong></div><div class="wr-stat"><label>Naval capability</label><strong>${Math.round(a.sea)} <span class="text-xs text-zinc-500">/ ${Math.round(b.sea)}</span></strong></div><div class="wr-stat"><label>Logistics</label><strong>${Math.round(a.log)} <span class="text-xs text-zinc-500">/ ${Math.round(b.log)}</span></strong></div></div>
+            <div class="wr-briefing"><div class="flex items-center justify-between gap-2"><div><p class="text-[9px] uppercase tracking-widest text-[#e8bd73] font-bold">Current situation</p><p id="wr-stage-title" class="text-sm font-bold text-white mt-1">Krisis politik</p></div><span class="text-[9px] text-zinc-400">STRATEGIC BRIEF</span></div><p id="wr-stage-desc" class="text-xs leading-relaxed text-zinc-300 mt-2">Ketegangan meningkat. Kedua pihak menimbang tujuan politik, diplomasi, dan risiko eskalasi.</p></div>
+            <div class="wr-meter"><i id="wr-progress-fill" style="width:20%"></i></div><div class="grid grid-cols-5 gap-1.5">${WR_STAGES.map((st,i)=>`<button class="wr-stagebtn ${i===0?'active':''}" onclick="wrStop();wrSetStage(${i})"><span class="block text-[9px] opacity-60">PHASE 0${i+1}</span><span class="block mt-1">${st[0]}</span></button>`).join('')}</div>
+            <div class="flex flex-wrap gap-2"><button id="wr-play" class="wr-control primary" onclick="wrPlay()">▶ PLAY</button><button class="wr-control" onclick="wrStep(-1)">← PREVIOUS</button><button class="wr-control" onclick="wrStep(1)">NEXT →</button><button class="wr-control" onclick="wrStop();wrSetStage(0)">↺ RESTART</button><span class="text-[9px] text-zinc-500 self-center ml-auto">AUTO-ADVANCE • 2.3 SEC / PHASE</span></div>
+          </div>
         </div>
         <div class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-5">
           <div class="flex items-center justify-between gap-2 flex-wrap"><p class="text-[10px] font-mono-tech uppercase tracking-widest text-[#e8bd73]">Hasil War Room</p><span class="text-[9px] px-2 py-1 rounded-full border border-[#d9a04a]/30 text-[#e8bd73]">ANALISIS SKENARIO</span></div>
@@ -15526,5 +15580,149 @@
       hydrateAllImages();
     })();
   </script>
+
+<style id="hoi-grand-strategy-style">
+/* Dossier Militer — grand-strategy simulator module */
+#tab-sim .wr-theatre{background:#0b1118!important;border:1px solid #334454!important;border-radius:18px!important;overflow:hidden;box-shadow:0 18px 55px #0008}
+#tab-sim .wr-topline{padding:16px 18px;background:linear-gradient(90deg,#111d29,#172331 55%,#111923);border-bottom:1px solid #344354}
+#tab-sim .wr-map{height:auto!important;min-height:0!important;aspect-ratio:auto!important;position:relative!important;background:#101c27!important;border:0!important;border-radius:0!important;overflow:visible!important}
+#tab-sim .hoi-shell{display:grid;grid-template-columns:minmax(0,1fr) 270px;min-height:490px;background:#14212b}
+#tab-sim .hoi-map-stage{position:relative;min-width:0;min-height:490px;overflow:hidden;background:#263c42}
+#tab-sim .hoi-map-stage svg{display:block;width:100%;height:100%;min-height:490px}
+#tab-sim .hoi-sidebar{background:linear-gradient(180deg,#17232d,#101820);border-left:1px solid #3b4b57;padding:14px;display:flex;flex-direction:column;gap:12px}
+#tab-sim .hoi-kicker{font:700 9px ui-monospace,monospace;letter-spacing:.16em;color:#d5b77a;text-transform:uppercase}
+#tab-sim .hoi-side-title{font-size:17px;line-height:1.2;font-weight:800;color:#f1eee5}
+#tab-sim .hoi-side-copy{font-size:11px;line-height:1.55;color:#aab7bd}
+#tab-sim .hoi-stat{padding:9px 10px;background:#0d151d;border:1px solid #34434d;border-radius:8px}
+#tab-sim .hoi-stat small{display:block;color:#83939d;font:9px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+#tab-sim .hoi-stat strong{display:block;color:#e7e3d8;font-size:17px;margin-top:3px}
+#tab-sim .hoi-province{cursor:pointer;stroke:#d7d0b5;stroke-width:2.2;stroke-opacity:.55;transition:filter .2s,stroke .2s,fill-opacity .2s}
+#tab-sim .hoi-province:hover{stroke:#fff0bd;stroke-width:4;filter:brightness(1.22)}
+#tab-sim .hoi-province.selected{stroke:#ffe6a1;stroke-width:5;stroke-opacity:1;filter:drop-shadow(0 0 7px #ffe6a1aa)}
+#tab-sim .hoi-map-label{font:700 13px ui-monospace,monospace;letter-spacing:.1em;fill:#f1e9d2;paint-order:stroke;stroke:#17252b;stroke-width:4px;stroke-linejoin:round}
+#tab-sim .hoi-small-label{font:10px ui-monospace,monospace;fill:#d7d5c6;paint-order:stroke;stroke:#17252b;stroke-width:3px}
+#tab-sim .hoi-counter rect{fill:#182631;stroke:#e7d8b1;stroke-width:2}
+#tab-sim .hoi-counter text{font:800 12px ui-monospace,monospace;fill:#f5edda;text-anchor:middle}
+#tab-sim .hoi-counter.a rect{stroke:#7fc4e8}
+#tab-sim .hoi-counter.b rect{stroke:#e28e7f}
+#tab-sim .hoi-map-toolbar{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}
+#tab-sim .hoi-chip{padding:5px 8px;border:1px solid #b6c0bd55;background:#101a20d9;color:#d8e0d8;border-radius:4px;font:9px ui-monospace,monospace;letter-spacing:.08em}
+#tab-sim .hoi-map-footer{position:absolute;bottom:12px;left:12px;display:flex;gap:12px;flex-wrap:wrap;padding:7px 9px;background:#101a20df;border:1px solid #b6c0bd44;border-radius:5px;color:#d5d8ce;font:9px ui-monospace,monospace}
+#tab-sim .hoi-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#tab-sim .hoi-dot.a{background:#75b9d8}#tab-sim .hoi-dot.b{background:#d88778}#tab-sim .hoi-dot.s{background:#d5bd7d}
+#tab-sim .hoi-timeline{padding:13px 16px;background:#101922;border-top:1px solid #344451}
+#tab-sim .hoi-timeline-track{height:5px;background:#33424b;border-radius:8px;overflow:hidden;margin:10px 0}
+#tab-sim .hoi-timeline-fill{height:100%;width:0;background:linear-gradient(90deg,#79b9d7,#d4b77b);transition:width .35s}
+#tab-sim .hoi-event-log{max-height:150px;overflow:auto;display:grid;gap:7px}
+#tab-sim .hoi-event{display:grid;grid-template-columns:58px 1fr;gap:9px;padding:8px;background:#0b131b;border:1px solid #283743;border-radius:7px}
+#tab-sim .hoi-event time{font:10px ui-monospace,monospace;color:#d7b879}
+#tab-sim .hoi-event p{font-size:10px;line-height:1.45;color:#bac5c8;margin:0}
+#tab-sim .wr-stat{background:#0e1720!important;border:1px solid #34424d!important}
+#tab-sim .wr-briefing{background:#101b25!important;border:1px solid #394a55!important}
+#tab-sim .wr-stagebtn{background:#101a23!important;border:1px solid #34434e!important;color:#aeb9bc!important;border-radius:6px!important;padding:8px 5px!important}
+#tab-sim .wr-stagebtn.active{background:#344452!important;border-color:#d2b477!important;color:#f6e8c5!important}
+#tab-sim .wr-control{background:#1b2a35!important;border:1px solid #465864!important;color:#e6e1d5!important;border-radius:5px!important}
+#tab-sim .wr-control.primary{background:#c7a96d!important;color:#111820!important;border-color:#e4c88e!important}
+@media(max-width:760px){#tab-sim .hoi-shell{grid-template-columns:1fr}#tab-sim .hoi-map-stage,#tab-sim .hoi-map-stage svg{min-height:390px}#tab-sim .hoi-sidebar{border-left:0;border-top:1px solid #3b4b57;display:grid;grid-template-columns:1fr 1fr}#tab-sim .hoi-sidebar .hoi-side-wide{grid-column:1/-1}}
+</style>
+<script id="hoi-grand-strategy-engine">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const phases=[
+  {day:1,title:"Krisis diplomatik",event:"Ketegangan meningkat. Kabinet menggelar rapat keamanan dan jalur diplomatik masih terbuka.",note:"Tahap politik: keputusan dan tujuan nasional membatasi ruang eskalasi.",pressure:0},
+  {day:4,title:"Kesiapan nasional",event:"Pemerintah meningkatkan kesiapan nasional, koordinasi logistik, perlindungan infrastruktur, dan komunikasi publik.",note:"Kesiapan bukan sekadar jumlah alutsista; pemeliharaan, personel, dan kesinambungan pasokan ikut menentukan.",pressure:1},
+  {day:11,title:"Krisis lintas-domain",event:"Tekanan strategis muncul bersamaan pada domain darat, udara, maritim, ekonomi, dan informasi.",note:"Peta memperlihatkan perubahan tekanan secara ilustratif, bukan rencana gerak pasukan.",pressure:2},
+  {day:26,title:"Uji ketahanan",event:"Ketahanan industri, energi, perdagangan, dan dukungan masyarakat menjadi faktor utama.",note:"Konflik berkepanjangan meningkatkan biaya ekonomi dan politik bagi kedua pihak.",pressure:3},
+  {day:43,title:"Jendela penyelesaian",event:"Kedua pihak menghadapi pilihan: kompromi, gencatan senjata, kebuntuan, atau tujuan politik terbatas.",note:"Keunggulan kapasitas tidak otomatis berarti kemenangan politik atau pendudukan wilayah.",pressure:4}
+ ];
+ const provinces=[
+  {id:"northwest",name:"Northwestern March",owner:"A",terrain:"Dataran tinggi",infra:62,detail:"Koridor pedalaman dengan infrastruktur menengah. Dalam model edukatif, wilayah ini memengaruhi kesinambungan konektivitas."},
+  {id:"north",name:"Northern Highlands",owner:"A",terrain:"Pegunungan",infra:48,detail:"Wilayah pegunungan dengan akses terbatas. Medan dapat memperlambat mobilitas dan menaikkan biaya logistik."},
+  {id:"west",name:"Western Basin",owner:"A",terrain:"Dataran",infra:76,detail:"Dataran dengan konektivitas relatif baik dan pusat permukiman."},
+  {id:"centralwest",name:"Central Province",owner:"A",terrain:"Perbukitan",infra:68,detail:"Wilayah penghubung antarkawasan. Infrastruktur dan tata kelola memengaruhi ketahanan nasional."},
+  {id:"center",name:"Central Frontier",owner:"A/B",terrain:"Koridor campuran",infra:54,detail:"Zona perbatasan konseptual. Statusnya tidak berubah otomatis; perubahan tekanan hanya ilustrasi."},
+  {id:"east",name:"Eastern Province",owner:"B",terrain:"Dataran",infra:72,detail:"Wilayah berpenduduk dengan konektivitas regional."},
+  {id:"northeast",name:"Northeastern Highlands",owner:"B",terrain:"Pegunungan",infra:51,detail:"Pegunungan dan jalur terbatas membentuk tantangan akses serta ketahanan suplai."},
+  {id:"southeast",name:"Southeastern Coast",owner:"B",terrain:"Pesisir",infra:66,detail:"Wilayah pesisir dengan ketergantungan pada pelabuhan, perdagangan, dan infrastruktur pantai."},
+  {id:"south",name:"Southern Plain",owner:"B",terrain:"Dataran",infra:79,detail:"Dataran selatan dengan infrastruktur relatif baik."}
+ ];
+ let selected=provinces[4], day=1, timer=null;
+ const pathData={
+  northwest:"M55 95 L235 70 L270 190 L190 255 L65 225 Z",
+  north:"M235 70 L410 55 L455 160 L360 220 L270 190 Z",
+  west:"M65 225 L190 255 L220 385 L85 420 L35 320 Z",
+  centralwest:"M190 255 L270 190 L360 220 L370 360 L220 385 Z",
+  center:"M360 220 L455 160 L555 210 L545 340 L455 365 L370 360 Z",
+  east:"M455 160 L650 85 L745 170 L675 270 L555 210 Z",
+  northeast:"M650 85 L850 105 L910 220 L745 270 L675 270 L745 170 Z",
+  southeast:"M675 270 L745 270 L910 220 L930 365 L800 420 L690 385 Z",
+  south:"M370 360 L455 365 L545 340 L690 385 L800 420 L680 475 L450 455 L220 385 Z"
+ };
+ function mapSvg(){
+  return `<svg viewBox="0 0 960 540" role="img" aria-label="Peta strategi konseptual dengan sembilan provinsi interaktif" preserveAspectRatio="xMidYMid meet">
+  <defs><pattern id="hoiGrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d4d1b5" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="hoiHills" width="70" height="55" patternUnits="userSpaceOnUse"><path d="M-10 45Q15 5 40 37T90 20" fill="none" stroke="#e0d5b3" stroke-opacity=".18" stroke-width="2"/></pattern></defs>
+  <rect width="960" height="540" fill="#29434b"/><rect width="960" height="540" fill="url(#hoiGrid)"/>
+  <path d="M0 0H960V540H0Z" fill="url(#hoiHills)"/>
+  <g opacity=".55" fill="none" stroke="#8eaa9e" stroke-width="3"><path d="M0 40Q160 90 240 30T460 60T700 20T960 75"/><path d="M0 475Q140 430 260 490T510 460T760 495T960 450"/></g>
+  <g id="hoi-provinces">${provinces.map(p=>`<path id="hoi-prov-${p.id}" class="hoi-province" data-province="${p.id}" d="${pathData[p.id]}" fill="${p.owner==="A"?"#527f91":p.owner==="B"?"#a36b61":"#8a8265"}" fill-opacity=".88" onclick="window.hoiSelectProvince('${p.id}')"/>`).join("")}</g>
+  <g fill="none" stroke="#e3d8b7" stroke-opacity=".58" stroke-width="2"><path d="M55 95L235 70L410 55L650 85L850 105L910 220L930 365L800 420L680 475L450 455L220 385L85 420L35 320Z"/><path d="M270 190L360 220L455 160L555 210L545 340L455 365L370 360L220 385"/><path d="M455 160L455 365"/></g>
+  <g fill="none" stroke="#d6c38b" stroke-width="5" stroke-dasharray="9 8" opacity=".7"><path d="M135 310Q280 280 420 310T710 320T850 350"/></g>
+  <g fill="none" stroke="#d7e2db" stroke-width="2" stroke-dasharray="4 8" opacity=".65"><path d="M105 140Q300 25 485 120T840 150"/><path d="M120 380Q350 470 590 390T880 400"/></g>
+  <g class="hoi-counter a" transform="translate(190 165)"><rect width="44" height="32" rx="4"/><text x="22" y="21">A1</text></g><g class="hoi-counter a" transform="translate(315 300)"><rect width="44" height="32" rx="4"/><text x="22" y="21">A2</text></g>
+  <g class="hoi-counter b" transform="translate(700 205)"><rect width="44" height="32" rx="4"/><text x="22" y="21">B1</text></g><g class="hoi-counter b" transform="translate(770 350)"><rect width="44" height="32" rx="4"/><text x="22" y="21">B2</text></g>
+  <g class="hoi-small-label"><text x="95" y="190">WESTERN THEATER</text><text x="670" y="125">EASTERN THEATER</text><text x="410" y="510">CONCEPTUAL PROVINCE MAP • NOT REAL GEOGRAPHY</text></g>
+  <g class="hoi-map-label"><text x="105" y="115">FACTION A</text><text x="730" y="95">FACTION B</text></g>
+  </svg>`;
+ }
+ function selectProvince(id){
+  selected=provinces.find(p=>p.id===id)||provinces[4];
+  document.querySelectorAll("#hoi-provinces .hoi-province").forEach(x=>x.classList.toggle("selected",x.dataset.province===id));
+  const title=$("hoi-province-name"),owner=$("hoi-province-owner"),terrain=$("hoi-province-terrain"),infra=$("hoi-province-infra"),detail=$("hoi-province-detail");
+  if(title)title.textContent=selected.name;if(owner)owner.textContent=selected.owner==="A/B"?"Frontier":`Faction ${selected.owner}`;if(terrain)terrain.textContent=selected.terrain;if(infra)infra.textContent=selected.infra+"/100";if(detail)detail.textContent=selected.detail;
+ }
+ window.hoiSelectProvince=selectProvince;
+ function updatePhase(n){
+  day=phases[n].day;
+  const d=$("hoi-day");if(d)d.textContent=`DAY ${String(day).padStart(2,"0")}`;
+  const p=$("hoi-phase");if(p)p.textContent=phases[n].title;
+  const ev=$("hoi-current-event");if(ev)ev.textContent=phases[n].event;
+  const note=$("hoi-current-note");if(note)note.textContent=phases[n].note;
+  const fill=$("hoi-time-fill");if(fill)fill.style.width=((n+1)*20)+"%";
+  const marker=$("hoi-date-label");if(marker)marker.textContent=`SIMULATION DAY ${day} / 43`;
+  const front=$("hoi-frontline-glow");if(front)front.style.opacity=String(.15+n*.13);
+  const counters=document.querySelectorAll("#hoi-provinces .hoi-province");
+  counters.forEach((p,i)=>p.style.fillOpacity=String(.82+((n+i)%3)*.06));
+  const log=$("hoi-event-log");
+  if(log){log.innerHTML=phases.slice(0,n+1).map(x=>`<div class="hoi-event"><time>DAY ${String(x.day).padStart(2,"0")}</time><p><b style="color:#e6d3a8">${x.title}</b><br>${x.event}</p></div>`).join("");}
+ }
+ function install(){
+  const oldMap=$("wr-map");if(!oldMap||oldMap.dataset.hoiInstalled)return;
+  oldMap.dataset.hoiInstalled="1";
+  oldMap.className="wr-map";
+  oldMap.innerHTML=`<div class="hoi-shell"><div class="hoi-map-stage">${mapSvg()}<div class="hoi-map-toolbar"><span class="hoi-chip">STRATEGIC MAP / PROVINCE VIEW</span><span class="hoi-chip" id="hoi-day">DAY 01</span><span class="hoi-chip">PAUSED / EDUCATIONAL MODEL</span></div><div class="hoi-map-footer"><span><i class="hoi-dot a"></i>FACTION A</span><span><i class="hoi-dot b"></i>FACTION B</span><span><i class="hoi-dot s"></i>SUPPLY CORRIDOR</span></div></div><aside class="hoi-sidebar"><div class="hoi-side-wide"><p class="hoi-kicker">Province intelligence</p><h3 id="hoi-province-name" class="hoi-side-title mt-2">Central Frontier</h3><p id="hoi-province-detail" class="hoi-side-copy mt-2">Select a province on the map.</p></div><div class="hoi-stat"><small>Control status</small><strong id="hoi-province-owner">Frontier</strong></div><div class="hoi-stat"><small>Terrain</small><strong id="hoi-province-terrain">Mixed</strong></div><div class="hoi-stat"><small>Infrastructure index</small><strong id="hoi-province-infra">54/100</strong></div><div class="hoi-side-wide border-t border-slate-600/50 pt-3"><p class="hoi-kicker">Current strategic event</p><p id="hoi-current-event" class="hoi-side-copy mt-2">${phases[0].event}</p><p id="hoi-current-note" class="hoi-side-copy mt-2 text-amber-100/80">${phases[0].note}</p></div><div class="hoi-side-wide"><p class="hoi-kicker">Event log</p><div id="hoi-event-log" class="hoi-event-log mt-2"></div></div></aside></div><div class="hoi-timeline"><div class="flex justify-between items-center gap-2"><span class="hoi-kicker">National timeline</span><span id="hoi-date-label" class="text-[9px] font-mono text-amber-100">SIMULATION DAY 01 / 43</span></div><div class="hoi-timeline-track"><div id="hoi-time-fill" class="hoi-timeline-fill"></div></div><div class="flex justify-between text-[9px] font-mono text-slate-400"><span>CRISIS</span><span>READINESS</span><span>PRESSURE</span><span>ENDURANCE</span><span>SETTLEMENT</span></div></div>`;
+  selectProvince("center");updatePhase(0);
+  const stageFn=window.wrSetStage;
+  window.wrSetStage=function(n){stageFn(n);updatePhase(Math.max(0,Math.min(4,Number(n)||0)));};
+  const stageBtns=document.querySelectorAll("#tab-sim .wr-stagebtn");
+  stageBtns.forEach((b,i)=>{b.title=phases[i].event;});
+  const top=$("wr-stage-title");if(top)top.textContent=phases[0].title;
+  const desc=$("wr-stage-desc");if(desc)desc.textContent=phases[0].note;
+  const title=$("tab-sim").querySelector("h2");if(title)title.textContent="♟ Grand Strategy Theater";
+  const intro=$("tab-sim").querySelector("h2")?.parentElement?.querySelector("p");if(intro)intro.textContent="Simulasi strategi tingkat nasional dengan peta provinsi konseptual, fase waktu, intelijen wilayah, dan laporan hasil. Terinspirasi grand-strategy games; bukan pemodelan operasi nyata.";
+ }
+ const originalRun=window.runSimulation;
+ if(typeof originalRun==="function"){
+  window.runSimulation=function(){originalRun();install();};
+ }
+ document.addEventListener("click",e=>{
+  const btn=e.target.closest?.('button[onclick*="runSimulation"]');
+  if(btn)setTimeout(install,0);
+ });
+ // If the simulator is opened and the result already exists, install the redesigned theater.
+ const observer=new MutationObserver(()=>{if($("sim-result")&&!$("sim-result").classList.contains("hidden")&&$("wr-map"))install();});
+ const root=$("sim-result");if(root)observer.observe(root,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
