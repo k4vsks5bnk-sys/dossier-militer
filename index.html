@@ -99,6 +99,13 @@
 .wr-briefing{background:linear-gradient(180deg,#202d36,#17232c);border:1px solid #3e4c55;border-radius:6px;padding:11px}.wr-stat{background:#17232b;border:1px solid #3a4851;border-radius:5px;padding:9px}.wr-stat label{display:block;color:#9eafb8;font:700 8px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.wr-stat strong{display:block;color:#f0e6ce;font:800 17px ui-monospace,monospace;margin-top:4px}
 .wr-map[data-stage="0"] .wr-counter{filter:saturate(.65)}.wr-map[data-stage="1"] .wr-counter{transform:translate(-50%,-50%) scale(1.08)}.wr-map[data-stage="2"] .wr-counter{filter:drop-shadow(0 0 7px #f3d27c)}.wr-map[data-stage="3"] .wr-supply{opacity:.25}.wr-map[data-stage="4"] .wr-counter{filter:grayscale(.35)}
 @media(max-width:640px){.wr-map{min-height:300px}.wr-map-chip{font-size:8px;padding:5px 6px}.wr-map-legend{font-size:8px;gap:7px}.wr-stagebtn{font-size:9px;padding:8px 5px}.wr-counter{min-width:36px;height:27px}}
+
+#tab-sim .hoi-unit{width:46px;height:38px;border:1px solid #dce4e8;border-radius:5px;background:linear-gradient(145deg,#182632f5,#09121bf5);display:flex;align-items:center;justify-content:center;gap:4px;font:700 17px system-ui;box-shadow:0 4px 14px #000b;white-space:nowrap}
+#tab-sim .hoi-unit span{font-size:18px;line-height:1}
+#tab-sim .hoi-unit small{font:700 8px ui-monospace,monospace;color:#e4e8e9}
+#tab-sim .hoi-settlement{width:54px;height:42px;border:1px solid #d8c28d;background:#302819f2;color:#f4d58f;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 14px #000a}
+#tab-sim .hoi-settlement small{font:700 7px ui-monospace,monospace}
+
 </style>
 
 <style id="dossier-search-picker-style">
@@ -15692,7 +15699,7 @@
   const b=L.marker(pB,{icon:makeCounter('B','b')}).bindTooltip(nameB,{direction:'top',offset:[0,-17]}).addTo(map);
   markers.push(a,b);
   circles.push(L.circle(pA,{radius:450000,color:'#69b5d5',weight:1.5,fillColor:'#69b5d5',fillOpacity:.10,dashArray:'5 6'}).addTo(map),L.circle(pB,{radius:450000,color:'#d17e70',weight:1.5,fillColor:'#d17e70',fillOpacity:.10,dashArray:'5 6'}).addTo(map));
-  const bounds=L.latLngBounds([pA,pB]).pad(.75);map.fitBounds(bounds,{maxZoom:4});
+  const bounds=L.latLngBounds([pA,pB]).pad(.48);map.fitBounds(bounds,{maxZoom:4});
   setTimeout(()=>map&&map.invalidateSize(),180);
  }
  let liveLayers=[],liveMarkers=[],liveRoute=null;
@@ -15703,50 +15710,72 @@
  function drawScenarioUnits(stage){
   if(!map)return;clearLiveLayers();
   const idA=$('sim-country-a')?.value||'us',idB=$('sim-country-b')?.value||'id';
-  const a=getCountryPoint(idA),b=getCountryPoint(idB),mid=lerpPoint(a,b,.5);
-  const sideA='a',sideB='b';
-  const path=[a,lerpPoint(a,b,.28),mid,lerpPoint(a,b,.72),b];
+  const a=getCountryPoint(idA),b=getCountryPoint(idB);
+  // Strategic counters stay around each country's broad home region. They are
+  // schematic readiness markers, not real unit locations or operational routes.
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const sidePoints=(p,side)=>{
+    const sign=side==='a'?1:-1;
+    const lat=clamp(p[0],-55,65),lng=p[1];
+    return {
+      base:[clamp(lat+sign*1.8,-70,75),lng-sign*2.2],
+      air:[clamp(lat+sign*4.2,-70,78),lng+sign*3.4],
+      sea:[clamp(lat-sign*2.4,-70,72),lng+sign*6.2],
+      support:[clamp(lat-sign*3.5,-70,72),lng-sign*5.0],
+      reserve:[clamp(lat+sign*6.2,-70,78),lng-sign*1.2]
+    };
+  };
+  const A=sidePoints(a,'a'),B=sidePoints(b,'b');
+  const sideColor={a:'#69b5d5',b:'#d17e70'};
+  const addZone=(p,side,radius,label)=>{
+    const c=L.circle(p,{radius,color:sideColor[side],weight:1.5,opacity:.8,fillColor:sideColor[side],fillOpacity:.07,dashArray:'5 7'}).addTo(map);
+    liveLayers.push(c); c.bindTooltip(label);
+  };
+  const addCounter=(p,symbol,side,label,code)=>{
+    const html=`<div class="hoi-unit ${side}" title="${label}"><span>${symbol}</span><small>${code}</small></div>`;
+    const icon=L.divIcon({className:'',html,iconSize:[46,38],iconAnchor:[23,19]});
+    const marker=L.marker(p,{icon,zIndexOffset:900}).bindTooltip(label,{direction:'top',className:'hoi-unit-tip'}).addTo(map);
+    liveLayers.push(marker);liveMarkers.push(marker);return marker;
+  };
+  // National readiness zones remain visible from the opening phase.
+  addZone(a,'a',stage>=3?900000:520000,'Area kesiapan strategis Faksi A');
+  addZone(b,'b',stage>=3?900000:520000,'Area kesiapan strategis Faksi B');
+  addCounter(A.base,'▥','a','Formasi darat — kesiapan nasional','A');
+  addCounter(B.base,'▥','b','Formasi darat — kesiapan nasional','B');
   if(stage>=1){
-   liveRoute=L.polyline(path,{color:'#d6b36d',weight:3,opacity:.85,dashArray:'7 9',className:'hoi-supply-line'}).addTo(map);liveLayers.push(liveRoute);
-   addUnit(lerpPoint(a,b,.12),'▰',sideA,'Logistics / support marker A');
-   addUnit(lerpPoint(a,b,.88),'▰',sideB,'Logistics / support marker B');
+    addCounter(A.support,'▰','a','Dukungan dan logistik — indikator konseptual','LOG');
+    addCounter(B.support,'▰','b','Dukungan dan logistik — indikator konseptual','LOG');
   }
   if(stage>=2){
-   const airLine=L.polyline([lerpPoint(a,b,.18),lerpPoint(a,b,.43),lerpPoint(a,b,.56)],{color:'#72c7e8',weight:2,opacity:.9,dashArray:'3 8',className:'hoi-supply-line'}).addTo(map);liveLayers.push(airLine);
-   const airProgress=[.29,.36,.42,.45,.47][stage];
-   addUnit(lerpPoint(a,b,airProgress),'✈',sideA,'Air activity indicator A');
-   addUnit(lerpPoint(a,b,1-airProgress),'✈',sideB,'Air activity indicator B');
-   addUnit(lerpPoint(a,b,.47),'◎',sideA,'Air surveillance indicator');
+    addCounter(A.air,'✈','a','Aktivitas udara — indikator regional','AIR');
+    addCounter(B.air,'✈','b','Aktivitas udara — indikator regional','AIR');
+    // Air activity is represented as broad national posture, not flight paths.
+    addZone(A.air,'a',360000,'Postur aktivitas udara A');
+    addZone(B.air,'b',360000,'Postur aktivitas udara B');
   }
   if(stage>=3){
-   addUnit(lerpPoint(a,b,.24),'⚓',sideA,'Naval presence indicator A');
-   addUnit(lerpPoint(a,b,.76),'⚓',sideB,'Naval presence indicator B');
-   const groundProgress=stage>=4?.47:.40;
-   addUnit(lerpPoint(a,b,groundProgress),'▥',sideA,'Ground formation indicator A');
-   addUnit(lerpPoint(a,b,1-groundProgress),'▥',sideB,'Ground formation indicator B');
-   L.circle(mid,{radius:Math.max(250000,Math.min(850000,map.getBounds().getNorthEast().distanceTo(map.getBounds().getSouthWest())*.025)),color:'#e2bd78',weight:1,dashArray:'4 6',fillOpacity:.035}).addTo(map);
+    addCounter(A.sea,'⚓','a','Kehadiran maritim — indikator regional','NAV');
+    addCounter(B.sea,'⚓','b','Kehadiran maritim — indikator regional','NAV');
+    const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const context=L.circle(mid,{radius:Math.max(350000,Math.min(1500000,map.getBounds().getNorthEast().distanceTo(map.getBounds().getSouthWest())*.035)),color:'#d6b36d',weight:1.5,dashArray:'3 9',fillColor:'#d6b36d',fillOpacity:.025}).addTo(map);
+    liveLayers.push(context);
   }
   if(stage>=4){
-   addUnit(lerpPoint(a,b,.5),'✚',sideB,'Ceasefire / negotiation marker');
+    const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const settlement=L.marker(mid,{icon:L.divIcon({className:'',html:'<div class="hoi-settlement">✚<small>PEACE</small></div>',iconSize:[54,42],iconAnchor:[27,21]})}).bindTooltip('Jendela negosiasi / de-eskalasi').addTo(map);
+    liveLayers.push(settlement);
   }
   const count=liveMarkers.length;
   if($('hoi-unit-count'))$('hoi-unit-count').textContent=String(count);
-  const states=[
-   ['Standby · forces not deployed','National readiness only'],
-   ['Support & logistics visible','Supply network / sustainment'],
-   ['Air activity indicators active','Air surveillance and air activity'],
-   ['Land + air + naval presence','Multi-domain pressure, schematic'],
-   ['De-escalation / settlement','Ceasefire and negotiation phase']
-  ];
-  const air=['No active sorties','Readiness posture','Air activity indicators shown','Air activity continues','Air activity winds down'];
-  const sea=['Fleet at readiness','Maritime readiness','Maritime monitoring','Naval presence indicators shown','Maritime de-escalation'];
-  const land=['Standby · unit counters inactive','Support units visible','Ground forces on readiness','Ground formation counters shown','Ground activity winds down'];
+  const land=['Formasi darat dalam kesiapan','Dukungan nasional diaktifkan','Postur darat dipertahankan','Kesiapan lintas-domain','Aktivitas diturunkan bertahap'];
+  const air=['Pangkalan dalam kesiapan','Peringatan dan pemantauan','Aktivitas udara regional ditampilkan','Postur udara dipertahankan','Aktivitas udara diturunkan'];
+  const sea=['Armada dalam kesiapan','Kesiapan maritim','Pemantauan maritim','Kehadiran maritim regional','De-eskalasi maritim'];
   if($('hoi-land-state'))$('hoi-land-state').textContent=land[stage];
-  if($('hoi-land-detail'))$('hoi-land-detail').textContent=states[stage][1];
+  if($('hoi-land-detail'))$('hoi-land-detail').textContent='Counter formasi bersifat ilustratif; tidak menunjukkan lokasi unit nyata.';
   if($('hoi-air-state'))$('hoi-air-state').textContent=air[stage];
-  if($('hoi-air-detail'))$('hoi-air-detail').textContent=stage>=2?'✈ Aircraft counters represent broad activity, not flight paths.':'Air indicators activate as the scenario develops.';
+  if($('hoi-air-detail'))$('hoi-air-detail').textContent='Simbol pesawat menunjukkan postur udara nasional, bukan lintasan penerbangan.';
   if($('hoi-sea-state'))$('hoi-sea-state').textContent=sea[stage];
-  if($('hoi-sea-detail'))$('hoi-sea-detail').textContent=stage>=3?'⚓ Naval counters show regional presence, not attack routes.':'Maritime indicators activate as the scenario develops.';
+  if($('hoi-sea-detail'))$('hoi-sea-detail').textContent='Simbol kapal menunjukkan konteks maritim regional, bukan rute serangan.';
   if($('hoi-live-phase'))$('hoi-live-phase').textContent=['CRISIS','READINESS','AIR / MULTI-DOMAIN','ENDURANCE','SETTLEMENT'][stage];
  }
  function render(){
