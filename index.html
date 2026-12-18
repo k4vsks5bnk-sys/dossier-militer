@@ -4157,6 +4157,7 @@
         ["4. Daya tahan ekonomi dan logistik", "Konflik yang berlarut menguji industri, pasokan energi, jalur perdagangan, dukungan masyarakat, dan kemampuan mengganti kerugian material."],
         ["5. Hasil strategis dan akhir konflik", "Akhir konflik dapat berupa kemenangan terbatas, gencatan senjata, kebuntuan, atau kesepakatan. Keunggulan militer tidak otomatis menghasilkan tujuan politik." ]
       ];
+      if(simAnimTimer){clearInterval(simAnimTimer);simAnimTimer=null;} simAnimIndex=0;
       out.innerHTML = `
         <div class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-5">
           <div class="flex items-center justify-between gap-2 flex-wrap"><p class="text-[10px] font-mono-tech uppercase tracking-widest text-[#e8bd73]">Hasil War Room</p><span class="text-[9px] px-2 py-1 rounded-full border border-[#d9a04a]/30 text-[#e8bd73]">ANALISIS SKENARIO</span></div>
@@ -4167,10 +4168,53 @@
           <div class="rounded-xl p-3 bg-zinc-950/60 border border-white/10 space-y-1"><p class="text-[9px] uppercase text-zinc-500">Tingkat keyakinan</p><p class="text-xs text-zinc-200">${esc(confidence)}</p><p class="text-[10px] text-zinc-500 mt-2">${esc(scenarioCaveat)}</p></div>
           <div class="rounded-xl p-4 bg-zinc-950/60 border border-white/10 space-y-3"><p class="text-[10px] font-mono-tech uppercase text-[#e8bd73] font-bold">Alur konflik tingkat strategis</p>${phases.map(([t,d])=>`<div class="border-l-2 border-[#d9a04a]/50 pl-3"><p class="text-xs font-bold text-white">${t}</p><p class="text-xs text-zinc-400 mt-1 leading-relaxed">${d}</p></div>`).join("")}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/20 text-xs"><p class="font-bold text-emerald-300">Kekuatan ${esc(winnerProfile.name)}</p><p class="text-zinc-300 mt-1">${esc(winnerProfile.strength)}</p></div><div class="rounded-xl p-3 bg-amber-500/5 border border-amber-500/20 text-xs"><p class="font-bold text-amber-300">Keterbatasan yang perlu diperhatikan</p><p class="text-zinc-300 mt-1">${esc(winnerProfile.weakness)} ${esc(loserProfile.weakness)}</p></div></div>
+          <section class="rounded-xl p-4 bg-gradient-to-br from-[#111923] to-[#0b1016] border border-white/10 space-y-3" aria-label="Visualisasi simulasi strategis">
+            <div class="flex items-center justify-between gap-2 flex-wrap"><div><p class="text-[10px] uppercase tracking-widest text-[#e8bd73] font-bold">Visualisasi skenario</p><p class="text-[10px] text-zinc-500 mt-1">Animasi konseptual dinamika konflik, bukan peta operasi atau prediksi pergerakan pasukan.</p></div><span id="sim-phase-count" class="text-[10px] text-zinc-400">Tahap 1 / 5</span></div>
+            <div class="relative overflow-hidden rounded-xl border border-white/10 bg-[#080d13] p-3 sm:p-4">
+              <div class="flex justify-between text-[10px] font-bold"><span class="text-sky-300">🔵 ${esc(a.name)}</span><span class="text-rose-300">${esc(b.name)} 🔴</span></div>
+              <div class="relative h-24 sm:h-28 mt-3 rounded-lg bg-gradient-to-r from-sky-950/60 via-amber-950/30 to-rose-950/60 border border-white/5 overflow-hidden">
+                <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-amber-300/30"></div><div class="absolute left-1/2 -translate-x-1/2 top-2 text-[8px] uppercase tracking-widest text-amber-200/70">Zona kompetisi</div>
+                <div class="absolute left-[9%] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-sky-400/20 border border-sky-300 flex items-center justify-center text-sm">◉</div>
+                <div class="absolute right-[9%] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-rose-400/20 border border-rose-300 flex items-center justify-center text-sm">◉</div>
+                <div id="sim-flow-a" class="absolute left-[18%] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-sky-300 shadow-[0_0_16px_#38bdf8] transition-all duration-700"></div>
+                <div id="sim-flow-b" class="absolute right-[18%] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-rose-300 shadow-[0_0_16px_#fb7185] transition-all duration-700"></div>
+                <div class="absolute bottom-2 left-3 right-3 flex justify-between text-[8px] text-zinc-500"><span>Kapasitas & dukungan</span><span>Ketahanan & respons</span></div>
+              </div>
+              <div class="grid grid-cols-5 gap-1 mt-3" id="sim-phase-track"><div class="h-1.5 rounded-full bg-amber-400"></div><div class="h-1.5 rounded-full bg-white/10"></div><div class="h-1.5 rounded-full bg-white/10"></div><div class="h-1.5 rounded-full bg-white/10"></div><div class="h-1.5 rounded-full bg-white/10"></div></div>
+              <p id="sim-phase-title" class="text-xs font-bold text-white mt-3">1. Krisis dan keputusan politik</p><p id="sim-phase-desc" class="text-[11px] text-zinc-400 leading-relaxed">Kedua pemerintah menilai tujuan, risiko, dukungan, dan jalur diplomatik.</p>
+            </div>
+            <div class="flex flex-wrap gap-2"><button onclick="toggleSimAnimation()" id="sim-play-btn" class="flex-1 min-w-[120px] rounded-lg px-3 py-2 bg-[#d9a04a] text-zinc-950 text-xs font-bold">▶ Putar animasi</button><button onclick="stepSimAnimation(-1)" class="rounded-lg px-3 py-2 bg-white/5 border border-white/10 text-xs text-zinc-200">← Sebelumnya</button><button onclick="stepSimAnimation(1)" class="rounded-lg px-3 py-2 bg-white/5 border border-white/10 text-xs text-zinc-200">Berikutnya →</button></div>
+          </section>
           <p class="text-[10px] text-zinc-500 border-t border-white/10 pt-3">Penting: angka domain dan indeks merupakan rating editorial yang sudah tertanam di database, bukan statistik resmi yang dapat diperbandingkan langsung atau probabilitas kemenangan. Simulator ini untuk eksplorasi edukatif tingkat strategis; tidak memodelkan operasi nyata, senjata nuklir, aliansi yang berubah, atau respons internasional secara kuantitatif.</p>
         </div>`;
+      paintSimPhase();
     };
 
+    // Visualisasi konseptual bertahap; tidak memodelkan taktik atau pergerakan unit nyata.
+    let simAnimIndex = 0, simAnimTimer = null;
+    const SIM_PHASES = [
+      ["1. Krisis dan keputusan politik", "Kedua pemerintah menilai tujuan, risiko eskalasi, dukungan domestik, posisi mitra, dan peluang diplomasi."],
+      ["2. Mobilisasi dan kesiapan", "Kesiapan personel, perawatan, stok, transportasi, dan perlindungan infrastruktur mulai memengaruhi daya tahan."],
+      ["3. Kontestasi multi-domain", "Darat, udara, laut, informasi, dan komando saling memengaruhi; keunggulan satu domain tidak berdiri sendiri."],
+      ["4. Daya tahan dan tekanan", "Ekonomi, industri, energi, jalur perdagangan, dukungan publik, dan kemampuan pemulihan menjadi faktor penting."],
+      ["5. Hasil strategis", "Konflik dapat berakhir dengan tujuan terbatas, kebuntuan, gencatan senjata, atau kesepakatan politik." ]
+    ];
+    function paintSimPhase(){
+      const i=simAnimIndex, title=document.getElementById('sim-phase-title'), desc=document.getElementById('sim-phase-desc'), count=document.getElementById('sim-phase-count'), track=document.getElementById('sim-phase-track');
+      if(!title||!desc||!track)return;
+      title.textContent=SIM_PHASES[i][0];desc.textContent=SIM_PHASES[i][1];if(count)count.textContent=`Tahap ${i+1} / ${SIM_PHASES.length}`;
+      [...track.children].forEach((el,n)=>{el.style.background=n<=i?'#d9a04a':'rgba(255,255,255,.10)';el.style.boxShadow=n===i?'0 0 10px rgba(217,160,74,.45)':'none';});
+      const fa=document.getElementById('sim-flow-a'),fb=document.getElementById('sim-flow-b');
+      if(fa)fa.style.left=['18%','27%','38%','30%','42%'][i];
+      if(fb)fb.style.right=['18%','27%','38%','30%','42%'][i];
+      const btn=document.getElementById('sim-play-btn');if(btn)btn.textContent=simAnimTimer?'Ⅱ Jeda animasi':(i===SIM_PHASES.length-1?'↻ Putar ulang':'▶ Putar animasi');
+    }
+    window.stepSimAnimation=(delta)=>{if(simAnimTimer){clearInterval(simAnimTimer);simAnimTimer=null;}simAnimIndex=(simAnimIndex+delta+SIM_PHASES.length)%SIM_PHASES.length;paintSimPhase();};
+    window.toggleSimAnimation=()=>{
+      if(simAnimTimer){clearInterval(simAnimTimer);simAnimTimer=null;paintSimPhase();return;}
+      if(simAnimIndex===SIM_PHASES.length-1)simAnimIndex=0;
+      paintSimPhase();simAnimTimer=setInterval(()=>{if(simAnimIndex<SIM_PHASES.length-1){simAnimIndex++;paintSimPhase();}else{clearInterval(simAnimTimer);simAnimTimer=null;paintSimPhase();}},1900);paintSimPhase();
+    };
 
     // === DOSSIER EXTENSION: EDITORIAL DATABASE (17 DEC 2026) ===
     const ADDON_IMAGE_PENDING = new Set();
