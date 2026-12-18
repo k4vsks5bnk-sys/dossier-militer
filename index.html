@@ -150,6 +150,17 @@
         </div>
       </div>
       <div id="dashboard-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <section class="rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-bold text-white">Komposisi ensiklopedia alutsista</h3><p class="text-[10px] text-zinc-500">Dihitung langsung dari database yang tersedia</p></div><span id="dash-equipment-total" class="text-lg font-bold text-[#e8bd73]">—</span></div>
+          <div id="dash-equipment-chart" class="space-y-2"></div>
+        </section>
+        <section class="rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-bold text-white">Cakupan arsip sejarah</h3><p class="text-[10px] text-zinc-500">Distribusi menurut kategori periode pada arsip</p></div><span id="dash-history-total" class="text-lg font-bold text-[#e8bd73]">—</span></div>
+          <div id="dash-history-chart" class="space-y-2"></div>
+        </section>
+      </div>
+      <div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-bold text-white">Jelajah cepat database</h3><span class="text-[9px] text-zinc-500">PILIH KATEGORI UNTUK MEMBUKA ISINYA</span></div><div id="dashboard-shortcuts" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div></div>
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
         <div class="lg:col-span-3 rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
           <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white">Jelajahi berdasarkan periode</h3><span class="text-[9px] text-zinc-500">PILIH PERIODE</span></div>
@@ -306,12 +317,15 @@
       </div>
       <input id="timeline-search" oninput="renderTimeline(window.currentTimelineEra || 'all')" placeholder="Cari tahun, peristiwa, atau kata kunci..." class="w-full bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-500">
       <div id="timeline-container" class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-3"></div>
+      <div id="timeline-detail" class="rounded-2xl p-4 bg-[#12171d] border border-[#d9a04a]/25"><p class="text-[9px] tracking-widest text-[#e8bd73]">DETAIL KRONOLOGI</p><h3 class="text-sm font-bold text-white mt-1">Pilih peristiwa pada daftar</h3><p class="text-[11px] text-zinc-400 mt-1">Panel ini menampilkan uraian peristiwa yang dipilih dari kronologi.</p></div>
     </section>
 
     <!-- ================= PETA SEJARAH ================= -->
     <section id="tab-historymap" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10"><h2 class="text-base sm:text-lg font-bold text-white">🌍 Peta Sejarah Militer Interaktif</h2><p class="text-[11px] text-zinc-400 mt-1">Lokasi peristiwa besar yang ditandai sebagai kawasan atau kota referensi. Marker bukan garis depan, posisi unit, atau batas wilayah historis.</p></div>
-      <div class="rounded-2xl p-3 bg-[#12171d] border border-white/10 space-y-2"><div class="flex flex-wrap gap-2"><button class="history-map-filter active" onclick="filterHistoryMap('all',this)">Semua era</button><button class="history-map-filter" onclick="filterHistoryMap('WWII',this)">WWII</button><button class="history-map-filter" onclick="filterHistoryMap('Perang Dingin',this)">Perang Dingin</button><button class="history-map-filter" onclick="filterHistoryMap('Modern',this)">Modern</button></div><div id="history-map" class="w-full h-[360px] sm:h-[470px] rounded-xl overflow-hidden border border-white/10 bg-zinc-950"><div class="h-full flex items-center justify-center text-xs text-zinc-500">Memuat peta sejarah...</div></div><p class="text-[9px] text-zinc-500">Peta dasar © OpenStreetMap contributors / CARTO. Titik lokasi merupakan penanda geografis umum untuk konteks pendidikan.</p></div>
+      <div class="rounded-2xl p-3 bg-[#12171d] border border-white/10 space-y-2"><div class="flex flex-wrap gap-2"><button class="history-map-filter active" onclick="filterHistoryMap('all',this)">Semua era</button><button class="history-map-filter" onclick="filterHistoryMap('WWII',this)">WWII</button><button class="history-map-filter" onclick="filterHistoryMap('Perang Dingin',this)">Perang Dingin</button><button class="history-map-filter" onclick="filterHistoryMap('Modern',this)">Modern</button></div><input id="history-map-search" oninput="renderHistoryMapPoints(window.currentHistoryMapEra||'all')" placeholder="Cari lokasi atau peristiwa..." class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500"><div id="history-map" class="w-full h-[360px] sm:h-[470px] rounded-xl overflow-hidden border border-white/10 bg-zinc-950"><div class="h-full flex items-center justify-center text-xs text-zinc-500">Memuat peta sejarah...</div></div><p class="text-[9px] text-zinc-500">Peta dasar © OpenStreetMap contributors / CARTO. Titik lokasi merupakan penanda geografis umum untuk konteks pendidikan.</p></div>
+      <div id="history-map-detail" class="rounded-2xl p-4 bg-[#12171d] border border-[#d9a04a]/25 space-y-1"><p class="text-[9px] tracking-widest text-[#e8bd73]">PANEL PERISTIWA</p><h3 class="text-sm font-bold text-white">Pilih penanda pada peta</h3><p class="text-[11px] text-zinc-400">Klik marker atau kartu lokasi untuk melihat konteks peristiwa dan memusatkan peta.</p></div>
+      <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white">Indeks lokasi & peristiwa</h3><span id="history-map-count" class="text-[10px] text-zinc-500"></span></div>
       <div id="history-map-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </section>
 
@@ -3168,7 +3182,7 @@
         const dotCls = t.era === "Modern" ? "bg-emerald-400" : t.era === "Perang Dingin" ? "bg-sky-400" : "bg-amber-400";
         const badgeCls = t.era === "Modern" ? "text-emerald-300" : t.era === "Perang Dingin" ? "text-sky-300" : "text-amber-300";
         return `
-          <div class="flex gap-3 items-start border-l-2 border-white/10 pl-3.5 relative py-1">
+          <button type="button" onclick="showTimelineDetail(${TIMELINE_DATA.indexOf(t)})" class="w-full text-left flex gap-3 items-start border-l-2 border-white/10 pl-3.5 relative py-2 hover:bg-white/[.03] rounded-r-lg transition">
             <span class="w-2.5 h-2.5 rounded-full ${dotCls} absolute -left-[6px] top-2"></span>
             <div class="space-y-0.5 flex-1">
               <div class="flex items-center gap-2 text-[10px] font-mono-tech">
@@ -3178,9 +3192,10 @@
               <h4 class="text-sm font-bold text-white">${esc(t.title)}</h4>
               <p class="text-xs text-zinc-300 leading-relaxed">${esc(t.desc)}</p>
             </div>
-          </div>`;
+          </button>`;
       }).join("");
     };
+    window.showTimelineDetail=(idx)=>{const t=TIMELINE_DATA[idx];const el=document.getElementById('timeline-detail');if(!t||!el)return;el.innerHTML=`<p class="text-[9px] tracking-widest text-[#e8bd73]">${esc(t.era)} • ${esc(t.year)}</p><h3 class="text-base font-bold text-white mt-1">${esc(t.title)}</h3><p class="text-xs text-zinc-300 leading-relaxed mt-2">${esc(t.desc)}</p><p class="text-[10px] text-zinc-500 mt-2">Catatan: uraian mengikuti ringkasan kronologi dalam database. Untuk analisis lebih dalam, buka arsip sejarah atau cerita operasi terkait.</p><button onclick="switchTab('history')" class="mt-2 text-[10px] text-sky-300 underline">Buka arsip sejarah →</button>`;};
 
     // === RENDER GLOSSARY ===
     window.renderGlossary = () => {
@@ -9500,6 +9515,235 @@
       ]
     ],
     "notes": ""
+  },
+  {
+    "id": "eq-b2-spirit",
+    "name": "B-2 Spirit",
+    "category": "Pesawat bomber strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Northrop Grumman",
+    "introduced": "IOC April 1997",
+    "role": "Bomber berat strategis berteknologi low-observable untuk misi serang konvensional maupun nuklir.",
+    "history": "B-2 dikembangkan untuk menembus pertahanan udara berlapis dengan menggabungkan rancangan sayap terbang, karakteristik low-observable, jangkauan antarbenua, dan muatan internal. Pesawat ini menjadi bagian penting dari kemampuan serang jarak jauh Amerika Serikat. Jumlah armada operasional kecil dan biaya pemeliharaan tinggi menjadi pertimbangan utama dalam penggunaannya.",
+    "specs": [
+      "Mesin: 4 × General Electric F118-GE-100",
+      "Kru: 2 pilot",
+      "Bentang sayap: sekitar 52,1 m",
+      "Muatan maksimum: sekitar 27.216 kg",
+      "Kecepatan: subsonik tinggi; jangkauan antarbenua"
+    ],
+    "operators": "Amerika Serikat (US Air Force)",
+    "wiki": "Northrop_Grumman_B-2_Spirit",
+    "sources": [
+      [
+        "USAF B-2 Spirit Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104482/b-2-spirit/"
+      ],
+      [
+        "USAF Aircraft Fact Sheets",
+        "https://www.af.mil/About-Us/Fact-Sheets/Aircraft-Factsheets/"
+      ]
+    ],
+    "notes": "Angka muatan dan karakteristik berasal dari lembar fakta USAF. Detail taktis, kesiapan armada, dan konfigurasi misi tidak seluruhnya terbuka."
+  },
+  {
+    "id": "eq-b21-raider",
+    "name": "B-21 Raider",
+    "category": "Pesawat bomber strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Northrop Grumman",
+    "introduced": "Program pengembangan dan uji terbang; status operasional perlu mengikuti pembaruan resmi USAF",
+    "role": "Bomber penetrasi generasi baru berkarakteristik low-observable, dirancang untuk membawa persenjataan konvensional dan nuklir.",
+    "history": "B-21 dikembangkan sebagai bagian dari modernisasi kekuatan bomber jarak jauh Amerika Serikat. USAF menggambarkannya sebagai bagian dari keluarga sistem serang jarak jauh, bukan sekadar pesawat yang berdiri sendiri. Informasi rinci tentang sensor, jangkauan, muatan, dan kemampuan operasional masih terbatas karena program berada dalam tahap pengujian dan pengembangan.",
+    "specs": [
+      "Kru: 2 (konfigurasi awak sesuai rancangan program)",
+      "Peran: penetrating strike stealth bomber",
+      "Persenjataan: konvensional dan nuklir menurut lembar fakta USAF",
+      "Status: program uji/pengembangan; jangan disamakan dengan armada operasional matang"
+    ],
+    "operators": "Amerika Serikat (program USAF)",
+    "wiki": "Northrop_Grumman_B-21_Raider",
+    "sources": [
+      [
+        "USAF B-21 Raider Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/article/2682973/b-21-raider/"
+      ],
+      [
+        "USAF Fact Sheets – Bombers",
+        "https://www.af.mil/About-Us/Fact-Sheets/Category/733/"
+      ]
+    ],
+    "notes": "USAF belum mempublikasikan seluruh spesifikasi performa. Data yang belum diumumkan tidak diisi dengan perkiraan."
+  },
+  {
+    "id": "eq-b52h",
+    "name": "B-52H Stratofortress",
+    "category": "Pesawat bomber strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Varian H mulai masuk layanan 1961",
+    "role": "Bomber berat jarak jauh untuk misi serang konvensional, nuklir, dan peluncuran senjata stand-off.",
+    "history": "B-52 dirancang pada era Perang Dingin dan terus dipertahankan melalui modernisasi avionik, komunikasi, sensor, dan integrasi persenjataan. Rekam jejaknya mencakup Perang Vietnam, Desert Storm, dan operasi setelah 2001. Usia desain yang panjang mencerminkan kemampuan adaptasi, tetapi juga menuntut program perawatan dan penggantian sistem secara berkelanjutan.",
+    "specs": [
+      "Mesin: 8 × Pratt & Whitney TF33-P-3/103 pada B-52H",
+      "Kru: 5",
+      "Bentang sayap: sekitar 56,4 m",
+      "Muatan maksimum: sekitar 31.750 kg",
+      "Jangkauan: sekitar 8.800 mil menurut lembar fakta USAF"
+    ],
+    "operators": "Amerika Serikat (US Air Force)",
+    "wiki": "Boeing_B-52_Stratofortress",
+    "sources": [
+      [
+        "USAF B-52H Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104465/b-52-stratofortress/b-52h-stratofortress/"
+      ],
+      [
+        "Air Force Global Strike Command – B-52",
+        "https://www.afgsc.af.mil/About/Fact-Sheets/Article/630716/b-52-stratofortress/"
+      ]
+    ],
+    "notes": "Angka performa dan inventaris dapat berubah menurut modernisasi dan tanggal lembar fakta; varian H adalah varian yang masih digunakan USAF."
+  },
+  {
+    "id": "eq-b1b-lancer",
+    "name": "B-1B Lancer",
+    "category": "Pesawat bomber strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Rockwell International / Boeing",
+    "introduced": "IOC Oktober 1986",
+    "role": "Bomber berat jarak jauh multirole dengan sayap geometri variabel; saat ini berfokus pada misi konvensional.",
+    "history": "B-1B berasal dari keluarga B-1 yang dirancang untuk penetrasi berkecepatan tinggi. Setelah perubahan kebijakan pada era pasca-Perang Dingin, peran nuklirnya dihapus dan pesawat dioptimalkan untuk misi konvensional. Pesawat ini digunakan dalam operasi di Afghanistan, Irak, dan kawasan lain. Modernisasi sistem misi dan perawatan struktural menjadi bagian penting untuk mempertahankan armada yang menua.",
+    "specs": [
+      "Mesin: 4 × General Electric F101-GE-102 turbofan afterburning",
+      "Kru: 4",
+      "Bentang sayap: sekitar 24,1–41,8 m (tergantung sapuan)",
+      "Muatan maksimum: sekitar 34.019 kg",
+      "Kecepatan maksimum: lebih dari Mach 1 pada kondisi tertentu"
+    ],
+    "operators": "Amerika Serikat (US Air Force)",
+    "wiki": "Rockwell_B-1_Lancer",
+    "sources": [
+      [
+        "Air Force Global Strike Command – B-1B Fact Sheet",
+        "https://www.afgsc.af.mil/About/Fact-Sheets/Article/630718/b-1b-lancer/"
+      ],
+      [
+        "Boeing B-1 Lancer",
+        "https://www.boeing.com/defense/fighters-and-bombers/b-1-lancer"
+      ]
+    ],
+    "notes": "B-1B saat ini berperan sebagai bomber konvensional. Kapasitas dan konfigurasi muatan bergantung integrasi senjata serta pembatasan armada."
+  },
+  {
+    "id": "eq-b17-flying-fortress",
+    "name": "B-17 Flying Fortress",
+    "category": "Pesawat bomber berat WWII",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing; diproduksi pula oleh Douglas dan Lockheed-Vega",
+    "introduced": "Masuk layanan 1938; penggunaan tempur luas pada Perang Dunia II",
+    "role": "Bomber berat bermesin empat yang menjadi tulang punggung kampanye pengeboman siang hari USAAF di Eropa.",
+    "history": "B-17 dirancang sebelum Perang Dunia II dan berkembang melalui pengalaman tempur. Pesawat ini terkenal karena struktur dan persenjataan defensifnya, tetapi operasi siang hari tanpa pengawalan jarak jauh pada fase awal menimbulkan kerugian besar. Perubahan taktik, pembentukan formasi, peningkatan perlindungan, dan hadirnya pengawalan tempur jarak jauh mengubah efektivitas kampanye pengeboman Sekutu. Penilaian dampak strategis pengeboman terhadap industri Jerman tetap menjadi bahasan historiografi.",
+    "specs": [
+      "Mesin: 4 mesin radial Wright R-1820 (varian berbeda memakai subtipe berbeda)",
+      "Kru: umumnya 10",
+      "Kecepatan maksimum B-17F: sekitar 325 mph menurut museum USAF",
+      "Persenjataan defensif dan muatan bom berbeda menurut varian"
+    ],
+    "operators": "USAAF; sejumlah kecil digunakan negara Sekutu dan operator lain",
+    "wiki": "Boeing_B-17_Flying_Fortress",
+    "sources": [
+      [
+        "National Museum of the US Air Force – B-17F Memphis Belle",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195966/boeing-b-17f-memphis-belle/"
+      ],
+      [
+        "The National WWII Museum – B-17",
+        "https://www.nationalww2museum.org/war/articles/boeing-b-17-flying-fortress"
+      ]
+    ],
+    "notes": "Spesifikasi berbeda nyata antara varian E, F, dan G. Angka yang dicantumkan di sini diberi label varian bila tersedia."
+  },
+  {
+    "id": "eq-b24-liberator",
+    "name": "B-24 Liberator",
+    "category": "Pesawat bomber berat WWII",
+    "country": "Amerika Serikat",
+    "manufacturer": "Consolidated; Ford; Douglas; North American Aviation",
+    "introduced": "Masuk layanan 1941–1942, tergantung varian dan angkatan udara",
+    "role": "Bomber berat jarak jauh yang juga digunakan untuk patroli maritim, anti-kapal selam, dan pengintaian.",
+    "history": "B-24 diproduksi dalam jumlah sangat besar dan digunakan di berbagai teater perang. Sayap Davis yang efisien dan kapasitas bahan bakar besar mendukung jangkauan jauh, termasuk misi lintas samudra dan serangan terhadap instalasi minyak. Selain pengeboman strategis, keluarga Liberator memiliki banyak varian patroli maritim dan transportasi. Performa dan konfigurasi berbeda antarmodel.",
+    "specs": [
+      "Mesin: 4 × Pratt & Whitney R-1830 pada varian utama",
+      "Kru: umumnya 10",
+      "Kecepatan maksimum B-24D: sekitar 303 mph",
+      "Jangkauan maksimum B-24D: sekitar 2.850 mil",
+      "Muatan bom dan persenjataan berbeda menurut varian"
+    ],
+    "operators": "USAAF, RAF, dan sejumlah angkatan udara Sekutu",
+    "wiki": "Consolidated_B-24_Liberator",
+    "sources": [
+      [
+        "The National WWII Museum – B-24 Liberator",
+        "https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/warbirds/consolidated-b-24-liberator"
+      ],
+      [
+        "National Museum of the US Air Force – B-24D",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196286/consolidated-b-24d-liberator/"
+      ]
+    ],
+    "notes": "Data performa mengacu pada varian B-24D; tidak semua Liberator memiliki spesifikasi yang sama."
+  },
+  {
+    "id": "eq-b29-superfortress",
+    "name": "B-29 Superfortress",
+    "category": "Pesawat bomber berat WWII",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan 1944",
+    "role": "Bomber berat jarak sangat jauh yang dirancang untuk operasi di teater Pasifik.",
+    "history": "B-29 merupakan salah satu pesawat paling kompleks pada masanya, dengan kabin bertekanan dan sistem kendali tembakan defensif terpusat pada beberapa konfigurasi. Pesawat ini menjadi unsur utama kampanye pengeboman strategis Amerika Serikat terhadap Jepang. Enola Gay dan Bockscar adalah B-29 yang terkait dengan pengeboman atom Hiroshima dan Nagasaki; catatan sejarah harus membedakan pesawat, awak, dan misi masing-masing.",
+    "specs": [
+      "Mesin: 4 × Wright R-3350 Duplex-Cyclone",
+      "Kru: umumnya 11",
+      "Kabin bertekanan untuk bagian awak",
+      "Peran: pengeboman strategis jarak jauh; konfigurasi dan muatan berbeda menurut varian"
+    ],
+    "operators": "USAAF / USAF; sejumlah kecil dioperasikan Uni Soviet sebagai Tu-4 hasil rekayasa balik",
+    "wiki": "Boeing_B-29_Superfortress",
+    "sources": [
+      [
+        "Smithsonian National Air and Space Museum – B-29 Enola Gay",
+        "https://airandspace.si.edu/collection-objects/boeing-b-29-superfortress-enola-gay/nasm_A19500100000"
+      ]
+    ],
+    "notes": "B-29 memiliki banyak varian dan perubahan sistem. Data performa rinci tidak disatukan tanpa menyebut varian."
+  },
+  {
+    "id": "eq-avro-lancaster",
+    "name": "Avro Lancaster",
+    "category": "Pesawat bomber berat WWII",
+    "country": "Britania Raya",
+    "manufacturer": "Avro",
+    "introduced": "Masuk layanan RAF 1942",
+    "role": "Bomber berat bermesin empat yang menjadi salah satu pesawat utama RAF Bomber Command.",
+    "history": "Lancaster dikembangkan dari Avro Manchester dan menjadi platform utama pengeboman malam RAF terhadap sasaran di Eropa. Pesawat ini dikenal karena kapasitas muatan besar dan fleksibilitas untuk membawa berbagai jenis bom, termasuk bom khusus yang digunakan dalam operasi tertentu. Taktik pengeboman area dan dampak terhadap penduduk sipil menjadi bagian penting dari kajian sejarah kampanye udara Sekutu.",
+    "specs": [
+      "Mesin: umumnya 4 × Rolls-Royce Merlin; beberapa varian memakai Bristol Hercules",
+      "Kru: umumnya 7",
+      "Bentang sayap: sekitar 31,1 m",
+      "Panjang: sekitar 21,1 m",
+      "Jumlah produksi: 7.377 unit menurut Royal Air Force"
+    ],
+    "operators": "Royal Air Force dan sejumlah operator Persemakmuran",
+    "wiki": "Avro_Lancaster",
+    "sources": [
+      [
+        "Royal Air Force – Lancaster",
+        "https://www.raf.mod.uk/aircraft/lancaster/"
+      ]
+    ],
+    "notes": "Konfigurasi mesin, persenjataan, dan muatan bervariasi antarversi serta misi."
   }
 ];
     const WORLD_HISTORY_ARCHIVE = [
@@ -15139,31 +15383,57 @@
 
     // === DASHBOARD, PETA SEJARAH & INDEKS REFERENSI ===
     const HISTORY_MAP_POINTS = [
-      {name:"Normandia",coords:[49.35,-0.75],era:"WWII",year:"1944",desc:"Pendaratan Sekutu di Normandia; kawasan operasi, bukan titik pendaratan tunggal."},
-      {name:"Stalingrad / Volgograd",coords:[48.7,44.5],era:"WWII",year:"1942–1943",desc:"Pertempuran Stalingrad di Front Timur."},
-      {name:"Pearl Harbor",coords:[21.36,-157.95],era:"WWII",year:"1941",desc:"Serangan Jepang terhadap pangkalan Angkatan Laut AS."},
-      {name:"Midway",coords:[28.2,-177.35],era:"WWII",year:"1942",desc:"Pertempuran laut dan udara di Pasifik Tengah."},
-      {name:"Berlin",coords:[52.52,13.405],era:"WWII",year:"1945",desc:"Pertempuran Berlin pada fase akhir perang di Eropa."},
-      {name:"Korea",coords:[37.5,127.5],era:"Perang Dingin",year:"1950–1953",desc:"Perang Korea; lokasi kawasan semenanjung."},
-      {name:"Kuba",coords:[23.1,-82.4],era:"Perang Dingin",year:"1962",desc:"Krisis Rudal Kuba dan ketegangan nuklir."},
-      {name:"Vietnam",coords:[16.0,107.5],era:"Perang Dingin",year:"1955–1975",desc:"Perang Vietnam; penanda kawasan nasional."},
-      {name:"Kabul",coords:[34.53,69.17],era:"Perang Dingin",year:"1979–1989",desc:"Perang Soviet–Afghanistan; penanda ibu kota."},
-      {name:"Baghdad",coords:[33.31,44.36],era:"Modern",year:"2003",desc:"Invasi Irak 2003 dan fase awal perang."},
-      {name:"Kyiv",coords:[50.45,30.52],era:"Modern",year:"2022–sekarang",desc:"Perang Rusia–Ukraina; penanda ibu kota dan konteks nasional."},
-      {name:"Gaza",coords:[31.4,34.4],era:"Modern",year:"2023–sekarang",desc:"Perang Gaza; titik kawasan umum, bukan garis depan."}
+      {name:"Normandia",coords:[49.35,-0.75],era:"WWII",year:"1944",desc:"Pendaratan Sekutu di Normandia membuka front besar di Eropa Barat.",context:"Operasi Overlord menggabungkan pendaratan amfibi, pasukan lintas udara, dukungan laut, dan logistik lintas Selat Inggris. Keberhasilan membangun pangkalan di Prancis memungkinkan Sekutu memperluas operasi ke pedalaman.",result:"Berhasil membentuk front Barat permanen; pertempuran lanjutan tetap berat dan berlangsung berbulan-bulan.",source:"https://www.iwm.org.uk/history D-Day"},
+      {name:"Stalingrad / Volgograd",coords:[48.7,44.5],era:"WWII",year:"1942–1943",desc:"Pertempuran besar di Front Timur antara Jerman dan Uni Soviet.",context:"Pertempuran kota dan operasi pengepungan Soviet mengubah kampanye di Front Timur. Kehancuran logistik dan terputusnya pasukan Poros menjadi faktor penting.",result:"Kemenangan strategis Soviet; inisiatif di Front Timur berangsur bergeser.",source:"https://www.britannica.com/event/Battle-of-Stalingrad"},
+      {name:"Pearl Harbor",coords:[21.36,-157.95],era:"WWII",year:"1941",desc:"Serangan Jepang terhadap pangkalan Armada Pasifik Amerika Serikat.",context:"Serangan mengejutkan merusak sejumlah kapal dan pesawat, tetapi kapal induk AS tidak berada di pelabuhan saat serangan. Infrastruktur penting juga tidak seluruhnya dihancurkan.",result:"Amerika Serikat masuk perang; serangan tak menghasilkan penyingkiran permanen kekuatan industri dan armada AS.",source:"https://www.nps.gov/perl/learn/historyculture/index.htm"},
+      {name:"Midway",coords:[28.2,-177.35],era:"WWII",year:"1942",desc:"Pertempuran laut dan udara yang menjadi titik balik penting di Pasifik.",context:"Intelijen komunikasi, pengintaian, keputusan komando, dan penggunaan kapal induk berperan besar. Pertempuran mengurangi kemampuan ofensif kapal induk Jepang.",result:"Kemenangan Amerika Serikat yang membatasi inisiatif strategis Jepang di Pasifik.",source:"https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/battle-of-midway.html"},
+      {name:"El Alamein",coords:[30.84,28.95],era:"WWII",year:"1942",desc:"Pertempuran di Mesir yang menghentikan kemajuan Poros menuju Terusan Suez.",context:"Pertahanan Sekutu memanfaatkan garis pertahanan, ranjau, artileri, keunggulan suplai, dan tekanan terhadap jalur logistik Poros.",result:"Kemenangan Sekutu; pasukan Poros mundur ke barat Afrika Utara.",source:"https://www.iwm.org.uk/history/the-second-battle-of-el-alamein"},
+      {name:"Kursk",coords:[51.73,36.19],era:"WWII",year:"1943",desc:"Kampanye besar di Front Timur yang mencakup pertempuran lapis baja dan pertahanan berlapis.",context:"Jerman berupaya menjepit tonjolan Kursk, sementara Soviet menyiapkan pertahanan mendalam dan cadangan untuk serangan balasan.",result:"Serangan Jerman gagal mencapai tujuan operasional; Soviet mengambil inisiatif strategis.",source:"https://www.britannica.com/event/Battle-of-Kursk"},
+      {name:"Berlin",coords:[52.52,13.405],era:"WWII",year:"1945",desc:"Pertempuran akhir di Eropa yang mengakhiri rezim Nazi.",context:"Serangan Soviet menuju ibu kota Reich berlangsung setelah kehancuran besar Wehrmacht di Front Timur dan Barat.",result:"Berlin jatuh dan Jerman Nazi menyerah tanpa syarat pada Mei 1945.",source:"https://www.iwm.org.uk/history/the-fall-of-berlin"},
+      {name:"Iwo Jima",coords:[24.78,141.32],era:"WWII",year:"1945",desc:"Pertempuran pulau di Pasifik antara Amerika Serikat dan Jepang.",context:"Pulau kecil ini penting sebagai lokasi pangkalan udara darurat dan titik strategis dalam kampanye menuju Jepang.",result:"Amerika Serikat merebut pulau setelah pertempuran sangat berat; biaya manusia sangat tinggi.",source:"https://www.nps.gov/articles/000/iwo-jima.htm"},
+      {name:"Hiroshima & Nagasaki",coords:[34.39,132.45],era:"WWII",year:"1945",desc:"Kota-kota Jepang yang menjadi sasaran bom atom pada Agustus 1945.",context:"Pengeboman atom terjadi dalam fase akhir perang Pasifik, bersamaan dengan masuknya Uni Soviet ke perang melawan Jepang dan krisis keputusan di kepemimpinan Jepang.",result:"Jepang mengumumkan penerimaan syarat menyerah pada Agustus 1945; sebab dan bobot relatif faktor akhir perang terus dikaji sejarawan.",source:"https://www.atomicarchive.com/"},
+      {name:"Semenanjung Korea",coords:[37.5,127.5],era:"Perang Dingin",year:"1950–1953",desc:"Perang Korea berakhir dengan gencatan senjata, bukan perjanjian damai final.",context:"Perang melibatkan Korea Utara, Korea Selatan, pasukan PBB yang dipimpin AS, dan intervensi Tiongkok. Perang memperlihatkan risiko eskalasi dalam tatanan bipolar.",result:"Garis demarkasi dan zona demiliterisasi terbentuk; semenanjung tetap terbagi.",source:"https://history.state.gov/milestones/1945-1952/korean-war-2"},
+      {name:"Berlin",coords:[52.52,13.405],era:"Perang Dingin",year:"1948–1989",desc:"Kota yang menjadi simbol pembelahan Eropa dan Perang Dingin.",context:"Blokade Berlin, pembangunan Tembok Berlin, dan krisis-krisis politik menjadikan kota ini pusat ketegangan antara blok Barat dan Timur.",result:"Tembok dibuka pada 1989; reunifikasi Jerman berlangsung pada 1990.",source:"https://www.britannica.com/place/Berlin/The-Cold-War"},
+      {name:"Kuba",coords:[23.1,-82.4],era:"Perang Dingin",year:"1962",desc:"Krisis Rudal Kuba membawa AS dan Uni Soviet ke ambang perang nuklir.",context:"Penempatan rudal Soviet di Kuba memicu konfrontasi diplomatik dan militer. Jalur komunikasi dan kompromi menjadi faktor penting dalam de-eskalasi.",result:"Rudal Soviet ditarik dari Kuba; AS menyatakan tidak akan menginvasi Kuba dan secara terpisah menarik rudal Jupiter dari Turki.",source:"https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"},
+      {name:"Vietnam",coords:[16.0,107.5],era:"Perang Dingin",year:"1955–1975",desc:"Perang Vietnam melibatkan konflik lokal, perang gerilya, dan intervensi kekuatan besar.",context:"Dinamika politik Vietnam, dukungan eksternal, strategi gerilya, operasi konvensional, serta opini publik internasional saling memengaruhi.",result:"Vietnam Selatan runtuh pada 1975 dan negara bersatu di bawah pemerintahan komunis.",source:"https://www.britannica.com/event/Vietnam-War"},
+      {name:"Prague",coords:[50.0755,14.4378],era:"Perang Dingin",year:"1968",desc:"Invasi Pakta Warsawa mengakhiri reformasi Musim Semi Praha.",context:"Reformasi politik Alexander Dubček dipandang mengancam kendali Soviet atas blok Timur. Pasukan Pakta Warsawa memasuki Cekoslowakia.",result:"Reformasi dibatasi dan normalisasi pro-Soviet diberlakukan.",source:"https://www.britannica.com/event/Prague-Spring"},
+      {name:"Afghanistan",coords:[34.53,69.17],era:"Perang Dingin",year:"1979–1989",desc:"Intervensi Soviet berkembang menjadi perang panjang dengan perlawanan mujahidin.",context:"Pemerintahan pro-Soviet menghadapi pemberontakan; medan pegunungan, dukungan eksternal kepada kelompok perlawanan, dan biaya perang menggerus posisi Soviet.",result:"Penarikan pasukan Soviet selesai pada 1989; konflik Afghanistan berlanjut setelahnya.",source:"https://www.britannica.com/event/Soviet-invasion-of-Afghanistan"},
+      {name:"Baghdad",coords:[33.31,44.36],era:"Modern",year:"2003",desc:"Ibu kota Irak menjadi pusat fase invasi pimpinan AS pada 2003.",context:"Invasi menggulingkan pemerintahan Saddam Hussein dengan cepat, tetapi perencanaan pascaperang, pembubaran institusi, pemberontakan, dan konflik sektarian menciptakan tantangan jangka panjang.",result:"Rezim tumbang; stabilisasi dan pembangunan politik pascainvasi jauh lebih sulit daripada fase invasi awal.",source:"https://www.britannica.com/event/Iraq-War"},
+      {name:"Kabul",coords:[34.53,69.17],era:"Modern",year:"2001–2021",desc:"Afghanistan menjadi medan perang panjang setelah serangan 11 September.",context:"Operasi awal menggulingkan pemerintahan Taliban pada 2001, tetapi pembangunan negara, legitimasi pemerintahan, keamanan, dan ketergantungan pada dukungan asing menjadi persoalan kronis.",result:"Taliban kembali berkuasa pada 2021 setelah penarikan pasukan internasional dan runtuhnya pemerintahan republik.",source:"https://www.britannica.com/event/Afghanistan-War"},
+      {name:"Kyiv",coords:[50.45,30.52],era:"Modern",year:"2022–sekarang",desc:"Ibu kota Ukraina; lokasi penting dalam konteks invasi Rusia skala penuh.",context:"Upaya Rusia merebut Kyiv pada fase awal invasi 2022 gagal mencapai tujuan tersebut. Perang kemudian berkembang menjadi konflik berkepanjangan dengan operasi darat, udara, laut, drone, dan serangan jarak jauh.",result:"Ukraina mempertahankan ibu kota; status medan perang dan kerugian harus dibaca dari sumber bertanggal.",source:"https://www.ohchr.org/en/countries/ukraine"},
+      {name:"Gaza",coords:[31.4,34.4],era:"Modern",year:"2023–sekarang",desc:"Wilayah Gaza; titik peta bersifat kawasan umum dan bukan garis depan.",context:"Konflik terkait serangan 7 Oktober 2023, operasi militer Israel, isu sandera, keamanan, pendudukan, blokade, dan krisis kemanusiaan. Status gencatan senjata dan data korban harus diverifikasi dengan tanggal rilis.",result:"Dampak kemanusiaan sangat besar; perkembangan politik dan keamanan berubah dan perlu sumber terbaru.",source:"https://www.ochaopt.org/"},
+      {name:"Sudan / Khartoum",coords:[15.5,32.5],era:"Modern",year:"2023–sekarang",desc:"Perang antara SAF dan RSF yang memicu krisis kemanusiaan luas.",context:"Persaingan kekuasaan antara Angkatan Bersenjata Sudan dan Rapid Support Forces berkembang menjadi perang terbuka. Pertempuran, pengungsian, keruntuhan layanan, dan akses bantuan menjadi isu utama.",result:"Konflik belum dapat diringkas sebagai kemenangan final salah satu pihak; kondisi wilayah dan akses kemanusiaan berubah.",source:"https://www.unocha.org/sudan"},
+      {name:"Mosul",coords:[36.34,43.13],era:"Modern",year:"2014–2017",desc:"Kota Irak yang direbut ISIS dan kemudian direbut kembali oleh pasukan Irak.",context:"Operasi pembebasan kota memerlukan koordinasi pasukan Irak, dukungan koalisi, dan pertempuran perkotaan yang merusak infrastruktur serta menimbulkan dampak sipil berat.",result:"ISIS kehilangan pusat perkotaan utamanya di Irak; ancaman jaringan kelompok tetap berlanjut.",source:"https://www.un.org/"},
+      {name:"Sarajevo",coords:[43.8563,18.4131],era:"Modern",year:"1992–1996",desc:"Pengepungan Sarajevo selama perang Bosnia.",context:"Pengepungan berlangsung dalam pecahnya Yugoslavia dan perang Bosnia. Warga sipil mengalami penembakan, penembak jitu, kekurangan pasokan, dan krisis kemanusiaan.",result:"Pengepungan berakhir setelah perubahan situasi militer dan diplomasi yang mengarah pada Perjanjian Dayton.",source:"https://www.icty.org/"}
     ];
     let historyMapInstance=null, historyMapLayer=null;
-    window.filterHistoryMap=(era,btn)=>{document.querySelectorAll('.history-map-filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderHistoryMapPoints(era);};
-    function renderHistoryMapPoints(era='all'){
-      const rows=era==='all'?HISTORY_MAP_POINTS:HISTORY_MAP_POINTS.filter(x=>x.era===era);
-      const list=document.getElementById('history-map-list');if(list)list.innerHTML=rows.map(x=>`<article class="rounded-xl p-3 bg-[#12171d] border border-white/10"><div class="flex justify-between gap-2"><b class="text-xs text-white">${esc(x.name)}</b><span class="text-[9px] text-[#e8bd73]">${esc(x.year)}</span></div><p class="text-[10px] text-zinc-400 mt-1">${esc(x.era)} • ${esc(x.desc)}</p></article>`).join('');
-      if(historyMapLayer&&historyMapInstance){historyMapLayer.clearLayers();rows.forEach(x=>L.circleMarker(x.coords,{radius:6,color:'#e8bd73',weight:1.5,fillColor:'#d9a04a',fillOpacity:.9}).addTo(historyMapLayer).bindPopup(`<b>${esc(x.name)}</b><br>${esc(x.year)} • ${esc(x.era)}<br>${esc(x.desc)}`));}
+    window.currentHistoryMapEra='all';
+    function showHistoryMapDetail(x){
+      const el=document.getElementById('history-map-detail');if(!el)return;
+      el.innerHTML=`<p class="text-[9px] tracking-widest text-[#e8bd73]">${esc(x.era)} • ${esc(x.year)}</p><h3 class="text-base font-bold text-white">${esc(x.name)}</h3><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.desc)}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1"><div class="rounded-xl bg-black/20 p-3"><b class="text-[10px] text-[#e8bd73]">KONTEKS SEJARAH</b><p class="text-[11px] text-zinc-300 mt-1 leading-relaxed">${esc(x.context||'Keterangan ringkas lokasi.')}</p></div><div class="rounded-xl bg-black/20 p-3"><b class="text-[10px] text-[#e8bd73]">HASIL / DAMPAK</b><p class="text-[11px] text-zinc-300 mt-1 leading-relaxed">${esc(x.result||'Lihat arsip terkait untuk uraian lebih lanjut.')}</p></div></div><a class="inline-block text-[10px] text-sky-300 underline mt-1" href="${esc(x.source||'https://www.britannica.com/') }" target="_blank" rel="noopener noreferrer">Buka rujukan pengantar ↗</a>`;
     }
-    window.initHistoryMap=()=>{const el=document.getElementById('history-map');if(!el||!window.L)return;if(historyMapInstance){historyMapInstance.invalidateSize();return;}historyMapInstance=L.map(el,{scrollWheelZoom:false}).setView([27,25],2);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:18}).addTo(historyMapInstance);historyMapLayer=L.layerGroup().addTo(historyMapInstance);renderHistoryMapPoints('all');};
+    window.filterHistoryMap=(era,btn)=>{window.currentHistoryMapEra=era;document.querySelectorAll('.history-map-filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderHistoryMapPoints(era);};
+    window.focusHistoryPoint=(name)=>{const x=HISTORY_MAP_POINTS.find(p=>p.name===name);if(!x)return;showHistoryMapDetail(x);if(historyMapInstance){historyMapInstance.setView(x.coords,Math.max(historyMapInstance.getZoom(),5),{animate:true});if(historyMapLayer)historyMapLayer.eachLayer(m=>{if(m.options&&m.options.alt===name)m.openPopup();});}};
+    function renderHistoryMapPoints(era='all'){
+      const q=(document.getElementById('history-map-search')?.value||'').trim().toLowerCase();
+      const rows=HISTORY_MAP_POINTS.filter(x=>(era==='all'||x.era===era)&&[x.name,x.year,x.desc,x.context].join(' ').toLowerCase().includes(q));
+      const list=document.getElementById('history-map-list');if(list)list.innerHTML=rows.map((x)=>`<button onclick="focusHistoryPoint('${esc(x.name).replace(/'/g,"&#39;")}')" class="text-left rounded-xl p-3 bg-[#12171d] border border-white/10 hover:border-[#d9a04a]/50 transition"><div class="flex justify-between gap-2"><b class="text-xs text-white">${esc(x.name)}</b><span class="text-[9px] text-[#e8bd73] shrink-0">${esc(x.year)}</span></div><p class="text-[10px] text-zinc-400 mt-1">${esc(x.era)} • ${esc(x.desc)}</p><span class="text-[9px] text-sky-300 mt-2 inline-block">Lihat detail & lokasi →</span></button>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada lokasi yang cocok dengan pencarian ini.</p>';
+      const count=document.getElementById('history-map-count');if(count)count.textContent=`${rows.length} dari ${HISTORY_MAP_POINTS.length} lokasi`;
+      if(historyMapLayer&&historyMapInstance){historyMapLayer.clearLayers();rows.forEach(x=>{const marker=L.circleMarker(x.coords,{radius:7,color:'#e8bd73',weight:1.5,fillColor:'#d9a04a',fillOpacity:.92,alt:x.name}).addTo(historyMapLayer);marker.bindPopup(`<b>${esc(x.name)}</b><br>${esc(x.year)} • ${esc(x.era)}<br>${esc(x.desc)}`);marker.on('click',()=>showHistoryMapDetail(x));});}
+    }
+    window.initHistoryMap=()=>{const el=document.getElementById('history-map');if(!el||!window.L)return;if(historyMapInstance){historyMapInstance.invalidateSize();return;}historyMapInstance=L.map(el,{scrollWheelZoom:false}).setView([27,25],2);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:18}).addTo(historyMapInstance);historyMapLayer=L.layerGroup().addTo(historyMapInstance);renderHistoryMapPoints(window.currentHistoryMapEra||'all');};
     function renderDashboard(){
-      const stats=[['Alutsista',EQUIPMENT_DATABASE.length,'🛠️','equipment'],['Arsip sejarah',WORLD_HISTORY_ARCHIVE.length,'🏛️','history'],['Tokoh',BIOGRAPHY_DATABASE.length,'🎖️','biographies'],['Operasi & cerita', (typeof OPERATION_STORIES!=='undefined'?OPERATION_STORIES.length:(typeof STORIES_DATABASE!=='undefined'?STORIES_DATABASE.length:0)),'📖','stories']];
-      const el=document.getElementById('dashboard-stats');if(el)el.innerHTML=stats.map(x=>`<button onclick="switchTab('${x[3]}')" class="text-left rounded-xl p-3 bg-[#12171d] border border-white/10 hover:border-[#d9a04a]/40"><span class="text-lg">${x[2]}</span><b class="block text-xl text-white mt-1">${Number(x[1]).toLocaleString('id-ID')}</b><span class="text-[10px] text-zinc-400">${x[0]}</span></button>`).join('');
+      const opCount=(typeof OPERATION_STORIES!=='undefined'?OPERATION_STORIES.length:(typeof STORIES_DATABASE!=='undefined'?STORIES_DATABASE.length:0));
+      const stats=[['Alutsista',EQUIPMENT_DATABASE.length,'🛠️','equipment'],['Arsip sejarah',WORLD_HISTORY_ARCHIVE.length,'🏛️','history'],['Tokoh',BIOGRAPHY_DATABASE.length,'🎖️','biographies'],['Operasi & cerita',opCount,'📖','stories']];
+      const el=document.getElementById('dashboard-stats');if(el)el.innerHTML=stats.map(x=>`<button onclick="switchTab('${x[3]}')" class="text-left rounded-xl p-3 bg-[#12171d] border border-white/10 hover:border-[#d9a04a]/40 transition"><span class="text-lg">${x[2]}</span><b class="block text-xl text-white mt-1">${Number(x[1]).toLocaleString('id-ID')}</b><span class="text-[10px] text-zinc-400">${x[0]}</span></button>`).join('');
       const t=document.getElementById('dashboard-timeline');if(t)t.innerHTML=TIMELINE_DATA.slice().sort((a,b)=>Number(String(b.year).match(/\d{4}/)?.[0]||0)-Number(String(a.year).match(/\d{4}/)?.[0]||0)).slice(0,4).map(x=>`<div class="border-l-2 border-[#d9a04a]/50 pl-3"><p class="text-[9px] text-[#e8bd73] font-mono-tech">${esc(x.year)} • ${esc(x.era)}</p><b class="text-xs text-white">${esc(x.title)}</b><p class="text-[10px] text-zinc-400 mt-0.5 line-clamp-2">${esc(x.desc)}</p></div>`).join('');
+      const eqTotal=document.getElementById('dash-equipment-total');if(eqTotal)eqTotal.textContent=EQUIPMENT_DATABASE.length.toLocaleString('id-ID');
+      const eqGroups=Object.entries(EQUIPMENT_DATABASE.reduce((a,x)=>(a[x.category]=(a[x.category]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+      const eqChart=document.getElementById('dash-equipment-chart');if(eqChart)eqChart.innerHTML=eqGroups.slice(0,9).map(([k,v])=>`<button onclick="switchTab('equipment');document.getElementById('equipment-category').value=${JSON.stringify(k)};renderEquipment()" class="w-full text-left group"><div class="flex justify-between text-[10px] gap-2"><span class="text-zinc-300 group-hover:text-white">${esc(k)}</span><b class="text-zinc-400">${v}</b></div><div class="h-2 rounded-full bg-black/30 mt-1 overflow-hidden"><div class="h-full rounded-full bg-[#d9a04a]" style="width:${(v/EQUIPMENT_DATABASE.length*100).toFixed(1)}%"></div></div></button>`).join('');
+      const histTotal=document.getElementById('dash-history-total');if(histTotal)histTotal.textContent=WORLD_HISTORY_ARCHIVE.length.toLocaleString('id-ID');
+      const histGroups=Object.entries(WORLD_HISTORY_ARCHIVE.reduce((a,x)=>(a[x.category]=(a[x.category]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+      const histChart=document.getElementById('dash-history-chart');if(histChart)histChart.innerHTML=histGroups.slice(0,8).map(([k,v])=>`<button onclick="switchTab('history');document.getElementById('history-category').value=${JSON.stringify(k)};renderHistoryArchive()" class="w-full text-left group"><div class="flex justify-between text-[10px] gap-2"><span class="text-zinc-300 group-hover:text-white">${esc(k)}</span><b class="text-zinc-400">${v}</b></div><div class="h-2 rounded-full bg-black/30 mt-1 overflow-hidden"><div class="h-full rounded-full bg-sky-500/80" style="width:${(v/WORLD_HISTORY_ARCHIVE.length*100).toFixed(1)}%"></div></div></button>`).join('');
+      const shortcuts=document.getElementById('dashboard-shortcuts');if(shortcuts)shortcuts.innerHTML=[['🌍','Peta konflik & sejarah','historymap'],['⏳','Kronologi interaktif','timeline'],['✈️','Pesawat & bomber','equipment'],['⚓','Armada laut','equipment'],['🎖️','Biografi komandan','biographies'],['📚','Arsip perang','history'],['🆚','Analisis perbandingan','compare'],['🧭','Geopolitik terkini','geopolitics']].map(([ico,label,tab])=>`<button onclick="switchTab('${tab}')" class="text-left rounded-xl p-3 bg-black/20 border border-white/10 hover:border-[#d9a04a]/40"><span>${ico}</span><b class="block text-[10px] text-zinc-200 mt-1">${label}</b></button>`).join('');
     }
     function collectSourceRows(){
       const groups=[['Alutsista',EQUIPMENT_DATABASE],['Sejarah dunia',WORLD_HISTORY_ARCHIVE],['Tokoh',BIOGRAPHY_DATABASE],['Negara',COUNTRY_PROFILES],['Konflik',DOSSIER_CONFLICTS],['Industri',INDUSTRY_DATA],['Teknologi',TECHNOLOGY_DATA],['Aliansi',ALLIANCE_DATA],['Chokepoint',CHOKEPOINTS_DATA]];const out=[];const seen=new Set();
