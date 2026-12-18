@@ -121,6 +121,31 @@
 @media(max-width:640px){.dm-picker-list{max-height:190px}.dm-picker{padding:9px}}
 </style>
 
+
+<style id="hoi-live-simulation-style">
+#tab-sim .hoi-live-hud{position:absolute;z-index:650;left:14px;top:58px;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+#tab-sim .hoi-live-chip{background:#0c1721ed;border:1px solid #526777;color:#e9edf0;border-radius:5px;padding:6px 9px;font:10px ui-monospace,monospace;box-shadow:0 2px 8px #0007}
+#tab-sim .hoi-live-chip b{color:#f0c778}
+#tab-sim .hoi-unit{width:38px;height:34px;border:1px solid #d6dce1;border-radius:5px;background:#101b27ed;color:#fff;display:flex;align-items:center;justify-content:center;gap:3px;font:700 17px system-ui;box-shadow:0 3px 12px #0009;white-space:nowrap}
+#tab-sim .hoi-unit.a{border-color:#69b5d5;box-shadow:0 0 0 2px #69b5d533,0 3px 12px #0009}
+#tab-sim .hoi-unit.b{border-color:#d17e70;box-shadow:0 0 0 2px #d17e7033,0 3px 12px #0009}
+#tab-sim .hoi-unit small{font:8px ui-monospace,monospace;color:#dce5eb}
+#tab-sim .hoi-unit{animation:hoiUnitPulse 2.2s ease-in-out infinite}
+@keyframes hoiUnitPulse{0%,100%{filter:drop-shadow(0 0 0 #fff0);transform:translateY(0)}50%{filter:drop-shadow(0 0 7px #d6b36d88);transform:translateY(-2px)}}
+#tab-sim .hoi-supply-line{animation:hoiDash 2.4s linear infinite}
+@keyframes hoiDash{to{stroke-dashoffset:-32}}
+#tab-sim .hoi-map-legend{max-width:calc(100% - 30px)}
+#tab-sim .hoi-live-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:11px 14px;background:#0e1720;border-top:1px solid #3b4954}
+#tab-sim .hoi-domain{border:1px solid #344653;background:#14212b;border-radius:6px;padding:8px 9px;min-width:0}
+#tab-sim .hoi-domain small{display:block;color:#9baab5;font:9px ui-monospace,monospace;letter-spacing:.1em}
+#tab-sim .hoi-domain strong{display:block;color:#f1eee6;font-size:12px;margin-top:4px}
+#tab-sim .hoi-domain em{display:block;color:#c5a66c;font:10px ui-monospace,monospace;margin-top:3px;font-style:normal}
+#tab-sim .hoi-sidebar{max-height:570px;overflow:auto}
+#tab-sim .hoi-event{display:flex;gap:9px}
+#tab-sim .hoi-event time{flex:0 0 52px}
+@media(max-width:850px){#tab-sim .hoi-live-panel{grid-template-columns:1fr}#tab-sim .hoi-sidebar{max-height:none}}
+</style>
+
 </head>
 <body class="min-h-screen antialiased subtle-grid">
 
@@ -15670,10 +15695,64 @@
   const bounds=L.latLngBounds([pA,pB]).pad(.75);map.fitBounds(bounds,{maxZoom:4});
   setTimeout(()=>map&&map.invalidateSize(),180);
  }
+ let liveLayers=[],liveMarkers=[],liveRoute=null;
+ function clearLiveLayers(){liveLayers.forEach(x=>{try{map&&map.removeLayer(x)}catch(e){}});liveLayers=[];liveMarkers=[];}
+ function unitIcon(symbol,side,label){return L.divIcon({className:'',html:`<div class="hoi-unit ${side}" title="${label}">${symbol}<small>${side.toUpperCase()}</small></div>`,iconSize:[42,36],iconAnchor:[21,18]});}
+ function addUnit(latlng,symbol,side,label){const m=L.marker(latlng,{icon:unitIcon(symbol,side,label),zIndexOffset:900}).bindTooltip(label,{direction:'top'}).addTo(map);liveLayers.push(m);liveMarkers.push(m);return m;}
+ function lerpPoint(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+ function drawScenarioUnits(stage){
+  if(!map)return;clearLiveLayers();
+  const idA=$('sim-country-a')?.value||'us',idB=$('sim-country-b')?.value||'id';
+  const a=getCountryPoint(idA),b=getCountryPoint(idB),mid=lerpPoint(a,b,.5);
+  const sideA='a',sideB='b';
+  const path=[a,lerpPoint(a,b,.28),mid,lerpPoint(a,b,.72),b];
+  if(stage>=1){
+   liveRoute=L.polyline(path,{color:'#d6b36d',weight:3,opacity:.85,dashArray:'7 9',className:'hoi-supply-line'}).addTo(map);liveLayers.push(liveRoute);
+   addUnit(lerpPoint(a,b,.12),'▰',sideA,'Logistics / support marker A');
+   addUnit(lerpPoint(a,b,.88),'▰',sideB,'Logistics / support marker B');
+  }
+  if(stage>=2){
+   const airLine=L.polyline([lerpPoint(a,b,.18),lerpPoint(a,b,.43),lerpPoint(a,b,.56)],{color:'#72c7e8',weight:2,opacity:.9,dashArray:'3 8',className:'hoi-supply-line'}).addTo(map);liveLayers.push(airLine);
+   const airProgress=[.29,.36,.42,.45,.47][stage];
+   addUnit(lerpPoint(a,b,airProgress),'✈',sideA,'Air activity indicator A');
+   addUnit(lerpPoint(a,b,1-airProgress),'✈',sideB,'Air activity indicator B');
+   addUnit(lerpPoint(a,b,.47),'◎',sideA,'Air surveillance indicator');
+  }
+  if(stage>=3){
+   addUnit(lerpPoint(a,b,.24),'⚓',sideA,'Naval presence indicator A');
+   addUnit(lerpPoint(a,b,.76),'⚓',sideB,'Naval presence indicator B');
+   const groundProgress=stage>=4?.47:.40;
+   addUnit(lerpPoint(a,b,groundProgress),'▥',sideA,'Ground formation indicator A');
+   addUnit(lerpPoint(a,b,1-groundProgress),'▥',sideB,'Ground formation indicator B');
+   L.circle(mid,{radius:Math.max(250000,Math.min(850000,map.getBounds().getNorthEast().distanceTo(map.getBounds().getSouthWest())*.025)),color:'#e2bd78',weight:1,dashArray:'4 6',fillOpacity:.035}).addTo(map);
+  }
+  if(stage>=4){
+   addUnit(lerpPoint(a,b,.5),'✚',sideB,'Ceasefire / negotiation marker');
+  }
+  const count=liveMarkers.length;
+  if($('hoi-unit-count'))$('hoi-unit-count').textContent=String(count);
+  const states=[
+   ['Standby · forces not deployed','National readiness only'],
+   ['Support & logistics visible','Supply network / sustainment'],
+   ['Air activity indicators active','Air surveillance and air activity'],
+   ['Land + air + naval presence','Multi-domain pressure, schematic'],
+   ['De-escalation / settlement','Ceasefire and negotiation phase']
+  ];
+  const air=['No active sorties','Readiness posture','Air activity indicators shown','Air activity continues','Air activity winds down'];
+  const sea=['Fleet at readiness','Maritime readiness','Maritime monitoring','Naval presence indicators shown','Maritime de-escalation'];
+  const land=['Standby · unit counters inactive','Support units visible','Ground forces on readiness','Ground formation counters shown','Ground activity winds down'];
+  if($('hoi-land-state'))$('hoi-land-state').textContent=land[stage];
+  if($('hoi-land-detail'))$('hoi-land-detail').textContent=states[stage][1];
+  if($('hoi-air-state'))$('hoi-air-state').textContent=air[stage];
+  if($('hoi-air-detail'))$('hoi-air-detail').textContent=stage>=2?'✈ Aircraft counters represent broad activity, not flight paths.':'Air indicators activate as the scenario develops.';
+  if($('hoi-sea-state'))$('hoi-sea-state').textContent=sea[stage];
+  if($('hoi-sea-detail'))$('hoi-sea-detail').textContent=stage>=3?'⚓ Naval counters show regional presence, not attack routes.':'Maritime indicators activate as the scenario develops.';
+  if($('hoi-live-phase'))$('hoi-live-phase').textContent=['CRISIS','READINESS','AIR / MULTI-DOMAIN','ENDURANCE','SETTLEMENT'][stage];
+ }
  function render(){
   const old=$('wr-map');if(!old||old.dataset.hoiInstalled)return;
   old.dataset.hoiInstalled='1';old.className='wr-map';
-  old.innerHTML=`<div class="hoi-shell"><div class="hoi-map-stage"><div id="hoi-real-map" aria-label="Peta geografis dunia interaktif"></div><div class="hoi-map-hud"><span class="hoi-chip">WORLD THEATER / GEOGRAPHIC VIEW</span><span class="hoi-chip" id="hoi-day">DAY 01</span></div><div class="hoi-map-legend"><span><i class="hoi-dot a"></i>FACTION A · CAPITAL</span><span><i class="hoi-dot b"></i>FACTION B · CAPITAL</span><span>○ STRATEGIC CONTEXT</span></div></div><aside class="hoi-sidebar"><div class="hoi-side-wide"><p class="hoi-kicker">Theater intelligence</p><h3 class="hoi-side-title mt-2">Geographic overview</h3><p class="hoi-side-copy mt-2">Peta dunia berbasis OpenStreetMap. Penanda menunjukkan ibu kota sebagai orientasi geografis, bukan posisi unit atau garis depan.</p></div><div class="hoi-stat"><small>Faction A</small><strong id="hoi-a-name">—</strong></div><div class="hoi-stat"><small>Faction B</small><strong id="hoi-b-name">—</strong></div><div class="hoi-side-wide border-t border-slate-600/50 pt-3"><p class="hoi-kicker">Current strategic phase</p><h3 id="hoi-phase" class="hoi-side-title mt-2">Krisis diplomatik</h3><p id="hoi-current-event" class="hoi-side-copy mt-2">${stages[0].event}</p><p id="hoi-current-note" class="hoi-side-copy mt-2">${stages[0].note}</p></div><div class="hoi-side-wide"><p class="hoi-kicker">Event log</p><div id="hoi-event-log" class="hoi-event-log mt-2"></div></div></aside></div><div class="hoi-timeline"><div class="flex justify-between items-center gap-2"><span class="hoi-kicker">National timeline</span><span id="hoi-date-label" class="text-[10px] font-mono text-amber-100">SIMULATION DAY 01 / 43</span></div><div class="hoi-timeline-track"><div id="hoi-time-fill" class="hoi-timeline-fill"></div></div><div class="flex justify-between text-[9px] font-mono text-slate-400"><span>CRISIS</span><span>READINESS</span><span>PRESSURE</span><span>ENDURANCE</span><span>SETTLEMENT</span></div></div>`;
+  old.innerHTML=`<div class="hoi-shell"><div class="hoi-map-stage"><div id="hoi-real-map" aria-label="Peta geografis dunia interaktif"></div><div class="hoi-map-hud"><span class="hoi-chip">WORLD THEATER / GEOGRAPHIC VIEW</span><span class="hoi-chip" id="hoi-day">DAY 01</span></div><div class="hoi-live-hud"><span class="hoi-live-chip">LIVE SCENARIO <b id="hoi-live-phase">CRISIS</b></span><span class="hoi-live-chip">VISIBLE UNITS <b id="hoi-unit-count">0</b></span><span class="hoi-live-chip">SIMULATION <b>ILLUSTRATIVE</b></span></div><div class="hoi-map-legend"><span><i class="hoi-dot a"></i>FACTION A</span><span><i class="hoi-dot b"></i>FACTION B</span><span>UNIT / SUPPLY INDICATORS</span></div></div><aside class="hoi-sidebar"><div class="hoi-side-wide"><p class="hoi-kicker">Theater intelligence</p><h3 class="hoi-side-title mt-2">Geographic overview</h3><p class="hoi-side-copy mt-2">Peta dunia berbasis OpenStreetMap. Simbol unit dan jalur menunjukkan perkembangan skenario secara ilustratif, bukan posisi pasukan atau rute operasi nyata.</p></div><div class="hoi-stat"><small>Faction A</small><strong id="hoi-a-name">—</strong></div><div class="hoi-stat"><small>Faction B</small><strong id="hoi-b-name">—</strong></div><div class="hoi-side-wide border-t border-slate-600/50 pt-3"><p class="hoi-kicker">Current strategic phase</p><h3 id="hoi-phase" class="hoi-side-title mt-2">Krisis diplomatik</h3><p id="hoi-current-event" class="hoi-side-copy mt-2">${stages[0].event}</p><p id="hoi-current-note" class="hoi-side-copy mt-2">${stages[0].note}</p></div><div class="hoi-side-wide"><p class="hoi-kicker">Event log</p><div id="hoi-event-log" class="hoi-event-log mt-2"></div></div></aside></div><div class="hoi-live-panel"><div class="hoi-domain"><small>LAND / GROUND FORCES</small><strong id="hoi-land-state">Standby · unit counters inactive</strong><em id="hoi-land-detail">Menunggu perkembangan skenario</em></div><div class="hoi-domain"><small>AIR / AIR OPERATIONS</small><strong id="hoi-air-state">No active sorties</strong><em id="hoi-air-detail">Indikator pesawat belum aktif</em></div><div class="hoi-domain"><small>NAVAL / MARITIME</small><strong id="hoi-sea-state">Fleet at readiness</strong><em id="hoi-sea-detail">Konteks maritim regional</em></div></div><div class="hoi-timeline"><div class="flex justify-between items-center gap-2"><span class="hoi-kicker">National timeline</span><span id="hoi-date-label" class="text-[10px] font-mono text-amber-100">SIMULATION DAY 01 / 43</span></div><div class="hoi-timeline-track"><div id="hoi-time-fill" class="hoi-timeline-fill"></div></div><div class="flex justify-between text-[9px] font-mono text-slate-400"><span>CRISIS</span><span>READINESS</span><span>PRESSURE</span><span>ENDURANCE</span><span>SETTLEMENT</span></div></div>`;
   $('hoi-a-name').textContent=countryLabel('a');$('hoi-b-name').textContent=countryLabel('b');
   setupMap();updateStage(0);
   const title=$('tab-sim')?.querySelector('h2');if(title)title.textContent='♟ Grand Strategy Theater';
@@ -15683,6 +15762,7 @@
   activeStage=Math.max(0,Math.min(4,n));const st=stages[activeStage];
   const stageRadii=[350000,500000,800000,1100000,550000];
   circles.forEach(c=>c.setRadius(stageRadii[activeStage]));
+  drawScenarioUnits(activeStage);
   if($('hoi-day'))$('hoi-day').textContent=`DAY ${String(st.day).padStart(2,'0')}`;
   if($('hoi-phase'))$('hoi-phase').textContent=st.title;
   if($('hoi-current-event'))$('hoi-current-event').textContent=st.event;
@@ -15695,7 +15775,8 @@
  window.wrSetStage=function(n){if(typeof baseSet==='function')baseSet(n);updateStage(Math.max(0,Math.min(4,Number(n)||0)));};
  const baseRun=window.runSimulation;
  window.runSimulation=function(){if(typeof window.wrStop==='function')window.wrStop();baseRun();render();if(map){map.remove();map=null;setupMap();}updateStage(0);};
- document.addEventListener('change',e=>{if(e.target?.id==='sim-country-a'||e.target?.id==='sim-country-b'){if($('wr-map')?.dataset.hoiInstalled){if(map){map.remove();map=null;}setupMap();$('hoi-a-name').textContent=countryLabel('a');$('hoi-b-name').textContent=countryLabel('b');}}});
+ document.addEventListener('change',e=>{if(e.target?.id==='sim-country-a'||e.target?.id==='sim-country-b'){if($('wr-map')?.dataset.hoiInstalled){if(map){map.remove();map=null;}setupMap();$('hoi-a-name').textContent=countryLabel('a');$('hoi-b-name').textContent=countryLabel('b');drawScenarioUnits(activeStage);}}});
+ window.addEventListener('resize',()=>{if(map)setTimeout(()=>map.invalidateSize(),120)});
 })();
 </script>
 
