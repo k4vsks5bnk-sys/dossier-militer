@@ -15659,16 +15659,18 @@
 #tab-sim .wr-control.primary{background:#c7a96d!important;color:#111820!important;border-color:#e4c88e!important}
 @media(max-width:850px){#tab-sim .hoi-shell{grid-template-columns:1fr}#tab-sim .hoi-map-stage,#tab-sim #hoi-real-map{min-height:440px;height:440px}#tab-sim .hoi-sidebar{border-left:0;border-top:1px solid #3b4954;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tab-sim .hoi-side-wide{grid-column:1/-1}}
 @media(max-width:520px){#tab-sim .hoi-map-stage,#tab-sim #hoi-real-map{min-height:360px;height:360px}#tab-sim .hoi-sidebar{grid-template-columns:1fr}#tab-sim .hoi-side-wide{grid-column:auto}#tab-sim .hoi-map-legend{font-size:9px;gap:8px}}
-#tab-sim .wr-map{height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;background:#101820!important;border:0!important;border-radius:0!important}
-#tab-sim .wr-map:before{display:none!important}
-#tab-sim #hoi-real-map{width:100%;height:100%;min-height:0;background:#17232d}
-#tab-sim .hoi-map-stage{position:relative;min-width:0;overflow:hidden}
-#tab-sim .hoi-map-hud,#tab-sim .hoi-map-legend{z-index:700}
-#tab-sim .hoi-map-legend{pointer-events:none}
-#tab-sim .hoi-sidebar{min-width:0}
-#tab-sim .hoi-map-stage{height:570px!important}
-@media(max-width:850px){#tab-sim .hoi-map-stage{height:440px!important}}
-@media(max-width:520px){#tab-sim .hoi-map-stage{height:360px!important}}
+/* Stable simulator map layout: the outer host must retain the full grid height. */
+#tab-sim #wr-map.wr-map{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:620px!important;aspect-ratio:auto!important;overflow:hidden!important;background:#0b131d!important;border:0!important;border-radius:0!important}
+#tab-sim #wr-map.wr-map:before{display:none!important;content:none!important}
+#tab-sim #wr-map .hoi-shell{display:grid!important;grid-template-columns:minmax(0,1fr) 310px!important;min-height:620px!important;height:auto!important;align-items:stretch!important}
+#tab-sim #wr-map .hoi-map-stage{position:relative!important;display:block!important;min-width:0!important;height:620px!important;min-height:620px!important;overflow:hidden!important;background:#14232d!important}
+#tab-sim #wr-map #hoi-real-map{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;background:#14232d!important;z-index:1!important}
+#tab-sim #wr-map .hoi-map-hud,#tab-sim #wr-map .hoi-live-hud,#tab-sim #wr-map .hoi-map-legend{z-index:700!important}
+#tab-sim #wr-map .hoi-map-legend{pointer-events:none}
+#tab-sim #wr-map .hoi-sidebar{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:620px!important;overflow:hidden!important}
+#tab-sim #wr-map .leaflet-container{width:100%!important;height:100%!important;background:#14232d!important}
+@media(max-width:850px){#tab-sim #wr-map.wr-map{min-height:0!important}#tab-sim #wr-map .hoi-shell{grid-template-columns:1fr!important}#tab-sim #wr-map .hoi-map-stage{height:460px!important;min-height:460px!important}#tab-sim #wr-map .hoi-sidebar{min-height:0!important;border-left:0!important;border-top:1px solid #3b4954!important}}
+@media(max-width:520px){#tab-sim #wr-map .hoi-map-stage{height:390px!important;min-height:390px!important}#tab-sim #wr-map .hoi-sidebar{display:flex!important}}
 </style>
 <style id="hoi-gameplay-upgrade">
 #tab-sim .wr-theatre{background:#090f16!important;border:1px solid #536575!important;border-radius:10px!important;box-shadow:0 22px 70px #000b,inset 0 1px #ffffff12!important}
@@ -15856,8 +15858,10 @@
  const baseSet=window.wrSetStage;window.wrSetStage=function(n){if(typeof baseSet==='function')baseSet(n);if($('wr-map')?.dataset.hoiInstalled){pause();day=stages[Math.max(0,Math.min(4,Number(n)||0))].day;updateStage();}};
  document.addEventListener('change',e=>{if(['sim-country-a','sim-country-b'].includes(e.target?.id)&&$('wr-map')?.dataset.hoiInstalled){pause();history=[];model=freshModel();$('hoi-a-name').textContent=name('a');$('hoi-b-name').textContent=name('b');loadedGeo={};setupMap();updateStage();}});
  window.addEventListener('resize',()=>{if(map)setTimeout(()=>map.invalidateSize(),160)});
- // Keep the custom simulator mounted when the user reruns the comparison.
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{});
+ // Mount the custom theatre reliably after the simulator markup exists.
+ const mountTheatre=()=>{if(!$('wr-map'))return; if(!$('wr-map').dataset.hoiInstalled){render();} else if(map){setTimeout(()=>map.invalidateSize(),120);} };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mountTheatre,80)); else setTimeout(mountTheatre,80);
+ document.addEventListener('click',e=>{const tab=e.target.closest('[data-main="sim"]');if(tab)setTimeout(mountTheatre,180);});
 })();
 
 </script>
