@@ -58,7 +58,11 @@
                         linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
       background-size: 32px 32px;
     }
-  </style>
+  
+    .quick-link{padding:.65rem .7rem;border:1px solid rgba(255,255,255,.09);border-radius:.7rem;background:rgba(255,255,255,.025);color:#d4d4d8;text-align:left;font-size:11px;font-weight:600;transition:.18s}.quick-link:hover{border-color:rgba(217,160,74,.45);background:rgba(217,160,74,.08);color:#f4d39a}
+    .history-map-filter{padding:.4rem .7rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;color:#d4d4d8;font-size:10px}.history-map-filter.active{background:#d9a04a;color:#111827;border-color:#d9a04a;font-weight:700}
+
+</style>
 
 <style id="dossier-search-picker-style">
 .dm-picker{position:relative;min-width:0;background:#0b1016;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;}
@@ -109,11 +113,13 @@
     <!-- Navigasi Utama -->
     <div id="main-nav-scroll" aria-label="Navigasi utama — geser ke samping untuk opsi lainnya" tabindex="0" class="main-nav-scroll max-w-5xl mx-auto px-4 pb-2 flex flex-nowrap gap-1.5">
       <button data-main="archive" onclick="switchTab('archive')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition">📚 Arsip</button>
+      <button data-main="dashboard" onclick="switchTab('dashboard')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">⌂ Dashboard</button>
       <button data-main="stories" onclick="switchTab('stories')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">📖 Cerita</button>
       <button data-main="sim" onclick="switchTab('sim')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">⚔️ Simulator</button>
       <button data-main="compare" onclick="switchTab('compare')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🆚 Bandingkan</button>
       <button data-main="chokepoints" onclick="switchTab('chokepoints')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🗺️ Chokepoint</button>
       <button data-main="timeline" onclick="switchTab('timeline')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">⏳ Timeline</button>
+      <button data-main="historymap" onclick="switchTab('historymap')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🌍 Peta Sejarah</button>
       <button data-main="glossary" onclick="switchTab('glossary')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🎖️ Glosarium</button>
       <button data-main="quiz" onclick="switchTab('quiz')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🎯 Kuis</button>
       <button data-main="geopolitics" onclick="switchTab('geopolitics')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🌐 Geopolitik</button>
@@ -126,10 +132,40 @@
       <button data-main="history" onclick="switchTab('history')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🏛️ Arsip Sejarah Dunia</button>
       <button data-main="biographies" onclick="switchTab('biographies')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🎖️ Tokoh & Jenderal</button>
       <button data-main="gallery" onclick="switchTab('gallery')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🖼️ Galeri</button>
+      <button data-main="sources" onclick="switchTab('sources')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">🔎 Pusat Sumber</button>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto px-4 pt-4">
+
+    <!-- ================= DASHBOARD UTAMA ================= -->
+    <section id="tab-dashboard" class="hidden space-y-4">
+      <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#1b222b] via-[#12171d] to-[#0b1015] border border-[#d9a04a]/25 space-y-3">
+        <p class="text-[10px] font-mono-tech tracking-[.22em] text-[#e8bd73]">MILITARY HISTORY • DEFENSE DATABASE • STRATEGIC ANALYSIS</p>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">DOSSIER <span class="text-[#e8bd73]">MILITER</span></h2>
+        <p class="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">Pusat pengetahuan sejarah militer, sistem persenjataan, tokoh, konflik, dan analisis pertahanan. Jelajahi berdasarkan periode, kawasan, atau kategori.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="switchTab('equipment')" class="px-3 py-2 rounded-lg bg-[#d9a04a] text-zinc-950 text-xs font-bold">Buka ensiklopedia alutsista →</button>
+          <button onclick="switchTab('history')" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-zinc-100 text-xs font-semibold">Jelajahi arsip sejarah</button>
+        </div>
+      </div>
+      <div id="dashboard-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
+        <div class="lg:col-span-3 rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white">Jelajahi berdasarkan periode</h3><span class="text-[9px] text-zinc-500">PILIH PERIODE</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button onclick="setEra('WWII');switchTab('archive')" class="text-left rounded-xl p-3 bg-amber-500/10 border border-amber-400/20"><span class="text-lg">⚔️</span><b class="block text-xs text-amber-200 mt-1">Perang Dunia II</b><span class="text-[10px] text-zinc-400">1939–1945</span></button>
+            <button onclick="setEra('Perang Dingin');switchTab('archive')" class="text-left rounded-xl p-3 bg-sky-500/10 border border-sky-400/20"><span class="text-lg">❄️</span><b class="block text-xs text-sky-200 mt-1">Perang Dingin</b><span class="text-[10px] text-zinc-400">±1947–1991</span></button>
+            <button onclick="setEra('Modern');switchTab('archive')" class="text-left rounded-xl p-3 bg-emerald-500/10 border border-emerald-400/20"><span class="text-lg">🛰️</span><b class="block text-xs text-emerald-200 mt-1">Era Modern</b><span class="text-[10px] text-zinc-400">1991–sekarang</span></button>
+          </div>
+          <div class="border-t border-white/5 pt-3"><h3 class="text-sm font-bold text-white mb-2">Akses cepat</h3><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button onclick="switchTab('stories')" class="quick-link">📖 Cerita operasi</button><button onclick="switchTab('biographies')" class="quick-link">🎖️ Tokoh & jenderal</button><button onclick="switchTab('historymap')" class="quick-link">🌍 Peta sejarah</button><button onclick="switchTab('sim')" class="quick-link">⚔️ Simulator</button><button onclick="switchTab('compare')" class="quick-link">🆚 Bandingkan</button><button onclick="switchTab('sources')" class="quick-link">🔎 Referensi</button>
+          </div></div>
+        </div>
+        <div class="lg:col-span-2 rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white">Sorotan kronologi</h3><button onclick="switchTab('timeline')" class="text-[10px] text-[#e8bd73]">Lihat semua →</button></div><div id="dashboard-timeline" class="space-y-3"></div></div>
+      </div>
+      <div class="rounded-2xl p-4 bg-[#12171d] border border-white/10"><h3 class="text-sm font-bold text-white">Catatan penggunaan</h3><p class="text-[11px] text-zinc-400 leading-relaxed mt-1">Data sejarah dan spesifikasi dapat memiliki perbedaan antar-sumber, varian, dan periode. Periksa rujukan pada setiap entri. Estimasi simulator merupakan analisis indikatif, bukan ramalan hasil perang.</p></div>
+    </section>
 
     <!-- ================= TAB 1: ARSIP ================= -->
     <section id="tab-archive" class="space-y-4">
@@ -268,7 +304,15 @@
           <button data-tl="Modern" onclick="renderTimeline('Modern')" class="tl-tab px-2.5 py-1 rounded-lg text-[10px] font-medium text-zinc-300">Modern</button>
         </div>
       </div>
+      <input id="timeline-search" oninput="renderTimeline(window.currentTimelineEra || 'all')" placeholder="Cari tahun, peristiwa, atau kata kunci..." class="w-full bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-500">
       <div id="timeline-container" class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-3"></div>
+    </section>
+
+    <!-- ================= PETA SEJARAH ================= -->
+    <section id="tab-historymap" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10"><h2 class="text-base sm:text-lg font-bold text-white">🌍 Peta Sejarah Militer Interaktif</h2><p class="text-[11px] text-zinc-400 mt-1">Lokasi peristiwa besar yang ditandai sebagai kawasan atau kota referensi. Marker bukan garis depan, posisi unit, atau batas wilayah historis.</p></div>
+      <div class="rounded-2xl p-3 bg-[#12171d] border border-white/10 space-y-2"><div class="flex flex-wrap gap-2"><button class="history-map-filter active" onclick="filterHistoryMap('all',this)">Semua era</button><button class="history-map-filter" onclick="filterHistoryMap('WWII',this)">WWII</button><button class="history-map-filter" onclick="filterHistoryMap('Perang Dingin',this)">Perang Dingin</button><button class="history-map-filter" onclick="filterHistoryMap('Modern',this)">Modern</button></div><div id="history-map" class="w-full h-[360px] sm:h-[470px] rounded-xl overflow-hidden border border-white/10 bg-zinc-950"><div class="h-full flex items-center justify-center text-xs text-zinc-500">Memuat peta sejarah...</div></div><p class="text-[9px] text-zinc-500">Peta dasar © OpenStreetMap contributors / CARTO. Titik lokasi merupakan penanda geografis umum untuk konteks pendidikan.</p></div>
+      <div id="history-map-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </section>
 
     <!-- ================= TAB 7: GLOSARIUM ================= -->
@@ -420,6 +464,12 @@
       </div>
       <div id="gallery-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
       <p class="text-[10px] text-zinc-500">Periksa lisensi dan atribusi pada halaman sumber gambar sebelum menggunakan foto di luar website ini. Gambar tidak disimpan di server website; browser memuatnya dari sumber eksternal.</p>
+    </section>
+
+    <section id="tab-sources" class="hidden space-y-4">
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10"><h2 class="text-base sm:text-lg font-bold text-white">🔎 Pusat Referensi & Sumber</h2><p class="text-[11px] text-zinc-400 mt-1">Indeks rujukan yang tercantum di database. Sumber tetap perlu dibaca dalam konteks entri masing-masing; keberadaan tautan bukan otomatis validasi atas semua klaim.</p></div>
+      <div class="flex flex-col sm:flex-row gap-2"><input id="source-search" oninput="renderSourceDirectory()" placeholder="Cari lembaga, dokumen, atau domain..." class="flex-1 bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100"><select id="source-group" onchange="renderSourceDirectory()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200"><option value="all">Semua kategori</option></select></div>
+      <div class="flex justify-between text-[10px] text-zinc-500"><span id="source-count">Mengindeks sumber...</span><span>Referensi dari database lokal</span></div><div id="source-directory" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
     </section>
 
   </main>
@@ -3105,13 +3155,15 @@
 
     // === RENDER TIMELINE ===
     window.renderTimeline = (eraFilter = "all") => {
+      window.currentTimelineEra = eraFilter;
       document.querySelectorAll(".tl-tab").forEach(btn => {
         const active = btn.dataset.tl === eraFilter;
         btn.className = active
           ? "tl-tab px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-[#d9a04a] text-zinc-950"
           : "tl-tab px-2.5 py-1 rounded-lg text-[10px] font-medium text-zinc-300";
       });
-      const list = eraFilter === "all" ? TIMELINE_DATA : TIMELINE_DATA.filter(t => t.era === eraFilter);
+      const query = (document.getElementById("timeline-search")?.value || "").trim().toLowerCase();
+      const list = (eraFilter === "all" ? TIMELINE_DATA : TIMELINE_DATA.filter(t => t.era === eraFilter)).filter(t => [t.year,t.title,t.desc,t.era].join(" ").toLowerCase().includes(query)).slice().sort((a,b)=>Number(String(a.year).match(/\d{4}/)?.[0]||0)-Number(String(b.year).match(/\d{4}/)?.[0]||0));
       document.getElementById("timeline-container").innerHTML = list.map(t => {
         const dotCls = t.era === "Modern" ? "bg-emerald-400" : t.era === "Perang Dingin" ? "bg-sky-400" : "bg-amber-400";
         const badgeCls = t.era === "Modern" ? "text-emerald-300" : t.era === "Perang Dingin" ? "text-sky-300" : "text-amber-300";
@@ -3528,11 +3580,12 @@
     };
 
     window.switchTab = (tab) => {
-      ["archive", "stories", "sim", "compare", "chokepoints", "timeline", "glossary", "quiz", "geopolitics", "countries", "industry", "technology", "alliances", "gallery", "equipment", "history", "biographies"].forEach((t) => {
+      ["archive", "dashboard", "stories", "sim", "compare", "chokepoints", "timeline", "historymap", "glossary", "quiz", "geopolitics", "countries", "industry", "technology", "alliances", "gallery", "equipment", "history", "biographies", "sources"].forEach((t) => {
         const el = document.getElementById(`tab-${t}`);
         if (el) el.classList.toggle("hidden", t !== tab);
       });
       if (tab === "geopolitics" && conflictMapInstance) requestAnimationFrame(() => conflictMapInstance.invalidateSize());
+      if (tab === "historymap") requestAnimationFrame(() => initHistoryMap());
       document.querySelectorAll(".main-tab").forEach((btn) => {
         const active = btn.dataset.main === tab;
         btn.className = active
@@ -15084,6 +15137,42 @@
     function renderGallery(){document.getElementById('gallery-container').innerHTML=GALLERY_DATA.map(x=>`<article class="dossier-card rounded-xl p-2 space-y-1.5">${addOnImage(x.id,x.wiki,x.title)}<p class="text-[10px] font-bold text-zinc-100">${esc(x.title)}</p><p class="text-[9px] text-zinc-500">${esc(x.type)}</p></article>`).join('');loadAddonImages();}
 
 
+    // === DASHBOARD, PETA SEJARAH & INDEKS REFERENSI ===
+    const HISTORY_MAP_POINTS = [
+      {name:"Normandia",coords:[49.35,-0.75],era:"WWII",year:"1944",desc:"Pendaratan Sekutu di Normandia; kawasan operasi, bukan titik pendaratan tunggal."},
+      {name:"Stalingrad / Volgograd",coords:[48.7,44.5],era:"WWII",year:"1942–1943",desc:"Pertempuran Stalingrad di Front Timur."},
+      {name:"Pearl Harbor",coords:[21.36,-157.95],era:"WWII",year:"1941",desc:"Serangan Jepang terhadap pangkalan Angkatan Laut AS."},
+      {name:"Midway",coords:[28.2,-177.35],era:"WWII",year:"1942",desc:"Pertempuran laut dan udara di Pasifik Tengah."},
+      {name:"Berlin",coords:[52.52,13.405],era:"WWII",year:"1945",desc:"Pertempuran Berlin pada fase akhir perang di Eropa."},
+      {name:"Korea",coords:[37.5,127.5],era:"Perang Dingin",year:"1950–1953",desc:"Perang Korea; lokasi kawasan semenanjung."},
+      {name:"Kuba",coords:[23.1,-82.4],era:"Perang Dingin",year:"1962",desc:"Krisis Rudal Kuba dan ketegangan nuklir."},
+      {name:"Vietnam",coords:[16.0,107.5],era:"Perang Dingin",year:"1955–1975",desc:"Perang Vietnam; penanda kawasan nasional."},
+      {name:"Kabul",coords:[34.53,69.17],era:"Perang Dingin",year:"1979–1989",desc:"Perang Soviet–Afghanistan; penanda ibu kota."},
+      {name:"Baghdad",coords:[33.31,44.36],era:"Modern",year:"2003",desc:"Invasi Irak 2003 dan fase awal perang."},
+      {name:"Kyiv",coords:[50.45,30.52],era:"Modern",year:"2022–sekarang",desc:"Perang Rusia–Ukraina; penanda ibu kota dan konteks nasional."},
+      {name:"Gaza",coords:[31.4,34.4],era:"Modern",year:"2023–sekarang",desc:"Perang Gaza; titik kawasan umum, bukan garis depan."}
+    ];
+    let historyMapInstance=null, historyMapLayer=null;
+    window.filterHistoryMap=(era,btn)=>{document.querySelectorAll('.history-map-filter').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderHistoryMapPoints(era);};
+    function renderHistoryMapPoints(era='all'){
+      const rows=era==='all'?HISTORY_MAP_POINTS:HISTORY_MAP_POINTS.filter(x=>x.era===era);
+      const list=document.getElementById('history-map-list');if(list)list.innerHTML=rows.map(x=>`<article class="rounded-xl p-3 bg-[#12171d] border border-white/10"><div class="flex justify-between gap-2"><b class="text-xs text-white">${esc(x.name)}</b><span class="text-[9px] text-[#e8bd73]">${esc(x.year)}</span></div><p class="text-[10px] text-zinc-400 mt-1">${esc(x.era)} • ${esc(x.desc)}</p></article>`).join('');
+      if(historyMapLayer&&historyMapInstance){historyMapLayer.clearLayers();rows.forEach(x=>L.circleMarker(x.coords,{radius:6,color:'#e8bd73',weight:1.5,fillColor:'#d9a04a',fillOpacity:.9}).addTo(historyMapLayer).bindPopup(`<b>${esc(x.name)}</b><br>${esc(x.year)} • ${esc(x.era)}<br>${esc(x.desc)}`));}
+    }
+    window.initHistoryMap=()=>{const el=document.getElementById('history-map');if(!el||!window.L)return;if(historyMapInstance){historyMapInstance.invalidateSize();return;}historyMapInstance=L.map(el,{scrollWheelZoom:false}).setView([27,25],2);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:18}).addTo(historyMapInstance);historyMapLayer=L.layerGroup().addTo(historyMapInstance);renderHistoryMapPoints('all');};
+    function renderDashboard(){
+      const stats=[['Alutsista',EQUIPMENT_DATABASE.length,'🛠️','equipment'],['Arsip sejarah',WORLD_HISTORY_ARCHIVE.length,'🏛️','history'],['Tokoh',BIOGRAPHY_DATABASE.length,'🎖️','biographies'],['Operasi & cerita', (typeof OPERATION_STORIES!=='undefined'?OPERATION_STORIES.length:(typeof STORIES_DATABASE!=='undefined'?STORIES_DATABASE.length:0)),'📖','stories']];
+      const el=document.getElementById('dashboard-stats');if(el)el.innerHTML=stats.map(x=>`<button onclick="switchTab('${x[3]}')" class="text-left rounded-xl p-3 bg-[#12171d] border border-white/10 hover:border-[#d9a04a]/40"><span class="text-lg">${x[2]}</span><b class="block text-xl text-white mt-1">${Number(x[1]).toLocaleString('id-ID')}</b><span class="text-[10px] text-zinc-400">${x[0]}</span></button>`).join('');
+      const t=document.getElementById('dashboard-timeline');if(t)t.innerHTML=TIMELINE_DATA.slice().sort((a,b)=>Number(String(b.year).match(/\d{4}/)?.[0]||0)-Number(String(a.year).match(/\d{4}/)?.[0]||0)).slice(0,4).map(x=>`<div class="border-l-2 border-[#d9a04a]/50 pl-3"><p class="text-[9px] text-[#e8bd73] font-mono-tech">${esc(x.year)} • ${esc(x.era)}</p><b class="text-xs text-white">${esc(x.title)}</b><p class="text-[10px] text-zinc-400 mt-0.5 line-clamp-2">${esc(x.desc)}</p></div>`).join('');
+    }
+    function collectSourceRows(){
+      const groups=[['Alutsista',EQUIPMENT_DATABASE],['Sejarah dunia',WORLD_HISTORY_ARCHIVE],['Tokoh',BIOGRAPHY_DATABASE],['Negara',COUNTRY_PROFILES],['Konflik',DOSSIER_CONFLICTS],['Industri',INDUSTRY_DATA],['Teknologi',TECHNOLOGY_DATA],['Aliansi',ALLIANCE_DATA],['Chokepoint',CHOKEPOINTS_DATA]];const out=[];const seen=new Set();
+      groups.forEach(([group,arr])=>(arr||[]).forEach(item=>{const raw=item.sources||item.source||[];const list=Array.isArray(raw)?raw:[raw];list.forEach(v=>{let title='',url='';if(Array.isArray(v)){title=String(v[0]||'');url=String(v[1]||'');}else if(v&&typeof v==='object'){title=String(v.title||v.name||v.label||'');url=String(v.url||v.href||'');}else if(typeof v==='string'){url=v;title=v;}if(!title&&!url)return;const key=(title+'|'+url).toLowerCase();if(seen.has(key))return;seen.add(key);out.push({title:title||url,url,group,entry:item.title||item.name||item.id||'Entri database'});});}));return out;
+    }
+    let SOURCE_ROWS=[];
+    window.renderSourceDirectory=()=>{const q=(document.getElementById('source-search')?.value||'').toLowerCase();const g=document.getElementById('source-group')?.value||'all';const rows=SOURCE_ROWS.filter(x=>(g==='all'||x.group===g)&&[x.title,x.url,x.group,x.entry].join(' ').toLowerCase().includes(q));const el=document.getElementById('source-directory');if(el)el.innerHTML=rows.map(x=>`<article class="rounded-xl p-3 bg-[#12171d] border border-white/10"><div class="flex justify-between gap-2"><b class="text-xs text-white">${esc(x.title)}</b><span class="text-[9px] text-[#e8bd73]">${esc(x.group)}</span></div><p class="text-[10px] text-zinc-500 mt-1">Terkait: ${esc(x.entry)}</p>${/^https?:\/\//i.test(x.url)?`<a class="text-[10px] text-sky-300 underline break-all" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a>`:`<p class="text-[10px] text-zinc-400 break-all">${esc(x.url)}</p>`}</article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada referensi yang cocok.</p>';const count=document.getElementById('source-count');if(count)count.textContent=`${rows.length} dari ${SOURCE_ROWS.length} referensi unik`;};
+    function initSourceDirectory(){SOURCE_ROWS=collectSourceRows();const sel=document.getElementById('source-group');if(sel)sel.innerHTML='<option value="all">Semua kategori</option>'+[...new Set(SOURCE_ROWS.map(x=>x.group))].sort().map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');renderSourceDirectory();}
+
     // Init
     (function init() {
       const countries = [...new Set(ARCHIVE_DATA.map((d) => d.country))].sort();
@@ -15108,6 +15197,8 @@
       renderTechnologies();
       renderAlliances();
       renderGallery();
+      renderDashboard();
+      initSourceDirectory();
       const eqCats=[...new Set(EQUIPMENT_DATABASE.map(x=>x.category))].sort();
       document.getElementById('equipment-category').innerHTML='<option value="all">Semua kategori</option>'+eqCats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
       const eqCountries=[...new Set(EQUIPMENT_DATABASE.map(x=>x.country))].sort();
