@@ -164,7 +164,7 @@
     <section id="tab-sim" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">⚔️ War Room Simulator</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Pilih dua negara & medan konflik untuk melihat perbandingan detail, profil kedua negara, serta kronologi realistis apa yang dilakukan Negara A terlebih dahulu.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Pilih dua negara dan skenario. Simulator akan memberi putusan, alasan keunggulan, faktor pembalik, dan gambaran hasil strategis—bukan sekadar angka.</p>
       </div>
 
       <div class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-4">
@@ -201,7 +201,7 @@
     <section id="tab-compare" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🆚 Mode Bandingkan (Head-to-Head)</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Pilih dua alutsista, rudal, aliansi, intelijen, atau tokoh untuk dibandingkan berdampingan.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Bandingkan spesifikasi dan faktor tempur, lalu dapatkan kesimpulan siapa yang lebih diunggulkan, alasannya, dan apa yang bisa membalikkan hasil.</p>
       </div>
       <div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -3194,9 +3194,9 @@
 
       const combatCategories = ["aircraft", "armor", "missiles", "submarines", "warships", "units"];
       const scenarioLabel = {
-        balanced: "pertemuan langsung dengan kondisi awal relatif setara",
-        offense: "A menyerang dan B bertahan; hasil sangat dipengaruhi medan serta kesiapan pertahanan",
-        support: "kedua pihak memperoleh dukungan komando, sensor, logistik, dan unsur pendukung yang tersedia"
+        balanced: "kontak langsung dengan kesiapan dan jumlah yang diasumsikan setara",
+        offense: "A berperan menyerang dan B bertahan; konteks medan serta kesiapan sangat menentukan",
+        support: "keduanya didukung unsur komando, sensor, logistik, dan sistem pendukung yang tersedia"
       }[scenario];
       const prosA = Array.isArray(itemA.pros) ? itemA.pros : [];
       const prosB = Array.isArray(itemB.pros) ? itemB.pros : [];
@@ -3204,52 +3204,74 @@
       const consB = Array.isArray(itemB.cons) ? itemB.cons : [];
       const sameDomain = itemA.category === itemB.category && combatCategories.includes(itemA.category);
       const sameEra = itemA.era === itemB.era;
-      const hasEvidence = prosA.length + consA.length >= 2 && prosB.length + consB.length >= 2;
-      let verdictTitle = "Belum dapat ditentukan secara bertanggung jawab";
+      const specCountA = Object.keys(itemA.specs || {}).length;
+      const specCountB = Object.keys(itemB.specs || {}).length;
+      const evidenceA = prosA.length + consA.length + Math.min(specCountA, 8);
+      const evidenceB = prosB.length + consB.length + Math.min(specCountB, 8);
+      const clean = (x) => String(x || "").toLowerCase();
+      const textA = clean([itemA.summary, itemA.role, ...prosA, ...consA, ...Object.values(itemA.specs || {})].join(" "));
+      const textB = clean([itemB.summary, itemB.role, ...prosB, ...consB, ...Object.values(itemB.specs || {})].join(" "));
+      const domainTerms = {
+        aircraft: ["radar", "sensor", "siluman", "stealth", "jangkauan", "range", "kecepatan", "speed", "payload", "muatan", "manuver", "maneuver", "mesin", "engine", "rudal", "missile", "avionik"],
+        armor: ["lapis baja", "armor", "meriam", "gun", "kanon", "mobilitas", "mobility", "mesin", "perlindungan", "protection", "sensor", "aktif", "aktif protection"],
+        missiles: ["jangkauan", "range", "kecepatan", "speed", "pemandu", "guidance", "radar", "infrared", "hulu ledak", "warhead", "intersepsi", "interceptor"],
+        submarines: ["senyap", "akustik", "sonar", "kedalaman", "depth", "daya tahan", "endurance", "torpedo", "rudal", "propulsi", "reaktor"],
+        warships: ["radar", "sonar", "pertahanan udara", "anti-kapal", "anti kapal", "anti-kapal selam", "anti kapal selam", "jangkauan", "range", "kecepatan", "speed", "helikopter", "rudal", "missile"],
+        units: ["personel", "pelatihan", "training", "pengalaman", "logistik", "mobilitas", "artileri", "kendaraan", "komunikasi", "intelijen"]
+      };
+      const terms = domainTerms[itemA.category] || [];
+      const matches = (txt) => terms.filter(t => txt.includes(t));
+      const matchA = matches(textA), matchB = matches(textB);
+      const scenarioBoostA = scenario === "offense" ? (textA.includes("serang") || textA.includes("offensive") ? 1 : 0) : scenario === "support" ? (textA.includes("sensor") || textA.includes("logistik") || textA.includes("komando") ? 1 : 0) : 0;
+      const scenarioBoostB = scenario === "offense" ? (textB.includes("pertahan") || textB.includes("defens") ? 1 : 0) : scenario === "support" ? (textB.includes("sensor") || textB.includes("logistik") || textB.includes("komando") ? 1 : 0) : 0;
+      // Ini indeks kelengkapan faktor yang terdokumentasi, bukan probabilitas atau performa teknis.
+      const signalA = prosA.length * 1.4 + Math.min(specCountA, 8) * .45 + matchA.length * .35 - consA.length * .55 + scenarioBoostA;
+      const signalB = prosB.length * 1.4 + Math.min(specCountB, 8) * .45 + matchB.length * .35 - consB.length * .55 + scenarioBoostB;
+      const gap = signalA - signalB;
+      const enoughEvidence = evidenceA >= 3 && evidenceB >= 3;
+      let verdictTitle = "Belum ada pemenang yang bisa dipastikan";
       let verdictTone = "text-amber-300";
-      let verdictBody = "Arsip belum memuat cukup data yang sebanding untuk menetapkan pihak yang lebih mungkin menang. Sistem tidak akan mengarang skor atau persentase kemenangan.";
-      let confidence = "Rendah — data pembanding terbatas";
+      let verdictBody = "Arsip belum cukup untuk menetapkan keunggulan yang bertanggung jawab. Lengkapi data varian, sensor, persenjataan, kesiapan, dan rekam operasi.";
+      let confidence = "Rendah — bukti pembanding terbatas";
+      let outcome = "Hasil sangat bergantung pada konfigurasi dan keadaan nyata.";
       if (!combatCategories.includes(itemA.category) || !combatCategories.includes(itemB.category)) {
-        verdictBody = "Prediksi menang-kalah hanya diterapkan pada alutsista dan satuan tempur yang sejenis. Untuk tokoh, aliansi, atau intelijen, perbandingan spesifikasi tidak dapat diterjemahkan langsung menjadi duel fisik.";
+        verdictBody = "Salah satu objek bukan platform atau satuan tempur yang dapat dibandingkan sebagai konfrontasi langsung. Perbandingan tetap menampilkan profil, tetapi tidak menyimpulkan pemenang duel.";
       } else if (!sameDomain) {
-        verdictBody = "Keduanya berasal dari kategori berbeda. Hasil konfrontasi lintas-domain membutuhkan konteks misi, jarak deteksi, kesiapan, jumlah unit, dan dukungan gabungan; perbandingan langsung dari arsip ini belum cukup.";
-      } else if (!sameEra) {
-        verdictBody = "Keduanya berasal dari era berbeda. Perbandingan teknologi lintas zaman tanpa menetapkan tahun, konfigurasi, sensor, persenjataan, dan aturan keterlibatan akan menyesatkan.";
-      } else if (!hasEvidence) {
-        verdictBody = "Salah satu atau kedua entri belum memiliki uraian kelebihan dan keterbatasan yang cukup rinci. Lengkapi data teknis serta rekam operasional sebelum prediksi dibuat.";
-      } else {
-        const edgeA = prosA.length - consA.length;
-        const edgeB = prosB.length - consB.length;
-        const gap = edgeA - edgeB;
-        if (gap >= 2) {
-          verdictTitle = `${itemA.name} lebih diunggulkan`;
-          verdictTone = "text-sky-300";
-          verdictBody = `Dalam skenario ${scenarioLabel}, data arsip yang tersedia menunjukkan keunggulan kualitatif pada ${itemA.name}. Ini bukan jaminan kemenangan: faktor pilot/awak, varian, kondisi teknis, taktik, medan, dan dukungan dapat mengubah hasil.`;
-        } else if (gap <= -2) {
-          verdictTitle = `${itemB.name} lebih diunggulkan`;
-          verdictTone = "text-rose-300";
-          verdictBody = `Dalam skenario ${scenarioLabel}, data arsip yang tersedia menunjukkan keunggulan kualitatif pada ${itemB.name}. Ini bukan jaminan kemenangan: faktor pilot/awak, varian, kondisi teknis, taktik, medan, dan dukungan dapat mengubah hasil.`;
-        } else {
-          verdictTitle = "Pertarungan relatif berimbang / belum ada pemenang jelas";
-          verdictBody = `Kelebihan dan keterbatasan yang tercatat belum menunjukkan selisih yang cukup kuat. Dalam skenario ${scenarioLabel}, hasil kemungkinan sangat bergantung pada kondisi nyata dan detail konfigurasi.`;
+        verdictBody = "Keduanya berasal dari domain berbeda. Tidak ada duel langsung yang adil tanpa menetapkan misi, lingkungan, jumlah unit, dukungan gabungan, dan aturan keterlibatan. Kesimpulan di bawah hanya menunjukkan kelengkapan faktor yang tercatat, bukan hasil pertempuran lintas-domain.";
+        if (enoughEvidence && Math.abs(gap) >= 1.5) {
+          verdictTitle = gap > 0 ? `${itemA.name} memiliki keunggulan data yang terdokumentasi` : `${itemB.name} memiliki keunggulan data yang terdokumentasi`;
+          verdictTone = gap > 0 ? "text-sky-300" : "text-rose-300";
         }
-        confidence = "Rendah–sedang — indikasi kualitatif dari jumlah faktor yang terdokumentasi, bukan simulasi teknis tervalidasi";
+      } else if (!enoughEvidence) {
+        verdictBody = "Salah satu atau kedua entri masih kekurangan spesifikasi dan uraian kelebihan/keterbatasan. Sistem tidak akan mengubah data kosong menjadi keunggulan.";
+      } else if (Math.abs(gap) < 1.15) {
+        verdictTitle = "Pertarungan relatif berimbang";
+        verdictTone = "text-amber-300";
+        verdictBody = `Berdasarkan faktor yang tertulis, belum ada dasar kuat untuk mengunggulkan salah satu. Dalam skenario ${scenarioLabel}, hasil dapat berubah karena awak, varian, kesiapan, cuaca, medan, jarak deteksi, dan dukungan.`;
+        outcome = "Tidak ada pemenang yang jelas; faktor situasional kemungkinan menjadi penentu.";
+        confidence = "Sedang-rendah — data ada, tetapi tidak menunjukkan selisih yang kuat";
+      } else {
+        const winner = gap > 0 ? itemA : itemB;
+        const loser = gap > 0 ? itemB : itemA;
+        verdictTitle = `${winner.name} lebih diunggulkan`;
+        verdictTone = gap > 0 ? "text-sky-300" : "text-rose-300";
+        verdictBody = `Untuk skenario ${scenarioLabel}, ${winner.name} mendapat indikasi keunggulan kualitatif dari faktor yang tercatat di arsip dibanding ${loser.name}. Ini adalah jawaban analitis berdasarkan dokumentasi yang tersedia, bukan jaminan menang atau hasil uji tempur.`;
+        outcome = `${winner.name} menjadi pilihan yang lebih diunggulkan dalam kondisi asumsi ini. ${loser.name} tetap dapat unggul bila faktor yang belum tercatat—misalnya varian, kesiapan, awak, taktik, atau dukungan—berpihak kepadanya.`;
+        confidence = Math.abs(gap) >= 3 ? "Sedang — selisih faktor terdokumentasi cukup terlihat; bukan probabilitas" : "Rendah–sedang — indikasi ada, tetapi selisihnya terbatas";
       }
       const listBlock = (label, arr, color) => `<div class="space-y-1"><p class="text-[10px] font-mono-tech uppercase ${color}">${label}</p>${arr.length ? `<ul class="list-disc pl-4 space-y-1 text-[11px] text-zinc-300">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="text-[11px] text-zinc-500">Belum tersedia dalam arsip.</p>`}</div>`;
+      const signalBar = (label, countA, countB) => `<div class="space-y-1"><div class="flex justify-between text-[10px] text-zinc-400"><span>${esc(itemA.name)}: ${countA}</span><span>${esc(label)}</span><span>${esc(itemB.name)}: ${countB}</span></div><div class="h-1.5 rounded-full bg-zinc-900 flex overflow-hidden"><div class="bg-sky-500" style="width:${(countA / Math.max(1,countA+countB))*100}%"></div><div class="bg-rose-500" style="width:${(countB / Math.max(1,countA+countB))*100}%"></div></div></div>`;
       verdict.innerHTML = `
-        <section class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-[#d9a04a]/30 space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-bold text-white">⚖️ Estimasi hasil konfrontasi</h3><span class="text-[9px] font-mono-tech text-[#e8bd73] border border-[#d9a04a]/30 rounded-full px-2 py-1">ANALISIS KUALITATIF</span></div>
-          <p class="text-[10px] text-zinc-400">Skenario: ${esc(scenarioLabel)}.</p>
-          <h4 class="text-lg font-bold ${verdictTone}">${esc(verdictTitle)}</h4>
-          <p class="text-xs text-zinc-300 leading-relaxed">${esc(verdictBody)}</p>
-          <div class="rounded-xl bg-zinc-950/70 border border-white/10 p-3"><p class="text-[9px] text-zinc-500 uppercase font-mono-tech">Tingkat keyakinan</p><p class="text-xs text-zinc-200 mt-1">${esc(confidence)}</p></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${listBlock(`Faktor pendukung ${itemA.name}`, prosA, "text-sky-300")}
-            ${listBlock(`Faktor pendukung ${itemB.name}`, prosB, "text-rose-300")}
-            ${listBlock(`Risiko / kelemahan ${itemA.name}`, consA, "text-amber-300")}
-            ${listBlock(`Risiko / kelemahan ${itemB.name}`, consB, "text-amber-300")}
-          </div>
-          <p class="text-[10px] text-zinc-500 leading-relaxed border-t border-white/10 pt-2">Catatan metodologi: label keunggulan memakai keseimbangan jumlah faktor positif dan keterbatasan yang tertulis pada entri, bukan model fisika atau simulasi tempur. Pilihan skenario memberi konteks asumsi, tetapi belum mengubah skor matematis. Hasil bukan probabilitas kemenangan. Perbedaan varian, awak, kesiapan, jumlah unit, cuaca, medan, jaringan sensor, dukungan, aturan keterlibatan, dan kualitas data dapat mengubah hasil. Data yang belum tersedia tidak dianggap sebagai keunggulan.</p>
+        <section class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-[#d9a04a]/30 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-sm font-bold text-white">🏁 HASIL AKHIR ANALISIS</h3><span class="text-[9px] font-mono-tech text-[#e8bd73] border border-[#d9a04a]/30 rounded-full px-2 py-1">PUTUSAN KUALITATIF</span></div>
+          <p class="text-[10px] text-zinc-400">Asumsi: ${esc(scenarioLabel)}.</p>
+          <div class="rounded-xl bg-zinc-950/70 border border-white/10 p-4 space-y-2"><p class="text-[9px] uppercase tracking-widest text-zinc-500">Kesimpulan</p><h4 class="text-xl sm:text-2xl font-black ${verdictTone}">${esc(verdictTitle)}</h4><p class="text-xs text-zinc-300 leading-relaxed">${esc(verdictBody)}</p><div class="pt-2 border-t border-white/10"><p class="text-[9px] uppercase text-[#e8bd73] tracking-wider">Jawaban singkat</p><p class="text-sm font-semibold text-white mt-1">${esc(outcome)}</p></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="rounded-xl p-3 bg-sky-500/5 border border-sky-500/20"><p class="text-[10px] text-sky-300 font-bold">${esc(itemA.name)}</p><p class="text-xs text-zinc-300 mt-1">${prosA.length} kelebihan • ${consA.length} keterbatasan • ${specCountA} bidang spesifikasi</p><p class="text-[10px] text-zinc-500 mt-1">${matchA.length} istilah relevan ditemukan dalam data</p></div><div class="rounded-xl p-3 bg-rose-500/5 border border-rose-500/20"><p class="text-[10px] text-rose-300 font-bold">${esc(itemB.name)}</p><p class="text-xs text-zinc-300 mt-1">${prosB.length} kelebihan • ${consB.length} keterbatasan • ${specCountB} bidang spesifikasi</p><p class="text-[10px] text-zinc-500 mt-1">${matchB.length} istilah relevan ditemukan dalam data</p></div></div>
+          ${signalBar("Kelengkapan bukti (indikatif)", evidenceA, evidenceB)}
+          <div class="rounded-xl bg-zinc-950/60 border border-white/10 p-3"><p class="text-[9px] uppercase text-zinc-500">Tingkat keyakinan</p><p class="text-xs text-zinc-200 mt-1">${esc(confidence)}</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${listBlock(`Kelebihan ${itemA.name}`, prosA, "text-sky-300")}${listBlock(`Kelebihan ${itemB.name}`, prosB, "text-rose-300")}${listBlock(`Keterbatasan ${itemA.name}`, consA, "text-amber-300")}${listBlock(`Keterbatasan ${itemB.name}`, consB, "text-amber-300")}</div>
+          <div class="rounded-xl p-3 bg-[#d9a04a]/5 border border-[#d9a04a]/20"><p class="text-[10px] uppercase text-[#e8bd73] font-bold">Apa yang bisa membalikkan hasil?</p><p class="text-xs text-zinc-300 mt-1">Varian yang dibandingkan, kualitas awak, kesiapan dan perawatan, jumlah unit, medan, cuaca, jarak deteksi, kualitas intelijen, jaringan dukungan, serta aturan keterlibatan. Jika data ini tidak tersedia, hasil harus dianggap sementara.</p></div>
+          <p class="text-[10px] text-zinc-500 leading-relaxed border-t border-white/10 pt-2">Metode: kesimpulan memakai sinyal dokumentasi dari spesifikasi, kelebihan, keterbatasan, dan istilah domain yang relevan. Angka di panel adalah hitungan kelengkapan data, bukan skor kemampuan, rasio kill, atau persentase kemenangan. Untuk lintas-era atau lintas-domain, hasil harus dibaca lebih hati-hati.</p>
         </section>`;
     };
 
@@ -3935,144 +3957,79 @@
       const idA = document.getElementById("sim-country-a").value;
       const idB = document.getElementById("sim-country-b").value;
       const scen = document.getElementById("sim-scenario").value;
-      const a = SIM_COUNTRIES.find((c) => c.id === idA);
-      const b = SIM_COUNTRIES.find((c) => c.id === idB);
-
+      const a = SIM_COUNTRIES.find(c => c.id === idA);
+      const b = SIM_COUNTRIES.find(c => c.id === idB);
       const out = document.getElementById("sim-result");
       out.classList.remove("hidden");
-
-      if (idA === idB) {
-        out.innerHTML = `<div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 text-xs text-zinc-300">Pilih dua negara yang berbeda untuk menjalankan simulasi.</div>`;
+      if (!a || !b || idA === idB) {
+        out.innerHTML = `<div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 text-sm text-amber-200">Pilih dua negara yang berbeda agar analisis bisa dijalankan.</div>`;
         return;
       }
-
       const weights = {
-        total: { land: 0.25, air: 0.30, sea: 0.25, log: 0.20 },
-        air: { land: 0.10, air: 0.55, sea: 0.15, log: 0.20 },
-        naval: { land: 0.10, air: 0.25, sea: 0.45, log: 0.20 },
-        defense: { land: 0.35, air: 0.20, sea: 0.15, log: 0.30 }
+        total: { land: .25, air: .30, sea: .25, log: .20 },
+        air: { land: .10, air: .55, sea: .15, log: .20 },
+        naval: { land: .10, air: .25, sea: .45, log: .20 },
+        defense: { land: .35, air: .20, sea: .15, log: .30 }
       }[scen];
-
-      const scoreA = a.land * weights.land + a.air * weights.air + a.sea * weights.sea + a.log * weights.log;
-      let scoreB = b.land * weights.land + b.air * weights.air + b.sea * weights.sea + b.log * weights.log;
-      if (scen === "defense") scoreB += 10;
-
-      const total = scoreA + scoreB;
-      const pctA = Math.round((scoreA / total) * 100);
-      const pctB = 100 - pctA;
-      const winner = pctA >= pctB ? a : b;
-      const diff = Math.abs(pctA - pctB);
-
-      const bar = (label, vA, vB) => `
-        <div class="space-y-1">
-          <div class="flex justify-between text-[11px]">
-            <span class="text-sky-300 font-semibold">${a.flag} ${vA}</span>
-            <span class="text-zinc-400 font-mono-tech uppercase text-[10px]">${label}</span>
-            <span class="text-rose-300 font-semibold">${vB} ${b.flag}</span>
-          </div>
-          <div class="h-2 rounded-full bg-zinc-900 overflow-hidden flex">
-            <div style="width:${(vA / (vA + vB)) * 100}%" class="bg-sky-500 h-full"></div>
-            <div style="width:${(vB / (vA + vB)) * 100}%" class="bg-rose-500 h-full"></div>
-          </div>
-        </div>`;
-
-      const scenLabel = {
-        total: "Perang Terbuka (Semua Domain)",
-        air: "Perebutan Superioritas Udara",
-        naval: "Blokade Laut & Tekanan Amfibi",
-        defense: "Perang Bertahan / Gerilya di Wilayah Negara B"
-      }[scen];
-
-      const outcomeText = diff < 8
-        ? `Konflik diperkirakan berjalan <strong>sangat sengit dan buntu (stalemate)</strong>. Keduanya punya keunggulan di domain berbeda sehingga faktor logistik, ekonomi, dan aliansi menjadi penentu utama.`
-        : `Secara konvensional, <strong>${winner.flag} ${winner.name}</strong> diproyeksikan unggul (${Math.max(pctA, pctB)}% vs ${Math.min(pctA, pctB)}%) pada skenario <em>${scenLabel}</em>. Namun di dunia nyata, faktor geografi lokal, biaya perang jangka panjang, dan tekanan diplomasi internasional tetap sangat menentukan.`;
-
-      const phases = [
-        {
-          t: "Fase 1 • Krisis, Intelijen & Serangan Siber (Hari 1–7)",
-          desc: `${a.flag} ${a.name} tidak langsung mendaratkan pasukan. Langkah pertama yang realistis adalah sanksi ekonomi, memutus akses suku cadang/komunikasi, pengintaian satelit penuh, serta serangan siber ke radar & logistik ${b.flag} ${b.name}. Sebaliknya, ${b.flag} ${b.name} segera menyebar pesawat dan kapal ke pangkalan cadangan supaya tidak menumpuk di satu titik.`
-        },
-        {
-          t: "Fase 2 • Langkah Awal Militer & Serangan Jarak Jauh (Hari 8–12)",
-          desc: `${a.flag} ${a.name}: ${a.opening_move}`
-        },
-        {
-          t: "Fase 3 • Respons Strategis & Pertahanan (Hari 13–25)",
-          desc: `${b.flag} ${b.name}: ${b.defense_move}`
-        },
-        {
-          t: "Fase 4 • Perang Udara-Laut & Blokade Jalur Logistik (Hari 26–45)",
-          desc: `Pihak yang unggul di udara (${a.air >= b.air ? a.flag + ' ' + a.name : b.flag + ' ' + b.name}) berusaha mengunci ruang udara dan jalur pasokan laut utama untuk menekan ekonomi lawan. Pihak yang lebih lemah di laut terbuka memilih taktik asimetris (kapal selam senyap, ranjau, rudal pantai).`
-        },
-        {
-          t: "Fase 5 • Kebuntuan Biaya & Meja Perundingan (Hari 45+)",
-          desc: `Konflik modern jarang berakhir dengan pendudukan penuh negara besar. Gangguan jalur perdagangan global dan tingginya biaya perang akan mendorong negara-negara besar dan PBB menekan kedua pihak menuju gencatan senjata.`
-        }
+      const labels = { total: "Konflik konvensional multi-domain", air: "Krisis superioritas udara", naval: "Konflik maritim dan jalur laut", defense: "Pertahanan wilayah dan perang berkepanjangan" };
+      const score = (c) => c.land*weights.land + c.air*weights.air + c.sea*weights.sea + c.log*weights.log;
+      const sa = score(a), sb = score(b), diff = sa - sb;
+      const abs = Math.abs(diff);
+      const winner = diff > 0 ? a : b;
+      const closer = abs < 4;
+      const domainRows = [
+        ["Darat", a.land, b.land, weights.land], ["Udara", a.air, b.air, weights.air],
+        ["Laut", a.sea, b.sea, weights.sea], ["Logistik", a.log, b.log, weights.log]
       ];
-
+      const leaderRows = domainRows.map(([name, va, vb, w]) => ({name, va, vb, gap: va-vb, weight:w}));
+      const leadA = leaderRows.filter(x => x.gap > 0).sort((x,y)=>Math.abs(y.gap)-Math.abs(x.gap));
+      const leadB = leaderRows.filter(x => x.gap < 0).sort((x,y)=>Math.abs(y.gap)-Math.abs(x.gap));
+      const topA = leadA.slice(0,2).map(x=>x.name);
+      const topB = leadB.slice(0,2).map(x=>x.name);
+      const scenarioCaveat = {
+        total: "Keunggulan gabungan di empat domain memberi gambaran kapasitas relatif, tetapi tidak menjamin kemampuan menduduki atau memaksa negara lain menyerah.",
+        air: "Indikator udara diberi bobot lebih besar. Hasil nyata tetap bergantung pada pesawat yang benar-benar siap, pilot, pangkalan, radar, tanker, amunisi, dan pertahanan udara.",
+        naval: "Indikator laut dan udara diperhitungkan lebih besar. Geografi, akses pelabuhan, kapal selam, ranjau, pengawasan maritim, dan dukungan sekutu dapat mengubah hasil.",
+        defense: "Skenario ini menilai daya tahan pertahanan dan logistik, bukan memberi bonus otomatis kepada pihak B. Medan, kedalaman wilayah, kohesi sosial, dan tujuan politik sangat menentukan."
+      }[scen];
+      let headline, body, outcome, confidence;
+      if (closer) {
+        headline = "Tidak ada pihak yang unggul dengan jelas";
+        body = `Indikator agregat relatif berdekatan (${sa.toFixed(1)} berbanding ${sb.toFixed(1)}). ${a.name} dan ${b.name} memiliki profil yang saling mengimbangi pada skenario ini.`;
+        outcome = "Hasil paling masuk akal: konflik berisiko berkepanjangan atau berakhir melalui kompromi, kecuali ada faktor eksternal besar.";
+        confidence = "Rendah — indeks terlalu berdekatan dan tidak cukup untuk memprediksi hasil perang.";
+      } else {
+        headline = `${winner.flag} ${winner.name} lebih diunggulkan`;
+        body = `Berdasarkan indikator kapasitas yang tersedia di database, ${winner.name} memiliki posisi relatif lebih kuat pada skenario ${labels[scen].toLowerCase()}. Selisih indeks internal: ${abs.toFixed(1)} poin. Ini bukan persentase peluang menang.`;
+        outcome = `${winner.name} lebih mungkin memperoleh keunggulan militer konvensional pada skenario yang dipilih. Namun, kemenangan strategis—memaksakan tujuan politik, mempertahankan wilayah, atau mengakhiri konflik—belum tentu mengikuti keunggulan tersebut.`;
+        confidence = abs >= 12 ? "Sedang-rendah — perbedaan indikator terlihat, tetapi kualitas input dan faktor nyata membatasi kepastian." : "Rendah–sedang — ada indikasi keunggulan, tetapi selisih belum menentukan.";
+      }
+      const bar = ([name, va, vb, weight]) => `<div class="space-y-1.5"><div class="flex justify-between text-[11px]"><span class="text-sky-300 font-semibold">${a.flag} ${va}</span><span class="text-zinc-400">${name} <span class="text-zinc-600">(${Math.round(weight*100)}% bobot)</span></span><span class="text-rose-300 font-semibold">${vb} ${b.flag}</span></div><div class="h-2.5 rounded-full bg-zinc-900 overflow-hidden flex"><div style="width:${va/(va+vb)*100}%" class="bg-sky-500"></div><div style="width:${vb/(va+vb)*100}%" class="bg-rose-500"></div></div></div>`;
+      const factorText = (arr, fallback) => arr.length ? arr.join(" dan ") : fallback;
+      const winnerProfile = winner === a ? a : b;
+      const loserProfile = winner === a ? b : a;
+      const strongerA = topA.length ? `Indikator relatif ${a.name} lebih tinggi pada ${factorText(topA, "beberapa domain")}.` : `${a.name} tidak unggul pada indikator domain yang ditampilkan.`;
+      const strongerB = topB.length ? `Indikator relatif ${b.name} lebih tinggi pada ${factorText(topB, "beberapa domain")}.` : `${b.name} tidak unggul pada indikator domain yang ditampilkan.`;
+      const phases = [
+        ["1. Krisis dan keputusan politik", "Kedua pemerintah akan menilai tujuan perang, dukungan domestik, posisi sekutu, risiko eskalasi, dan jalur diplomatik. Keputusan politik menentukan batas operasi militer."],
+        ["2. Mobilisasi dan kesiapan", "Kesiapan personel, ketersediaan alutsista, stok amunisi, perawatan, transportasi, dan perlindungan infrastruktur akan menentukan kemampuan bertahan dalam konflik."],
+        ["3. Kontestasi multi-domain", "Keunggulan udara, laut, darat, ruang informasi, dan sistem komando tidak berdiri sendiri. Gangguan pada satu domain dapat mengurangi efektivitas domain lain."],
+        ["4. Daya tahan ekonomi dan logistik", "Konflik yang berlarut menguji industri, pasokan energi, jalur perdagangan, dukungan masyarakat, dan kemampuan mengganti kerugian material."],
+        ["5. Hasil strategis dan akhir konflik", "Akhir konflik dapat berupa kemenangan terbatas, gencatan senjata, kebuntuan, atau kesepakatan. Keunggulan militer tidak otomatis menghasilkan tujuan politik." ]
+      ];
       out.innerHTML = `
-        <div class="rounded-2xl p-5 bg-[#12171d] border border-white/10 space-y-5">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-sm sm:text-base font-bold gap-2">
-              <span class="text-sky-400">${a.flag} ${a.name} (${pctA}%)</span>
-              <span class="text-zinc-500 text-xs font-mono-tech">VS</span>
-              <span class="text-rose-400">${b.flag} ${b.name} (${pctB}%)</span>
-            </div>
-            <div class="h-3.5 rounded-full bg-zinc-900 overflow-hidden flex">
-              <div style="width:${pctA}%" class="bg-sky-500 transition-all"></div>
-              <div style="width:${pctB}%" class="bg-rose-500 transition-all"></div>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            ${bar("Darat", a.land, b.land)}
-            ${bar("Udara", a.air, b.air)}
-            ${bar("Laut", a.sea, b.sea)}
-            ${bar("Logistik", a.log, b.log)}
-          </div>
-
-          <!-- Profil Detail Kedua Negara -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl p-3.5 bg-sky-500/5 border border-sky-500/25 space-y-1.5 text-xs">
-              <p class="font-bold text-sky-300 text-sm">${a.flag} Profil ${a.name}</p>
-              <p><span class="text-zinc-400">Anggaran:</span> <strong>${a.budget}</strong></p>
-              <p><span class="text-zinc-400">Personel:</span> <strong>${a.personnel}</strong></p>
-              <p><span class="text-zinc-400">Kapal Induk / Selam:</span> <strong>${a.carriers} • ${a.subs}</strong></p>
-              <p><span class="text-zinc-400">Doktrin:</span> ${a.doctrine}</p>
-              <p class="text-emerald-300/90 pt-1"><strong>Kelebihan:</strong> ${a.strength}</p>
-              <p class="text-rose-300/90"><strong>Keterbatasan:</strong> ${a.weakness}</p>
-            </div>
-            <div class="rounded-xl p-3.5 bg-rose-500/5 border border-rose-500/25 space-y-1.5 text-xs">
-              <p class="font-bold text-rose-300 text-sm">${b.flag} Profil ${b.name}</p>
-              <p><span class="text-zinc-400">Anggaran:</span> <strong>${b.budget}</strong></p>
-              <p><span class="text-zinc-400">Personel:</span> <strong>${b.personnel}</strong></p>
-              <p><span class="text-zinc-400">Kapal Induk / Selam:</span> <strong>${b.carriers} • ${b.subs}</strong></p>
-              <p><span class="text-zinc-400">Doktrin:</span> ${b.doctrine}</p>
-              <p class="text-emerald-300/90 pt-1"><strong>Kelebihan:</strong> ${b.strength}</p>
-              <p class="text-rose-300/90"><strong>Keterbatasan:</strong> ${b.weakness}</p>
-            </div>
-          </div>
-
-          <!-- Kronologi Simulasi 5 Fase -->
-          <div class="rounded-xl p-4 bg-zinc-950/70 border border-white/10 space-y-3">
-            <p class="text-[11px] font-mono-tech text-[#e8bd73] uppercase font-bold">⏳ Kronologi Realistis: Apa yang Dilakukan ${a.flag} ${a.name} Duluan?</p>
-            <div class="space-y-2.5">
-              ${phases.map(p => `
-                <div class="border-l-2 border-[#d9a04a]/60 pl-3 py-0.5 space-y-0.5">
-                  <p class="text-xs font-bold text-white">${p.t}</p>
-                  <p class="text-xs text-zinc-300 leading-relaxed">${p.desc}</p>
-                </div>`).join("")}
-            </div>
-          </div>
-
-          <div class="rounded-xl p-3.5 bg-[#d9a04a]/8 border border-[#d9a04a]/30 text-xs text-zinc-200 leading-relaxed space-y-1">
-            <p class="text-[10px] font-mono-tech text-[#e8bd73] uppercase font-semibold">Kesimpulan Estimasi</p>
-            <p>${outcomeText}</p>
-          </div>
-          <p class="text-[10px] text-zinc-500">*Simulasi bersifat edukatif berdasarkan estimasi data publik konvensional (non-nuklir).</p>
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#12171d] border border-white/10 space-y-5">
+          <div class="flex items-center justify-between gap-2 flex-wrap"><p class="text-[10px] font-mono-tech uppercase tracking-widest text-[#e8bd73]">Hasil War Room</p><span class="text-[9px] px-2 py-1 rounded-full border border-[#d9a04a]/30 text-[#e8bd73]">ANALISIS SKENARIO</span></div>
+          <div class="rounded-xl bg-zinc-950/70 border border-white/10 p-4 space-y-2"><p class="text-[9px] uppercase text-zinc-500">Putusan simulator • ${esc(labels[scen])}</p><h3 class="text-xl sm:text-2xl font-black ${closer ? "text-amber-300" : winner===a ? "text-sky-300" : "text-rose-300"}">${esc(headline)}</h3><p class="text-xs text-zinc-300 leading-relaxed">${esc(body)}</p><div class="pt-2 border-t border-white/10"><p class="text-[9px] uppercase text-[#e8bd73]">Jawaban akhir</p><p class="text-sm text-white font-semibold mt-1">${esc(outcome)}</p></div></div>
+          <div class="grid grid-cols-2 gap-2"><div class="rounded-xl p-3 bg-sky-500/5 border border-sky-500/20"><p class="text-[10px] text-sky-300">${a.flag} ${esc(a.name)}</p><p class="text-2xl font-black text-white">${sa.toFixed(1)}</p><p class="text-[9px] text-zinc-500">Indeks kapasitas internal</p></div><div class="rounded-xl p-3 bg-rose-500/5 border border-rose-500/20"><p class="text-[10px] text-rose-300">${b.flag} ${esc(b.name)}</p><p class="text-2xl font-black text-white">${sb.toFixed(1)}</p><p class="text-[9px] text-zinc-500">Indeks kapasitas internal</p></div></div>
+          <div class="space-y-3">${domainRows.map(bar).join("")}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="rounded-xl p-3 bg-sky-500/5 border border-sky-500/20 text-xs text-zinc-300"><p class="font-bold text-sky-300 mb-1">Faktor relatif ${esc(a.name)}</p>${esc(strongerA)}<p class="mt-2 text-zinc-400">${esc(a.strength)}</p></div><div class="rounded-xl p-3 bg-rose-500/5 border border-rose-500/20 text-xs text-zinc-300"><p class="font-bold text-rose-300 mb-1">Faktor relatif ${esc(b.name)}</p>${esc(strongerB)}<p class="mt-2 text-zinc-400">${esc(b.strength)}</p></div></div>
+          <div class="rounded-xl p-3 bg-zinc-950/60 border border-white/10 space-y-1"><p class="text-[9px] uppercase text-zinc-500">Tingkat keyakinan</p><p class="text-xs text-zinc-200">${esc(confidence)}</p><p class="text-[10px] text-zinc-500 mt-2">${esc(scenarioCaveat)}</p></div>
+          <div class="rounded-xl p-4 bg-zinc-950/60 border border-white/10 space-y-3"><p class="text-[10px] font-mono-tech uppercase text-[#e8bd73] font-bold">Alur konflik tingkat strategis</p>${phases.map(([t,d])=>`<div class="border-l-2 border-[#d9a04a]/50 pl-3"><p class="text-xs font-bold text-white">${t}</p><p class="text-xs text-zinc-400 mt-1 leading-relaxed">${d}</p></div>`).join("")}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><div class="rounded-xl p-3 bg-emerald-500/5 border border-emerald-500/20 text-xs"><p class="font-bold text-emerald-300">Kekuatan ${esc(winnerProfile.name)}</p><p class="text-zinc-300 mt-1">${esc(winnerProfile.strength)}</p></div><div class="rounded-xl p-3 bg-amber-500/5 border border-amber-500/20 text-xs"><p class="font-bold text-amber-300">Keterbatasan yang perlu diperhatikan</p><p class="text-zinc-300 mt-1">${esc(winnerProfile.weakness)} ${esc(loserProfile.weakness)}</p></div></div>
+          <p class="text-[10px] text-zinc-500 border-t border-white/10 pt-3">Penting: angka domain dan indeks merupakan rating editorial yang sudah tertanam di database, bukan statistik resmi yang dapat diperbandingkan langsung atau probabilitas kemenangan. Simulator ini untuk eksplorasi edukatif tingkat strategis; tidak memodelkan operasi nyata, senjata nuklir, aliansi yang berubah, atau respons internasional secara kuantitatif.</p>
         </div>`;
     };
-
 
 
     // === DOSSIER EXTENSION: EDITORIAL DATABASE (17 DEC 2026) ===
