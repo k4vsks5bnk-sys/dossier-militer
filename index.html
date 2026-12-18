@@ -30,6 +30,29 @@
     .dossier-card:hover .card-img { transform: scale(1.03); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Navigasi utama: tetap ringkas di HP, tetapi mudah digeser di desktop. */
+    .main-nav-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      overscroll-behavior-x: contain;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(217, 160, 74, 0.65) rgba(255, 255, 255, 0.07);
+      cursor: grab;
+      touch-action: pan-x;
+      -webkit-overflow-scrolling: touch;
+    }
+    .main-nav-scroll.is-dragging { cursor: grabbing; user-select: none; }
+    .main-nav-scroll::-webkit-scrollbar { height: 6px; }
+    .main-nav-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 999px; }
+    .main-nav-scroll::-webkit-scrollbar-thumb { background: rgba(217,160,74,0.58); border-radius: 999px; }
+    .main-nav-scroll::-webkit-scrollbar-thumb:hover { background: rgba(217,160,74,0.9); }
+    @media (max-width: 767px) {
+      .main-nav-scroll { scrollbar-width: none; }
+      .main-nav-scroll::-webkit-scrollbar { display: none; }
+    }
     .subtle-grid {
       background-image: linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
@@ -63,7 +86,7 @@
     </div>
 
     <!-- Navigasi Utama -->
-    <div class="max-w-5xl mx-auto px-4 pb-2 flex gap-1.5 overflow-x-auto no-scrollbar">
+    <div id="main-nav-scroll" aria-label="Navigasi utama — geser ke samping untuk opsi lainnya" tabindex="0" class="main-nav-scroll max-w-5xl mx-auto px-4 pb-2 flex flex-nowrap gap-1.5">
       <button data-main="archive" onclick="switchTab('archive')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition">📚 Arsip</button>
       <button data-main="stories" onclick="switchTab('stories')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">📖 Cerita</button>
       <button data-main="sim" onclick="switchTab('sim')" class="main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition">⚔️ Simulator</button>
@@ -3345,8 +3368,58 @@
         btn.className = active
           ? "main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d9a04a] text-zinc-950 transition"
           : "main-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#12171d] border border-white/10 text-zinc-300 transition";
+        if (active) {
+          const nav = document.getElementById("main-nav-scroll");
+          if (nav) {
+            const left = btn.offsetLeft - nav.offsetLeft - (nav.clientWidth - btn.clientWidth) / 2;
+            nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+          }
+        }
       });
     };
+
+    // Roda mouse vertikal menggeser tab secara horizontal pada desktop.
+    (() => {
+      const nav = document.getElementById("main-nav-scroll");
+      if (!nav) return;
+      nav.addEventListener("wheel", (event) => {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+          nav.scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+      }, { passive: false });
+
+      // Drag dengan mouse: klik-tahan lalu geser ke kiri/kanan.
+      let pressed = false, startX = 0, startScroll = 0, dragged = false;
+      nav.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        pressed = true; dragged = false; startX = event.clientX; startScroll = nav.scrollLeft;
+      });
+      nav.addEventListener("pointermove", (event) => {
+        if (!pressed) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 4) { dragged = true; nav.classList.add("is-dragging"); }
+        if (dragged) { nav.scrollLeft = startScroll - delta; event.preventDefault(); }
+      });
+      const stopDrag = () => {
+        if (!pressed) return;
+        pressed = false; nav.classList.remove("is-dragging");
+        if (dragged) nav.dataset.suppressClick = "1";
+        dragged = false;
+      };
+      nav.addEventListener("pointerup", stopDrag);
+      nav.addEventListener("pointercancel", stopDrag);
+      nav.addEventListener("pointerleave", stopDrag);
+      nav.addEventListener("click", (event) => {
+        if (nav.dataset.suppressClick === "1") {
+          event.preventDefault(); event.stopPropagation(); delete nav.dataset.suppressClick;
+        }
+      }, true);
+      nav.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") { nav.scrollBy({ left: 180, behavior: "smooth" }); event.preventDefault(); }
+        if (event.key === "ArrowLeft") { nav.scrollBy({ left: -180, behavior: "smooth" }); event.preventDefault(); }
+      });
+    })();
 
     window.toggleViewMode = () => {
       viewMode = viewMode === "grid" ? "list" : "grid";
