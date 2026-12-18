@@ -59,6 +59,27 @@
       background-size: 32px 32px;
     }
   </style>
+
+<style id="dossier-search-picker-style">
+.dm-picker{position:relative;min-width:0;background:#0b1016;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;}
+.dm-picker:focus-within{border-color:rgba(217,160,74,.65);box-shadow:0 0 0 2px rgba(217,160,74,.10)}
+.dm-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dm-picker-tag{font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#a1a1aa}
+.dm-picker-selected{font-size:12px;color:#f4f4f5;font-weight:700;line-height:1.35;min-height:32px}
+.dm-picker-meta{font-size:10px;color:#a1a1aa;margin-top:3px}
+.dm-picker-search{width:100%;background:#05080c;border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 10px;color:#f4f4f5;font-size:12px;outline:none}
+.dm-picker-search::placeholder{color:#71717a}
+.dm-picker-list{display:grid;gap:5px;margin-top:8px;max-height:220px;overflow:auto;padding-right:2px}
+.dm-picker-option{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px;border:1px solid rgba(255,255,255,.07);border-radius:9px;background:#111820;color:#e4e4e7;transition:.15s}
+.dm-picker-option:hover{border-color:rgba(217,160,74,.55);background:#19212a}
+.dm-picker-option.is-active{border-color:rgba(217,160,74,.8);background:rgba(217,160,74,.10)}
+.dm-picker-option-name{font-size:11px;font-weight:650;line-height:1.35}
+.dm-picker-option-meta{font-size:10px;color:#a1a1aa;margin-top:2px}
+.dm-picker-empty{font-size:11px;color:#a1a1aa;padding:12px;text-align:center;border:1px dashed rgba(255,255,255,.13);border-radius:9px}
+.dm-picker-count{font-size:10px;color:#71717a;margin-top:6px}
+@media(max-width:640px){.dm-picker-list{max-height:190px}.dm-picker{padding:9px}}
+</style>
+
 </head>
 <body class="min-h-screen antialiased subtle-grid">
 
@@ -171,11 +192,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1.5">
             <label class="text-[10px] font-mono-tech text-sky-400 uppercase">Negara A (Inisiator / Penyerang)</label>
-            <select id="sim-country-a" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-sky-400"></select>
+            <div id="sim-picker-a"></div><select id="sim-country-a" class="hidden" aria-hidden="true" tabindex="-1"></select>
           </div>
           <div class="space-y-1.5">
             <label class="text-[10px] font-mono-tech text-rose-400 uppercase">Negara B (Bertahan / Tandingan)</label>
-            <select id="sim-country-b" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-rose-400"></select>
+            <div id="sim-picker-b"></div><select id="sim-country-b" class="hidden" aria-hidden="true" tabindex="-1"></select>
           </div>
         </div>
 
@@ -204,12 +225,12 @@
         <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Bandingkan spesifikasi dan faktor tempur, lalu dapatkan kesimpulan siapa yang lebih diunggulkan, alasannya, dan apa yang bisa membalikkan hasil.</p>
       </div>
       <div class="rounded-2xl p-4 bg-[#12171d] border border-white/10 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <select id="cmp-cat" onchange="populateCompareSelects()" class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#d9a04a]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <select id="cmp-cat" class="sm:col-span-2 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#d9a04a]" onchange="populateCompareSelects()">
             <option value="all">Semua Kategori</option>
           </select>
-          <select id="cmp-a" onchange="renderCompare()" class="bg-zinc-950 border border-sky-500/40 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-sky-400"></select>
-          <select id="cmp-b" onchange="renderCompare()" class="bg-zinc-950 border border-rose-500/40 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-rose-400"></select>
+          <div id="cmp-picker-a" class="sm:col-span-1"></div><select id="cmp-a" class="hidden" aria-hidden="true" tabindex="-1"></select>
+          <div id="cmp-picker-b" class="sm:col-span-1"></div><select id="cmp-b" class="hidden" aria-hidden="true" tabindex="-1"></select>
         </div>
         <div class="space-y-1.5">
           <label for="cmp-scenario" class="text-[10px] font-mono-tech text-zinc-400 uppercase">Kondisi konfrontasi</label>
@@ -3139,15 +3160,65 @@
     window.populateCompareSelects = () => {
       const cat = document.getElementById("cmp-cat").value;
       const items = cat === "all" ? ARCHIVE_DATA : ARCHIVE_DATA.filter(d => d.category === cat);
-      const opts = items.map(i => `<option value="${i.id}">${flagOf(i.country)} ${esc(i.name)} (${i.era})</option>`).join("");
-      const a = document.getElementById("cmp-a");
-      const b = document.getElementById("cmp-b");
-      a.innerHTML = opts;
-      b.innerHTML = opts;
-      if (items.length >= 2) { a.selectedIndex = 0; b.selectedIndex = 1; }
+      const a = document.getElementById("cmp-a"), b = document.getElementById("cmp-b");
+      const prevA = a.value, prevB = b.value;
+      const opts = items.map(i => `<option value="${i.id}">${flagOf(i.country)} ${esc(i.name)} (${esc(i.era)})</option>`).join("");
+      a.innerHTML = opts; b.innerHTML = opts;
+      a.value = items.some(i => i.id === prevA) ? prevA : (items[0]?.id || "");
+      b.value = items.some(i => i.id === prevB) && prevB !== a.value ? prevB : (items.find(i => i.id !== a.value)?.id || "");
+      renderDossierPicker("cmp", "a"); renderDossierPicker("cmp", "b");
       renderCompare();
     };
 
+    // Search-first selector: keeps the original data/select values while replacing crowded native dropdowns.
+    window.renderDossierPicker = (mode, side, query = "") => {
+      const isSim = mode === "sim";
+      const hostId = `${mode}-picker-${side}`;
+      const wasFocused = document.activeElement && document.activeElement.closest(`#${hostId}`);
+      const oldCursor = wasFocused ? document.activeElement.selectionStart : null;
+      const select = document.getElementById(isSim ? `sim-country-${side}` : `cmp-${side}`);
+      const host = document.getElementById(`${mode}-picker-${side}`);
+      if (!select || !host) return;
+      const selected = isSim ? SIM_COUNTRIES.find(x => x.id === select.value) : ARCHIVE_DATA.find(x => x.id === select.value);
+      const source = isSim ? SIM_COUNTRIES : ARCHIVE_DATA.filter(x => document.getElementById("cmp-cat").value === "all" || x.category === document.getElementById("cmp-cat").value);
+      const q = String(query || "").trim().toLowerCase();
+      const filtered = source.filter(x => {
+        const hay = isSim ? `${x.name} ${x.id}` : `${x.name} ${x.country} ${x.role} ${x.era} ${CAT_META[x.category]?.label || ""}`;
+        return !q || hay.toLowerCase().includes(q);
+      }).slice(0, 8);
+      const label = isSim ? (side === "a" ? "NEGARA A" : "NEGARA B") : (side === "a" ? "OBJEK A" : "OBJEK B");
+      const title = selected ? (isSim ? selected.name : selected.name) : "Belum dipilih";
+      const meta = selected ? (isSim ? `${selected.flag} Negara · Analisis kekuatan nasional` : `${flagOf(selected.country)} ${selected.country} · ${CAT_META[selected.category]?.label || selected.category} · ${selected.era}`) : "Pilih dari hasil pencarian";
+      host.innerHTML = `<div class="dm-picker">
+        <div class="dm-picker-head"><span class="dm-picker-tag">${label}</span><span class="text-[10px] text-zinc-500">${source.length} tersedia</span></div>
+        <div class="dm-picker-selected">${esc(title)}<div class="dm-picker-meta">${esc(meta)}</div></div>
+        <input class="dm-picker-search" type="search" autocomplete="off" placeholder="⌕ Cari ${isSim ? 'negara' : 'nama, negara, jenis'}..." value="${esc(query)}" oninput="renderDossierPicker('${mode}','${side}',this.value)">
+        <div class="dm-picker-list">${filtered.length ? filtered.map(x => {
+          const active = x.id === select.value;
+          const name = isSim ? `${x.flag} ${x.name}` : `${flagOf(x.country)} ${x.name}`;
+          const detail = isSim ? "Negara · kekuatan nasional" : `${x.country} · ${CAT_META[x.category]?.label || x.category} · ${x.era}`;
+          return `<button type="button" class="dm-picker-option ${active ? 'is-active' : ''}" onclick="chooseDossierItem('${mode}','${side}','${String(x.id).replace(/'/g,"\\'")}')"><span class="text-base">${isSim ? '🌐' : (CAT_META[x.category]?.icon || '◈')}</span><span class="min-w-0 flex-1"><span class="dm-picker-option-name block">${esc(name)}</span><span class="dm-picker-option-meta block">${esc(detail)}</span></span><span class="text-[10px] ${active ? 'text-amber-300' : 'text-zinc-500'}">${active ? '✓ Dipilih' : 'Pilih'}</span></button>`;
+        }).join("") : `<div class="dm-picker-empty">Tidak ada hasil. Coba kata kunci lain.</div>`}</div>
+        <div class="dm-picker-count">Menampilkan ${filtered.length} dari ${source.length} hasil · ketik untuk mempersempit</div>
+      </div>`;
+      if (wasFocused) { const input = host.querySelector(".dm-picker-search"); input?.focus(); if (oldCursor !== null) input?.setSelectionRange(oldCursor, oldCursor); }
+    };
+
+    window.chooseDossierItem = (mode, side, id) => {
+      const select = document.getElementById(mode === "sim" ? `sim-country-${side}` : `cmp-${side}`);
+      if (!select || !Array.from(select.options).some(o => o.value === id)) return;
+      select.value = id;
+      renderDossierPicker(mode, "a"); renderDossierPicker(mode, "b");
+      if (mode === "sim") {
+        const other = document.getElementById(`sim-country-${side === "a" ? "b" : "a"}`);
+        if (other.value === id) {
+          const alternative = Array.from(other.options).find(o => o.value !== id);
+          if (alternative) other.value = alternative.value;
+          renderDossierPicker("sim", side === "a" ? "b" : "a");
+        }
+      }
+      if (mode === "cmp") renderCompare();
+    };
     window.renderCompare = () => {
       const idA = document.getElementById("cmp-a").value;
       const idB = document.getElementById("cmp-b").value;
@@ -3951,6 +4022,7 @@
       const selB = document.getElementById("sim-country-b");
       selA.innerHTML = opts; selB.innerHTML = opts;
       selA.value = "us"; selB.value = "id";
+      renderDossierPicker("sim", "a"); renderDossierPicker("sim", "b");
     }
 
     window.runSimulation = () => {
