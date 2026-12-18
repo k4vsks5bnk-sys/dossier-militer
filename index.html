@@ -316,7 +316,7 @@
     <section id="tab-equipment" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🛠️ Database Alutsista Dunia</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Katalog lintas matra: sejarah pengembangan, negara asal, produsen, peran, varian, spesifikasi umum, operator, dan rujukan. Angka yang berbeda antarvarian tidak disatukan menjadi satu klaim.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Katalog lintas matra dan lintas era: pesawat tempur, pembom Perang Dunia II hingga stealth modern, kendaraan darat, kapal, rudal, pertahanan udara, dan sistem tanpa awak. Setiap entri memuat sejarah, varian, pengalaman operasional, keunggulan, keterbatasan, serta rujukan. Angka berbeda antarvarian tidak disatukan menjadi satu klaim.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <input id="equipment-search" oninput="renderEquipment()" placeholder="Cari nama, negara, produsen..." class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-100" />
@@ -5348,11 +5348,33 @@
     "wiki": "Boeing_B-52_Stratofortress",
     "sources": [
       [
-        "USAF B-52 Fact Sheet",
-        "https://www.af.mil/About-Us/Fact-Sheets/"
+        "U.S. Air Force — B-52H Stratofortress Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104465/b-52-stratofortress/"
+      ],
+      [
+        "Air Force Global Strike Command — Bomber Capabilities (2026)",
+        "https://www.afgsc.af.mil/Portals/51/Docs/Fact%20Sheet%20PDFs/2026%20AFGSC%20Fact%20Sheet%20-%20FINAL%2020Feb2026.pdf"
       ]
     ],
-    "notes": ""
+    "notes": "",
+    "development": "B-52 dikembangkan pada akhir 1940-an sebagai pembom strategis antarbenua bermesin jet untuk menggantikan pembom piston. Prototipe YB-52 terbang pada 1952 dan varian B-52H menjadi versi produksi terakhir. Pesawat terus dimodernisasi agar dapat membawa persenjataan berpemandu dan rudal jelajah dari luar jangkauan pertahanan udara.",
+    "variants": [
+      "B-52A sampai B-52G: varian awal dengan perubahan mesin, struktur, sistem misi, dan kemampuan persenjataan.",
+      "B-52H: varian yang masih digunakan, memakai delapan mesin turbofan dan mengalami modernisasi avionik serta persenjataan."
+    ],
+    "operationalHistory": "B-52 digunakan dalam Perang Vietnam, Perang Teluk 1991, Afghanistan, Irak, dan berbagai operasi berikutnya. Perannya berubah dari pemboman ketinggian tinggi menjadi platform serang jarak jauh yang mengandalkan senjata berpemandu dan stand-off. Pengalaman Vietnam juga memperlihatkan bahwa pembom besar tetap membutuhkan taktik, dukungan, dan perlindungan menghadapi pertahanan udara.",
+    "strengths": [
+      "Kapasitas muatan besar dan jangkauan sangat jauh.",
+      "Dapat membawa kombinasi persenjataan konvensional dan nuklir sesuai konfigurasi serta sertifikasi.",
+      "Umur layanan panjang karena struktur dan sistemnya dapat dimodernisasi."
+    ],
+    "limitations": [
+      "Ukuran besar dan karakteristik radar membuatnya bukan pesawat penetrasi stealth.",
+      "Operasi di wilayah dengan pertahanan udara modern biasanya menuntut penggunaan senjata jarak jauh dan dukungan gabungan.",
+      "Usia struktur dan mesin menuntut program pemeliharaan serta penggantian sistem."
+    ],
+    "status": "Masih dioperasikan USAF; program modernisasi mencakup mesin, radar, komunikasi, dan integrasi senjata.",
+    "dataAsOf": "Rujukan status: 2025–2026."
   },
   {
     "id": "eq-b2",
@@ -5362,7 +5384,7 @@
     "manufacturer": "Northrop Grumman",
     "introduced": "Masuk layanan 1997",
     "role": "Pengebom sayap terbang low-observable untuk misi strategis.",
-    "history": "B-2 dikembangkan selama Perang Dingin untuk menembus sistem pertahanan udara yang kuat. Setelah Perang Dingin, misi konvensionalnya juga berkembang. Armada kecil dan biaya perawatan tinggi menjadikannya platform khusus.",
+    "history": "B-2 lahir dari program Advanced Technology Bomber Amerika Serikat pada akhir Perang Dingin. Northrop memimpin desain sayap terbang dengan penekanan pada pengurangan jejak radar, integrasi sistem misi, dan kemampuan membawa muatan konvensional maupun nuklir. Pesawat pertama diperkenalkan kepada publik pada 1988 dan mencapai kemampuan operasional awal pada 1997. Berakhirnya Perang Dingin mengubah konteks jumlah pengadaan, sehingga armada akhirnya jauh lebih kecil daripada rencana awal. B-2 kemudian digunakan dalam operasi di Kosovo, Afghanistan, Libya, dan operasi serangan jarak jauh lainnya. Biaya akuisisi dan pemeliharaan yang tinggi, kebutuhan fasilitas khusus untuk menjaga material low-observable, serta jumlah pesawat yang terbatas membuat kesiapan armada dan perencanaan misi menjadi faktor penting.",
     "specs": [
       "Mesin: 4 turbofan",
       "Kru: 2",
@@ -5372,11 +5394,33 @@
     "wiki": "Northrop_Grumman_B-2_Spirit",
     "sources": [
       [
-        "USAF B-2 Fact Sheet",
-        "https://www.af.mil/About-Us/Fact-Sheets/"
+        "U.S. Air Force — B-2 Spirit Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104482/b-2-spirit/"
+      ],
+      [
+        "Congressional Research Service — U.S. Strategic Bombers (2026)",
+        "https://www.everycrsreport.com/files/2026-07-31_IF12945_78f0ba94debfcffe247bb575e33d8760ea21fa37.html"
       ]
     ],
-    "notes": ""
+    "notes": "",
+    "development": "Program Advanced Technology Bomber dikembangkan untuk menghasilkan pembom penetrasi jarak jauh yang mampu beroperasi menghadapi pertahanan udara berlapis. Konfigurasi flying-wing, material penyerap radar, kontrol penerbangan fly-by-wire, dan integrasi avionik menjadi bagian dari pendekatan desainnya. Pengembangan B-2 berlangsung dalam kerahasiaan tinggi; rincian teknis tertentu tetap tidak dipublikasikan.",
+    "variants": [
+      "B-2A: satu-satunya varian operasional yang diproduksi; pesawat uji dan produksi menggunakan standar konfigurasi yang berkembang melalui program modernisasi.",
+      "Program modernisasi mencakup avionik, komunikasi, perangkat lunak misi, integrasi senjata, serta pemeliharaan dan pembaruan karakteristik low-observable."
+    ],
+    "operationalHistory": "B-2 pertama kali digunakan dalam operasi tempur di Kosovo pada 1999. Pesawat ini kemudian terlibat dalam operasi di Afghanistan, Irak, Libya, dan misi lain. Penggunaan operasionalnya menunjukkan nilai jangkauan antarbenua dan kemampuan penetrasi, tetapi tidak berarti pesawat kebal terhadap deteksi atau ancaman. Efektivitas bergantung pada intelijen, perencanaan rute, dukungan pengisian bahan bakar, pengawalan dan sistem gabungan, serta jenis pertahanan lawan.",
+    "strengths": [
+      "Desain low-observable yang dirancang mengurangi kemungkinan deteksi oleh radar tertentu; bukan berarti tidak terlihat atau tidak dapat dilacak.",
+      "Jangkauan antarbenua dan kemampuan membawa muatan konvensional maupun nuklir sesuai sertifikasi.",
+      "Dapat membawa senjata presisi dan senjata penetrator untuk sejumlah sasaran yang diperkeras."
+    ],
+    "limitations": [
+      "Armada kecil dan biaya perawatan tinggi membatasi ketersediaan serta meningkatkan tuntutan pemeliharaan.",
+      "Material dan karakteristik low-observable memerlukan fasilitas, prosedur, serta tenaga khusus.",
+      "Keberhasilan misi tetap bergantung pada kualitas intelijen, perencanaan, dukungan tanker, dan kondisi pertahanan udara lawan."
+    ],
+    "status": "Masih dioperasikan Angkatan Udara Amerika Serikat; menjalani modernisasi dan pemeliharaan berkelanjutan. B-21 direncanakan menjadi penerus jangka panjang.",
+    "dataAsOf": "Rujukan status: 2026; jumlah armada dan kesiapan berubah mengikuti pemeliharaan."
   },
   {
     "id": "eq-c130",
@@ -7830,6 +7874,1385 @@
     ],
     "status": "Digunakan Korps Marinir Amerika Serikat; pengadaan dan pengenalan armada berlanjut.",
     "dataAsOf": "Status program merujuk NAVAIR yang diperiksa 18 Desember 2026."
+  },
+  {
+    "id": "eq-b17",
+    "name": "Boeing B-17 Flying Fortress",
+    "category": "Pengebom berat",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing; Douglas; Lockheed-Vega",
+    "introduced": "Masuk layanan 1938; digunakan luas 1941–1945",
+    "role": "Pengebom berat empat mesin untuk pemboman strategis siang hari dan misi jarak jauh.",
+    "history": "B-17 dikembangkan pada 1930-an untuk memenuhi kebutuhan pembom jarak jauh dengan kemampuan terbang tinggi dan pertahanan diri kuat. Dalam Perang Dunia II, pesawat ini menjadi salah satu tulang punggung kampanye pemboman siang hari USAAF di Eropa. Formasi pembom dan persenjataan defensif dimaksudkan untuk saling melindungi, tetapi kerugian besar pada tahap awal memperlihatkan bahwa formasi tanpa pengawalan tempur jarak jauh rentan terhadap pesawat pencegat dan artileri antipesawat. Kehadiran pengawal jarak jauh seperti P-51 membantu mengurangi kerugian dan memungkinkan kampanye berlanjut. B-17 juga beroperasi di teater lain, bukan hanya Eropa.",
+    "specs": [
+      "Mesin: 4 mesin radial Wright R-1820 pada banyak varian.",
+      "Kru: umumnya 10 orang.",
+      "Persenjataan dan muatan berubah menurut varian; B-17F/G membawa senapan mesin defensif dan bom internal.",
+      "Produksi: sekitar 12.700 unit."
+    ],
+    "operators": "Amerika Serikat; Britania Raya dan sejumlah sekutu mengoperasikan atau menerima pesawat melalui skema perang.",
+    "wiki": "Boeing_B-17_Flying_Fortress",
+    "development": "Prototipe terbang pada 1935. Produksi massal melibatkan beberapa pabrik dan menjadi contoh penting mobilisasi industri Amerika selama perang. B-17G menambahkan turret hidung untuk memperkuat pertahanan dari serangan frontal.",
+    "variants": [
+      "B-17B/C/D/E: varian awal dengan perubahan struktur dan persenjataan.",
+      "B-17F: varian penting pada tahap awal kampanye pemboman strategis.",
+      "B-17G: varian produksi terbanyak dengan chin turret untuk meningkatkan pertahanan frontal."
+    ],
+    "operationalHistory": "B-17 menjalankan kampanye pemboman siang hari terhadap sasaran industri, transportasi, dan militer Jerman yang diduduki. Hasil kampanye tidak dapat diukur hanya dari jumlah bom: akurasi, kerusakan industri, gangguan produksi, korban sipil, kebutuhan pengalihan sumber daya Jerman, dan kerugian awak harus dianalisis bersama. Pengalaman 1943 menegaskan pentingnya pengawalan tempur jarak jauh dan penekanan pertahanan udara lawan.",
+    "strengths": [
+      "Mampu terbang tinggi dan membawa muatan bom jarak jauh.",
+      "Struktur dan redundansi tertentu membuat sebagian pesawat dapat kembali meski mengalami kerusakan berat.",
+      "Produksi massal dan dukungan logistik memungkinkan operasi dalam skala besar."
+    ],
+    "limitations": [
+      "Kerugian tinggi saat beroperasi tanpa pengawalan memadai di wilayah pertahanan lawan.",
+      "Kecepatan dan muatan tidak menjadikannya kebal terhadap pencegat atau flak.",
+      "Efektivitas pemboman strategis sangat dipengaruhi cuaca, navigasi, identifikasi sasaran, dan akurasi."
+    ],
+    "notes": "Angka kecepatan, jangkauan, dan muatan berbeda menurut varian dan konfigurasi; angka pada museum biasanya merujuk pada pesawat yang dipamerkan.",
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force — B-17F Memphis Belle",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195966/boeing-b-17f-memphis-belle/"
+      ],
+      [
+        "National Museum of the U.S. Air Force — Enabling Technologies",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/1513314/enabling-technologies/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-b24",
+    "name": "Consolidated B-24 Liberator",
+    "category": "Pengebom berat",
+    "country": "Amerika Serikat",
+    "manufacturer": "Consolidated; Ford; Douglas; North American",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom berat jarak jauh, patroli maritim, anti-kapal selam, dan transportasi khusus.",
+    "history": "B-24 dirancang untuk menggabungkan jangkauan jauh dan muatan besar. Sayap Davis yang efisien, ekor ganda, serta roda pendarat roda tiga membedakannya dari B-17. Dalam Perang Dunia II, Liberator digunakan di seluruh teater perang dan diproduksi dalam jumlah sangat besar. Jangkauan panjangnya membuat pesawat ini penting untuk operasi samudra, patroli anti-kapal selam, serta kampanye pemboman di Eropa dan Pasifik. B-24 dan B-17 saling melengkapi, bukan sekadar pesawat yang dapat dipertukarkan.",
+    "specs": [
+      "Mesin: 4 Pratt & Whitney R-1830 radial pada varian utama.",
+      "Kru: umumnya 10 orang.",
+      "Kecepatan maksimum B-24D sekitar 303 mph; jangkauan dan muatan bergantung konfigurasi.",
+      "Produksi: lebih dari 18.000 unit."
+    ],
+    "operators": "Amerika Serikat, Britania Raya, Kanada, Australia, dan sekutu lainnya.",
+    "wiki": "Consolidated_B-24_Liberator",
+    "development": "Dikembangkan pada akhir 1930-an untuk memenuhi kebutuhan pembom dengan jangkauan lebih jauh. Produksi tersebar di beberapa perusahaan, termasuk fasilitas Willow Run milik Ford, sehingga B-24 menjadi simbol produksi industri perang berskala besar.",
+    "variants": [
+      "B-24D: varian penting yang digunakan di Afrika Utara dan Pasifik.",
+      "B-24H/J: perubahan posisi turret dan sistem pertahanan.",
+      "PB4Y: keluarga patroli maritim Angkatan Laut AS yang berasal dari desain Liberator."
+    ],
+    "operationalHistory": "B-24 ikut dalam serangan terhadap ladang minyak Ploiești, operasi pemboman Eropa, patroli Atlantik, dan operasi jarak jauh di Pasifik. Serangan Ploiești pada 1943 menunjukkan bahwa jangkauan jauh saja tidak menjamin keberhasilan: navigasi, koordinasi formasi, pertahanan udara, dan kehilangan pesawat sangat menentukan.",
+    "strengths": [
+      "Jangkauan lebih jauh daripada banyak pembom sezamannya.",
+      "Muatan bom besar dan kemampuan operasi maritim yang luas.",
+      "Produksi massal lintas pabrik meningkatkan jumlah pesawat yang tersedia."
+    ],
+    "limitations": [
+      "Karakteristik terbang dan struktur sayap memberi tantangan tersendiri saat rusak atau mendarat darurat.",
+      "Tetap rentan terhadap pencegat dan artileri antipesawat.",
+      "Kinerja berbeda cukup besar antarvarian dan misi."
+    ],
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force — B-24D Liberator",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196286/consolidated-b-24d-liberator/"
+      ],
+      [
+        "National WWII Museum — Consolidated B-24 Liberator",
+        "https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/warbirds/consolidated-b-24-liberator"
+      ]
+    ]
+  },
+  {
+    "id": "eq-b29",
+    "name": "Boeing B-29 Superfortress",
+    "category": "Pengebom berat",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan 1944",
+    "role": "Pengebom berat jarak sangat jauh untuk operasi strategis di kawasan Pasifik.",
+    "history": "B-29 dirancang sebagai pembom generasi baru dengan kabin bertekanan, sistem kendali tembakan jarak jauh, dan jangkauan yang dibutuhkan untuk operasi melintasi Pasifik. Pesawat ini menggantikan peran pembom lebih tua dalam kampanye udara terhadap Jepang. B-29 digunakan untuk pemboman konvensional berskala besar dan dua pesawat yang dimodifikasi khusus menjatuhkan bom atom di Hiroshima dan Nagasaki pada Agustus 1945. Peran tersebut menjadikan B-29 penting dalam sejarah teknologi dan politik abad ke-20, sekaligus terkait langsung dengan kehancuran kota dan korban sipil yang sangat besar.",
+    "specs": [
+      "Mesin: 4 Wright R-3350 radial.",
+      "Kru: umumnya 11 orang, bergantung konfigurasi dan misi.",
+      "Kabin bertekanan dan sistem turret defensif yang dikendalikan jarak jauh.",
+      "Muatan maksimum dan jangkauan sangat bergantung varian serta profil misi."
+    ],
+    "operators": "Amerika Serikat; Uni Soviet mengoperasikan salinan rekayasa balik Tupolev Tu-4 setelah perang.",
+    "wiki": "Boeing_B-29_Superfortress",
+    "development": "Program pengembangan dimulai pada 1940 untuk memperoleh pembom yang dapat menjangkau sasaran jauh dari pangkalan di Pasifik. Kompleksitas teknis, mesin, dan sistem kendali membuat pengembangan serta produksi menjadi proyek industri besar.",
+    "variants": [
+      "B-29: varian pembom utama untuk kampanye Pasifik.",
+      "Silverplate: pesawat yang dimodifikasi khusus untuk membawa senjata atom awal.",
+      "WB-29 dan varian lain: digunakan untuk pengamatan cuaca, pengintaian, serta tugas khusus."
+    ],
+    "operationalHistory": "B-29 beroperasi dari pangkalan di Tiongkok dan kemudian Kepulauan Mariana. Kampanye pemboman terhadap Jepang berubah dari serangan presisi ketinggian tinggi menjadi serangan pembakaran area pada malam hari, dengan konsekuensi kemanusiaan yang berat. Bockscar menjatuhkan bom atom di Nagasaki. Penggunaan B-29 juga menjadi bagian dari awal era nuklir dan memengaruhi doktrin pembom strategis pascaperang.",
+    "strengths": [
+      "Jangkauan sangat jauh untuk standar 1940-an.",
+      "Kabin bertekanan dan sistem kendali tembakan defensif yang maju pada masanya.",
+      "Dapat membawa muatan besar untuk kampanye strategis."
+    ],
+    "limitations": [
+      "Mesin radial awal mengalami masalah keandalan dan pendinginan yang serius.",
+      "Biaya dan kompleksitas pengembangan sangat tinggi.",
+      "Kampanye pemboman menimbulkan perdebatan besar mengenai dampak terhadap warga sipil dan batas etika perang."
+    ],
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force — B-29 Superfortress",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196252/boeing-b-29-superfortress/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-lancaster",
+    "name": "Avro Lancaster",
+    "category": "Pengebom berat",
+    "country": "Britania Raya",
+    "manufacturer": "A.V. Roe (Avro) dan industri pesawat Inggris/Kanada",
+    "introduced": "Masuk layanan 1942",
+    "role": "Pengebom berat empat mesin RAF untuk kampanye malam hari dan serangan khusus.",
+    "history": "Lancaster berkembang dari kegagalan desain Avro Manchester yang memakai mesin Vulture. Perancang Roy Chadwick mengganti konfigurasi mesin menjadi empat Rolls-Royce Merlin, menghasilkan pesawat dengan ruang bom panjang dan kemampuan membawa muatan besar. Lancaster menjadi tulang punggung Bomber Command dalam kampanye malam terhadap Jerman. Selain pemboman area dan sasaran industri, pesawat ini terkenal dalam serangan bendungan oleh 617 Squadron pada 1943, tetapi operasi tersebut hanyalah sebagian kecil dari keseluruhan kampanye. Penggunaan Lancaster juga menempatkan awaknya dalam risiko sangat tinggi; tingkat kehilangan pesawat dan awak Bomber Command menjadi bagian penting dari sejarahnya.",
+    "specs": [
+      "Mesin: 4 Rolls-Royce Merlin pada varian utama; beberapa varian memakai Bristol Hercules.",
+      "Kru: umumnya 7 orang.",
+      "Ruang bom panjang memungkinkan membawa muatan besar dan bom khusus.",
+      "Produksi: sekitar 7.300 unit."
+    ],
+    "operators": "Britania Raya, Kanada, Australia, dan negara-negara Persemakmuran melalui skuadron RAF/RCAF/RAAF.",
+    "wiki": "Avro_Lancaster",
+    "development": "Lancaster berasal dari pengembangan Avro Manchester. Penggantian mesin dan penyempurnaan struktur membuatnya jauh lebih berhasil. Ruang bom tanpa sekat besar menjadi ciri penting yang memungkinkan penggunaan bom konvensional berat dan bom khusus.",
+    "variants": [
+      "Lancaster B.I: varian produksi utama.",
+      "Lancaster B.III: memakai mesin Packard-built Merlin.",
+      "Lancaster khusus: dimodifikasi untuk misi Dambusters, pembawa bom Grand Slam, pengintaian, dan tugas lain."
+    ],
+    "operationalHistory": "Lancaster menjalankan ribuan sorti dalam kampanye Bomber Command. Serangan terhadap bendungan Ruhr pada Mei 1943 menggunakan bom pantul yang dirancang Barnes Wallis; operasi itu mencapai sasaran tertentu tetapi menimbulkan korban sipil dan pekerja paksa. Kampanye pemboman malam terhadap kota dan industri Jerman tetap diperdebatkan dari segi hasil militer, biaya manusia, dan dampak terhadap produksi perang.",
+    "strengths": [
+      "Ruang bom besar dan fleksibel untuk berbagai muatan.",
+      "Empat mesin memberi kapasitas angkut dan jangkauan yang sesuai untuk operasi strategis.",
+      "Desain menjadi basis untuk sejumlah modifikasi khusus dan pengembangan pascaperang."
+    ],
+    "limitations": [
+      "Bomber Command mengalami tingkat kehilangan awak dan pesawat yang sangat tinggi.",
+      "Ketergantungan pada navigasi malam, penandaan sasaran, cuaca, dan taktik mengurangi konsistensi akurasi.",
+      "Pesawat tetap rentan terhadap pesawat malam dan artileri antipesawat."
+    ],
+    "sources": [
+      [
+        "RAF Museum — Lancaster S for Sugar",
+        "https://www.rafmuseum.org.uk/london/exhibition-items/avro-lancaster-s-for-sugar/"
+      ],
+      [
+        "RAF Museum — The Lancaster enters the fray",
+        "https://www.rafmuseum.org.uk/blog/the-lancaster-enters-the-fray/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-halifax",
+    "name": "Handley Page Halifax",
+    "category": "Pengebom berat",
+    "country": "Britania Raya",
+    "manufacturer": "Handley Page",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom berat RAF untuk serangan malam, pengintaian, dan operasi khusus.",
+    "history": "Halifax merupakan salah satu pembom berat utama RAF bersama Lancaster. Pesawat ini dirancang sebagai pembom bermesin empat dan mengalami beberapa perubahan besar selama masa produksinya. Pada tahap awal, keterbatasan performa dan konfigurasi ekor menjadi bahan evaluasi, kemudian varian berikutnya memperbaiki mesin, aerodinamika, serta kapasitas. Halifax tidak seterkenal Lancaster dalam budaya populer, tetapi memainkan peran besar dalam kampanye Bomber Command dan operasi khusus seperti pengiriman pasokan kepada gerakan perlawanan.",
+    "specs": [
+      "Mesin: 4 mesin piston; jenis mesin bergantung varian.",
+      "Kru: umumnya 7 orang.",
+      "Peran: pemboman malam, pengangkutan pasukan, suplai khusus, dan patroli maritim pada varian tertentu."
+    ],
+    "operators": "Britania Raya, Kanada, Australia, dan sekutu RAF lainnya.",
+    "wiki": "Handley_Page_Halifax",
+    "development": "Dikembangkan sesuai spesifikasi pembom berat RAF sebelum perang. Varian Halifax mengalami perubahan mesin, sirip ekor, dan perlengkapan misi; Halifax Mk III dengan mesin Hercules menjadi salah satu versi penting.",
+    "variants": [
+      "Halifax Mk I/II: varian awal dan pengembangan utama.",
+      "Halifax Mk III: mesin radial Hercules dan peningkatan performa.",
+      "Halifax A. Mk IX: konversi angkut pascaperang."
+    ],
+    "operationalHistory": "Halifax terlibat dalam kampanye pemboman strategis di Eropa dan operasi khusus seperti pengiriman suplai serta penerjunan agen. Catatan operasional harus dibedakan menurut varian dan skuadron karena tugas Halifax tidak terbatas pada pemboman area.",
+    "strengths": [
+      "Fleksibel untuk pemboman dan sejumlah misi khusus.",
+      "Jumlah produksi dan layanan yang luas memberi kontribusi besar pada RAF."
+    ],
+    "limitations": [
+      "Varian awal memiliki masalah performa yang mendorong perubahan desain.",
+      "Seperti pembom malam lain, menghadapi risiko tinggi dari pertahanan udara Jerman."
+    ],
+    "sources": [
+      [
+        "RAF Museum — Second World War aircraft",
+        "https://assets.rafmuseum.org.uk/app/uploads/2026/03/02094819/SWW-planes-teacher-notes-2026.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "eq-mosquito-bomber",
+    "name": "de Havilland Mosquito (Bomber)",
+    "category": "Pengebom menengah",
+    "country": "Britania Raya",
+    "manufacturer": "de Havilland",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pesawat pembom cepat bermesin ganda, pengintaian, dan serangan presisi.",
+    "history": "Mosquito dirancang dengan konstruksi kayu berlapis yang memanfaatkan industri furnitur dan material non-strategis. Kecepatan tinggi menjadi unsur perlindungan utamanya, bukan lapisan baja atau persenjataan defensif berat. Varian pembom digunakan untuk serangan presisi terhadap sasaran penting, termasuk operasi malam dan serangan tingkat rendah. Mosquito memperlihatkan bahwa kecepatan, navigasi, dan akurasi dapat menghasilkan konsep pembom berbeda dari pembom berat konvensional.",
+    "specs": [
+      "Mesin: 2 Rolls-Royce Merlin pada banyak varian.",
+      "Kru: 2 orang pada varian pembom.",
+      "Konstruksi: struktur kayu komposit.",
+      "Peran: pembom cepat, pengintaian foto, pemburu malam, dan fighter-bomber."
+    ],
+    "operators": "Britania Raya dan sejumlah negara Persemakmuran/Sekutu.",
+    "wiki": "De_Havilland_Mosquito",
+    "development": "Dirancang sebagai pesawat cepat dengan persenjataan defensif minimal. Keberhasilan desain kayu komposit membuktikan bahwa material dan pendekatan produksi alternatif dapat menghasilkan pesawat tempur efektif.",
+    "variants": [
+      "B Mk IV/IX/XVI: varian pembom dengan perbedaan mesin, ketinggian operasi, dan muatan.",
+      "FB Mk VI: fighter-bomber dengan meriam, senapan mesin, roket atau bom sesuai konfigurasi.",
+      "PR series: pengintaian fotografis."
+    ],
+    "operationalHistory": "Mosquito digunakan dalam serangan presisi terhadap sasaran industri, markas, fasilitas komunikasi, dan operasi khusus. Misi-misi ini memerlukan perencanaan navigasi dan cuaca yang cermat. Kecepatan tinggi mengurangi risiko dalam kondisi tertentu, tetapi tidak menghapus ancaman flak dan pencegat.",
+    "strengths": [
+      "Kecepatan tinggi dan kemampuan terbang rendah/tinggi sesuai varian.",
+      "Fleksibilitas peran dari pembom hingga pengintaian.",
+      "Konstruksi kayu mengurangi kebutuhan sebagian material strategis."
+    ],
+    "limitations": [
+      "Konstruksi kayu memerlukan pengendalian mutu dan perlindungan dari kelembapan.",
+      "Kapasitas muatan jauh lebih kecil daripada pembom berat empat mesin."
+    ],
+    "sources": [
+      [
+        "RAF Museum — Second World War aircraft",
+        "https://assets.rafmuseum.org.uk/app/uploads/2026/03/02094819/SWW-planes-teacher-notes-2026.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "eq-he111",
+    "name": "Heinkel He 111",
+    "category": "Pengebom menengah",
+    "country": "Jerman",
+    "manufacturer": "Heinkel Flugzeugwerke",
+    "introduced": "Masuk layanan akhir 1930-an",
+    "role": "Pengebom menengah Luftwaffe untuk pemboman horizontal, serangan maritim, dan tugas khusus.",
+    "history": "He 111 awalnya dikembangkan dengan bentuk yang juga mencerminkan kebutuhan pesawat transport sipil, tetapi sejak awal diarahkan untuk memenuhi kebutuhan pembom. Pesawat ini menjadi salah satu pembom utama Luftwaffe pada kampanye Polandia, Eropa Barat, dan Battle of Britain. Dalam Battle of Britain, kelemahan perlindungan dan persenjataan defensifnya semakin terlihat ketika menghadapi pesawat tempur RAF pada siang hari. He 111 kemudian banyak digunakan pada malam hari, untuk serangan maritim, dan sebagai platform peluncur V-1 pada fase akhir perang.",
+    "specs": [
+      "Mesin: 2 mesin piston; tipe dan tenaga berbeda menurut varian.",
+      "Kru: umumnya 5 orang pada konfigurasi pembom.",
+      "Muatan bom dan kecepatan berbeda menurut seri produksi."
+    ],
+    "operators": "Jerman; Spanyol mengoperasikan CASA 2.111 pascaperang, versi turunan berlisensi dengan perubahan mesin.",
+    "wiki": "Heinkel_He_111",
+    "development": "Prototipe terbang pada 1935 dan desainnya memadukan garis aerodinamis dengan kebutuhan pembom. Produksi berlanjut melalui banyak subvarian untuk mengakomodasi perubahan persenjataan, mesin, perlindungan, dan tugas.",
+    "variants": [
+      "He 111P: varian dengan hidung kaca dan mesin DB 601.",
+      "He 111H: keluarga varian utama dengan mesin Jumo 211 dan berbagai subvarian.",
+      "He 111H-20: salah satu varian akhir dengan kemampuan tugas khusus."
+    ],
+    "operationalHistory": "He 111 digunakan dalam kampanye awal Jerman dan Blitz terhadap Inggris. Pengalaman Battle of Britain memperlihatkan kerentanan pembom menengah tanpa pengawalan memadai terhadap pesawat tempur modern. Pesawat ini tetap digunakan hingga akhir perang untuk serangan malam, operasi anti-kapal, dan peluncuran senjata V-1 dari udara pada konfigurasi tertentu.",
+    "strengths": [
+      "Dapat digunakan untuk beragam tugas pembom dan maritim.",
+      "Desain awal memberi ruang pengembangan ke berbagai subvarian."
+    ],
+    "limitations": [
+      "Persenjataan defensif dan perlindungan menjadi tidak memadai menghadapi pesawat tempur modern.",
+      "Kapasitas dan performa tertinggal dari pembom berat generasi berikutnya."
+    ],
+    "sources": [
+      [
+        "RAF Museum — Heinkel He 111",
+        "https://www.rafmuseum.org.uk/blog/how-an-american-saved-our-german-he-111/"
+      ],
+      [
+        "Deutsches Museum — CASA 2.111 B (Heinkel He 111)",
+        "https://www.deutsches-museum.de/en/flugwerft-schleissheim/exhibition/military-aviation/casa-2111"
+      ]
+    ]
+  },
+  {
+    "id": "eq-ju88",
+    "name": "Junkers Ju 88",
+    "category": "Pengebom menengah multirole",
+    "country": "Jerman",
+    "manufacturer": "Junkers",
+    "introduced": "Masuk layanan 1939",
+    "role": "Pesawat bermesin ganda yang digunakan sebagai pembom, pengebom tukik, pemburu malam, pengintai, dan penghancur tank.",
+    "history": "Ju 88 merupakan salah satu pesawat paling serbaguna Luftwaffe. Desain awalnya menekankan kecepatan, tetapi kebutuhan perang mendorong pengembangan banyak varian dan peran. Ju 88 digunakan dalam kampanye awal, Battle of Britain, serangan malam, operasi maritim, dan sebagai basis bagi varian pemburu malam. Fleksibilitas ini memperpanjang masa pakainya, meski konversi peran membutuhkan perubahan radar, senjata, awak, dan perlengkapan yang signifikan.",
+    "specs": [
+      "Mesin: 2 mesin piston Junkers Jumo 211 pada banyak varian awal.",
+      "Kru: umumnya 3–4 orang, bergantung peran.",
+      "Peran: pembom, dive bomber, night fighter, pengintai, dan anti-kapal."
+    ],
+    "operators": "Jerman dan sejumlah negara sekutu Jerman selama Perang Dunia II.",
+    "wiki": "Junkers_Ju_88",
+    "development": "Prototipe terbang pada 1936. Desain dikembangkan menjadi keluarga besar dengan perubahan struktur, mesin, hidung, radar, dan persenjataan.",
+    "variants": [
+      "Ju 88A: keluarga pembom dan pengebom tukik.",
+      "Ju 88C: varian penghancur/pemburu berat.",
+      "Ju 88G: pemburu malam dengan radar dan persenjataan khusus.",
+      "Ju 88D: varian pengintaian jarak jauh."
+    ],
+    "operationalHistory": "Ju 88 menjalankan misi pemboman, pengintaian, anti-kapal, dan pertahanan malam. Sebagai pemburu malam, pesawat ini menjadi bagian dari sistem pertahanan udara Jerman yang mengandalkan radar darat, kendali pencegatan, dan radar udara.",
+    "strengths": [
+      "Fleksibilitas tinggi dan banyak varian khusus.",
+      "Dapat beradaptasi dengan perubahan kebutuhan operasi."
+    ],
+    "limitations": [
+      "Perubahan peran menyebabkan perbedaan besar antarvarian; spesifikasi satu varian tidak boleh digeneralisasi.",
+      "Tetap menghadapi keterbatasan performa dan kerentanan ketika menghadapi pesawat tempur yang lebih modern."
+    ],
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force — Junkers Ju 88D-1/Trop",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196268/junkers-ju-88d-1trop/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-ju87",
+    "name": "Junkers Ju 87 Stuka",
+    "category": "Pengebom tukik",
+    "country": "Jerman",
+    "manufacturer": "Junkers",
+    "introduced": "Masuk layanan 1937",
+    "role": "Pengebom tukik dan pesawat serang darat untuk dukungan udara dekat.",
+    "history": "Ju 87 dirancang untuk serangan tukik yang memungkinkan pengeboman lebih akurat terhadap sasaran titik pada masa sebelum bom berpemandu modern. Pesawat ini menjadi simbol dukungan udara dekat Jerman pada kampanye awal perang, ketika Luftwaffe memiliki keunggulan udara dan koordinasi dengan pasukan darat. Namun, kecepatan rendah dan kemampuan manuver terbatas membuatnya sangat rentan ketika menghadapi pertahanan udara dan pesawat tempur lawan yang kuat. Setelah kerugian besar dalam Battle of Britain, penggunaannya semakin bergantung pada keunggulan udara lokal dan tugas khusus di Front Timur serta Mediterania.",
+    "specs": [
+      "Mesin: 1 Junkers Jumo 211 pada banyak varian.",
+      "Kru: 2 orang.",
+      "Peran: pengebom tukik, serang darat, dan varian anti-tank."
+    ],
+    "operators": "Jerman, Italia, Hungaria, Rumania, Bulgaria, dan sekutu Poros lainnya.",
+    "wiki": "Junkers_Ju_87",
+    "development": "Prototipe terbang pada 1935. Sayap inverted gull dan rem tukik membantu mengendalikan pesawat pada lintasan serangan curam. Sirene Jericho Trumpet menjadi unsur psikologis yang terkenal, tetapi bukan faktor utama efektivitas senjata.",
+    "variants": [
+      "Ju 87B: varian yang terkenal pada kampanye awal perang.",
+      "Ju 87D: peningkatan untuk serang darat dan pemboman.",
+      "Ju 87G: varian anti-tank dengan meriam 37 mm."
+    ],
+    "operationalHistory": "Ju 87 berperan dalam Polandia, Prancis, Balkan, Afrika Utara, dan Front Timur. Keberhasilan awalnya terkait erat dengan supremasi udara dan koordinasi radio dengan pasukan darat. Di lingkungan udara yang diperebutkan, kerentanan desainnya menjadi jelas.",
+    "strengths": [
+      "Akurasi serangan tukik relatif tinggi untuk teknologi zamannya.",
+      "Efektif sebagai dukungan udara dekat saat lawan tidak mampu mengganggu operasi udara."
+    ],
+    "limitations": [
+      "Kecepatan rendah dan perlindungan terbatas membuatnya rentan terhadap pesawat tempur.",
+      "Efektivitas sangat bergantung pada keunggulan udara lokal dan koordinasi dengan pasukan darat."
+    ],
+    "sources": [
+      [
+        "National WWII Museum — Stuka / German aircraft collections",
+        "https://www.nationalww2museum.org/war/articles/air-war-europe"
+      ]
+    ]
+  },
+  {
+    "id": "eq-pe2",
+    "name": "Petlyakov Pe-2",
+    "category": "Pengebom menengah",
+    "country": "Uni Soviet",
+    "manufacturer": "Petlyakov",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom cepat garis depan, pengebom tukik, dan pengintai Soviet.",
+    "history": "Pe-2 berasal dari proyek pesawat tempur ketinggian tinggi yang diubah menjadi pembom dua mesin. Hasilnya adalah pesawat relatif cepat untuk kelasnya, dengan kemampuan pemboman horizontal maupun tukik. Pe-2 menjadi salah satu pembom garis depan utama Angkatan Udara Soviet selama Perang Dunia II. Produksi besar dan adaptasi taktik memungkinkan pesawat ini digunakan dalam berbagai operasi, meski kerugian awal tinggi ketika unit Soviet masih mengalami kekacauan organisasi dan tekanan serangan Jerman 1941.",
+    "specs": [
+      "Mesin: 2 mesin radial atau inline sesuai varian dan produksi.",
+      "Kru: umumnya 3 orang.",
+      "Peran: pembom garis depan, dive bomber, pengintaian."
+    ],
+    "operators": "Uni Soviet dan sejumlah pengguna pascaperang terbatas.",
+    "wiki": "Petlyakov_Pe-2",
+    "development": "Dikembangkan dari proyek VI-100 dan diubah menjadi pembom ketika kebutuhan Soviet bergeser. Desainnya memadukan kecepatan dengan kemampuan membawa bom, tetapi membutuhkan awak terlatih dan pemeliharaan yang baik.",
+    "variants": [
+      "Pe-2: varian pembom utama.",
+      "Pe-2R: pengintaian foto.",
+      "Pe-2UTI: varian latihan dua awak."
+    ],
+    "operationalHistory": "Pe-2 digunakan di Front Timur, termasuk dalam operasi dukungan terhadap serangan darat dan serangan terhadap jalur komunikasi. Keberhasilannya bergantung pada pengawalan, cuaca, pelatihan awak, dan koordinasi dengan artileri serta pasukan darat.",
+    "strengths": [
+      "Kecepatan relatif tinggi dan peran yang fleksibel.",
+      "Dapat digunakan untuk pemboman tukik dan pengintaian."
+    ],
+    "limitations": [
+      "Kinerja dan perlindungan awak berbeda antarvarian.",
+      "Kerugian awal terkait dengan kesiapan unit, pelatihan, dan tekanan operasi 1941."
+    ],
+    "sources": [
+      [
+        "Encyclopaedia / museum references — Petlyakov Pe-2",
+        "https://www.airvectors.net/avpe2.html"
+      ]
+    ]
+  },
+  {
+    "id": "eq-tu95",
+    "name": "Tupolev Tu-95MS Bear",
+    "category": "Pengebom strategis",
+    "country": "Uni Soviet / Rusia",
+    "manufacturer": "Tupolev",
+    "introduced": "Keluarga Tu-95 masuk layanan 1957; Tu-95MS diproduksi mulai 1981",
+    "role": "Pembawa rudal jelajah strategis jarak jauh bermesin turboprop.",
+    "history": "Tu-95 dikembangkan pada awal Perang Dingin untuk memenuhi kebutuhan pembom antarbenua. Pilihan empat mesin turboprop NK-12 dengan baling-baling kontra-rotasi memberi kombinasi jangkauan dan efisiensi yang tidak biasa bagi pesawat strategis besar. Seiring perkembangan rudal pertahanan udara, keluarga Tu-95 bergeser dari konsep pembom yang menembus wilayah lawan menjadi platform pembawa rudal jarak jauh. Varian Tu-95MS dirancang terutama untuk membawa rudal jelajah dan terus dimodernisasi.",
+    "specs": [
+      "Mesin: 4 Kuznetsov NK-12 turboprop dengan baling-baling kontra-rotasi.",
+      "Kru: bervariasi menurut konfigurasi.",
+      "Peran: pembawa rudal jelajah strategis dan patroli/kehadiran udara jarak jauh."
+    ],
+    "operators": "Uni Soviet dahulu; Federasi Rusia saat ini.",
+    "wiki": "Tupolev_Tu-95",
+    "development": "Pengembangan resmi disetujui pada 1951 dan penerbangan pertama prototipe Tu-95 berlangsung pada 1952. Varian Tu-95MS kemudian dikembangkan sebagai pembawa rudal jelajah jarak jauh, sehingga pesawat dapat meluncurkan senjata dari luar sebagian zona pertahanan udara lawan.",
+    "variants": [
+      "Tu-95/Tu-95M: pembom strategis generasi awal.",
+      "Tu-95K/KD: varian pembawa rudal.",
+      "Tu-95MS: pembawa rudal jelajah strategis; mengalami modernisasi sistem misi.",
+      "Tu-142: turunan untuk patroli maritim dan peperangan anti-kapal selam, bukan pembom strategis."
+    ],
+    "operationalHistory": "Tu-95 menjadi unsur penting penerbangan jarak jauh Soviet dan Rusia, termasuk patroli strategis serta misi pembawa rudal dalam konflik modern. Kehadiran penerbangan jarak jauh juga berfungsi sebagai sinyal politik dan latihan kesiapan. Klaim jarak, kesiapan, dan kemampuan harus dibedakan menurut varian dan konfigurasi.",
+    "strengths": [
+      "Daya tahan terbang dan jangkauan yang panjang.",
+      "Platform dapat membawa rudal jelajah jarak jauh tanpa harus menembus pertahanan udara secara langsung.",
+      "Umur desain panjang ditopang modernisasi."
+    ],
+    "limitations": [
+      "Pesawat besar dengan karakteristik yang dapat dideteksi; bukan pesawat stealth.",
+      "Usia armada, mesin, dan dukungan pemeliharaan memengaruhi ketersediaan.",
+      "Efektivitas bergantung pada rudal, intelijen sasaran, komunikasi, dan kemampuan menghindari atau mengatasi pertahanan lawan."
+    ],
+    "sources": [
+      [
+        "United Aircraft Corporation — Tu-95MS",
+        "https://uacrussia.ru/en/aircraft/lineup/military/tu-95ms/"
+      ],
+      [
+        "Federation of American Scientists — Tu-95 Bear",
+        "https://programs.fas.org/ssp/nukes/nuclearweapons/russia_nukescurrent/tu95.html"
+      ]
+    ]
+  },
+  {
+    "id": "eq-tu160",
+    "name": "Tupolev Tu-160 Blackjack",
+    "category": "Pengebom strategis",
+    "country": "Uni Soviet / Rusia",
+    "manufacturer": "Tupolev",
+    "introduced": "Masuk layanan Soviet 1987",
+    "role": "Pengebom strategis supersonik dengan sayap geometri variabel dan kemampuan membawa rudal jarak jauh.",
+    "history": "Tu-160 dikembangkan pada masa Perang Dingin untuk memenuhi kebutuhan pembom strategis berkecepatan tinggi dengan jangkauan antarbenua. Sayap geometri variabel memungkinkan kompromi antara efisiensi jelajah dan karakteristik kecepatan tinggi. Pesawat ini dirancang terutama sebagai pembawa rudal jelajah strategis, bukan semata-mata untuk menembus pertahanan udara dengan terbang rendah. Setelah pembubaran Uni Soviet, sebagian armada berada di Ukraina dan kemudian sebagian besar pesawat yang tersisa di Rusia menjadi bagian dari penerbangan jarak jauh Rusia. Program modernisasi Tu-160M memperbarui avionik, mesin, dan sistem senjata.",
+    "specs": [
+      "Mesin: 4 turbofan afterburning Kuznetsov NK-32 pada varian utama.",
+      "Kru: 4 orang.",
+      "Sayap: geometri variabel.",
+      "Kecepatan maksimum desain: sekitar Mach 2; angka operasional bergantung kondisi dan profil misi."
+    ],
+    "operators": "Uni Soviet dahulu; Federasi Rusia.",
+    "wiki": "Tupolev_Tu-160",
+    "development": "Program kompetisi pembom strategis menghasilkan desain Tupolev yang dipilih untuk dikembangkan. Prototipe pertama terbang pada 1981 dan pesawat mulai masuk layanan pada akhir 1980-an. Produksi baru dan modernisasi varian Tu-160M menjadi bagian dari upaya mempertahankan kemampuan penerbangan jarak jauh Rusia.",
+    "variants": [
+      "Tu-160: varian produksi awal.",
+      "Tu-160M: modernisasi mendalam dengan pembaruan avionik, komunikasi, mesin, dan sistem senjata.",
+      "Tu-160M2: sebutan untuk standar produksi/modernisasi yang diperbarui; rincian konfigurasi perlu dibedakan menurut pesawat."
+    ],
+    "operationalHistory": "Tu-160 digunakan untuk patroli strategis dan peluncuran rudal jelajah jarak jauh, termasuk dalam operasi Rusia di Suriah dan Ukraina. Penggunaan stand-off menunjukkan perubahan konsep pembom modern: platform dapat meluncurkan rudal dari jarak jauh, tetapi tetap bergantung pada kualitas rudal, data sasaran, dan sistem komando.",
+    "strengths": [
+      "Kecepatan tinggi dan jangkauan strategis.",
+      "Muatan besar dan dua ruang senjata internal.",
+      "Dapat membawa rudal jelajah jarak jauh."
+    ],
+    "limitations": [
+      "Ukuran dan karakteristik radar besar membuatnya bukan pesawat stealth.",
+      "Armada terbatas dan kompleksitas perawatan tinggi.",
+      "Efektivitas tempur bergantung pada senjata stand-off dan sistem pendukung."
+    ],
+    "sources": [
+      [
+        "Federation of American Scientists — Tu-160 Blackjack",
+        "https://nuke.fas.org/guide/russia/bomber/tu-160.htm"
+      ],
+      [
+        "United Aircraft Corporation — Military aircraft lineup",
+        "https://uacrussia.ru/en/aircraft/lineup/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-vulcan",
+    "name": "Avro Vulcan B.2",
+    "category": "Pengebom strategis",
+    "country": "Britania Raya",
+    "manufacturer": "A.V. Roe (Avro)",
+    "introduced": "Masuk layanan 1956; B.2 mulai 1960",
+    "role": "Pembom strategis bermesin jet sayap delta dalam kekuatan penangkal nuklir Inggris pada Perang Dingin.",
+    "history": "Vulcan merupakan bagian dari V-bomber force Inggris bersama Valiant dan Victor. Sayap delta dipilih untuk memenuhi kebutuhan jangkauan, muatan, dan kinerja ketinggian tinggi. Awalnya menjadi bagian dari penangkal nuklir Inggris, perannya berubah setelah tanggung jawab penangkal nuklir strategis beralih ke kapal selam. Vulcan kemudian disiapkan untuk misi konvensional dan terkenal karena operasi Black Buck selama Perang Falklands 1982, sebuah misi pengeboman jarak sangat jauh yang membutuhkan pengisian bahan bakar udara berulang.",
+    "specs": [
+      "Mesin: 4 turbofan Rolls-Royce Olympus.",
+      "Kru: 5 orang pada konfigurasi operasional.",
+      "Konfigurasi: sayap delta.",
+      "Peran: pembom strategis; kemudian serang konvensional dan pelatihan."
+    ],
+    "operators": "Britania Raya (RAF).",
+    "wiki": "Avro_Vulcan",
+    "development": "Dikembangkan sebagai respons terhadap spesifikasi pembom strategis Inggris pascaperang. Prototipe pertama terbang pada 1952 dan Vulcan masuk layanan pada 1956. Varian B.2 memperbesar sayap dan memperbarui sistem untuk meningkatkan kinerja.",
+    "variants": [
+      "Vulcan B.1: varian awal.",
+      "Vulcan B.2: varian utama dengan sayap dan sistem yang diperbarui.",
+      "K-2 tanker: konversi terbatas untuk pengisian bahan bakar udara."
+    ],
+    "operationalHistory": "Vulcan tidak menjalankan kampanye pemboman besar selama Perang Dingin. Momen operasional paling dikenal adalah serangan Black Buck terhadap landasan Port Stanley pada 1982. Jarak misi dan kebutuhan tanker menunjukkan kompleksitas logistik operasi jarak jauh; dampak strategis serangan tersebut tetap menjadi bahan evaluasi sejarah.",
+    "strengths": [
+      "Jangkauan dan muatan strategis untuk era 1950-an.",
+      "Sayap delta memberi karakteristik kinerja ketinggian tinggi.",
+      "Dapat diadaptasi untuk tugas konvensional pada akhir masa layanan."
+    ],
+    "limitations": [
+      "Teknologi dan desainnya berasal dari generasi awal jet strategis.",
+      "Misi Black Buck sangat bergantung pada rangkaian pengisian bahan bakar dan dukungan tanker.",
+      "Pensiun pada 1980-an seiring perubahan doktrin dan teknologi."
+    ],
+    "sources": [
+      [
+        "RAF Museum — Avro Vulcan B2 XM598",
+        "https://www.rafmuseum.org.uk/midlands/exhibition-items/avro-vulcan-b2-xm598/"
+      ],
+      [
+        "RAF Museum — The Avro Vulcan",
+        "https://www.rafmuseum.org.uk/blog/the-avro-vulcan/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-b1b",
+    "name": "Rockwell B-1B Lancer",
+    "category": "Pengebom strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Rockwell International / Boeing",
+    "introduced": "Masuk layanan 1986",
+    "role": "Pembom strategis jarak jauh dengan sayap geometri variabel; saat ini berfokus pada misi konvensional.",
+    "history": "B-1A awalnya dikembangkan untuk menggantikan sebagian peran B-52 dengan kemampuan penetrasi kecepatan tinggi. Program B-1A dibatalkan pada 1977, tetapi kebutuhan pembom berperforma tinggi muncul kembali dan menghasilkan B-1B dengan penekanan pada pengurangan jejak radar serta kemampuan penetrasi ketinggian rendah. B-1B mulai beroperasi pada 1986 dan kemudian kehilangan misi nuklirnya berdasarkan kebijakan pengendalian senjata serta konfigurasi armada. Dalam operasi modern, pesawat ini menjadi pembom konvensional dengan kapasitas muatan besar.",
+    "specs": [
+      "Mesin: 4 turbofan afterburning General Electric F101.",
+      "Kru: 4 orang.",
+      "Sayap: geometri variabel.",
+      "Muatan maksimum yang dipublikasikan USAF: hingga sekitar 75.000 pon, bergantung konfigurasi."
+    ],
+    "operators": "Amerika Serikat.",
+    "wiki": "Rockwell_B-1_Lancer",
+    "development": "Program B-1A dibatalkan sebelum produksi penuh; B-1B dikembangkan dengan perubahan desain untuk meningkatkan kemampuan penetrasi. Modernisasi kemudian berfokus pada avionik, komunikasi, radar, dan integrasi senjata berpemandu.",
+    "variants": [
+      "B-1A: prototipe dan program awal yang tidak masuk produksi operasional.",
+      "B-1B: varian produksi dan operasional."
+    ],
+    "operationalHistory": "B-1B digunakan dalam operasi di Irak, Afghanistan, dan misi lain. Dalam Operation Iraqi Freedom, pesawat ini membawa proporsi besar amunisi berpemandu yang digunakan meski jumlah sortie relatif kecil. Data operasional perlu dikaitkan dengan periode dan jenis senjata, bukan disamaratakan untuk seluruh konflik.",
+    "strengths": [
+      "Muatan konvensional besar dan ruang senjata internal.",
+      "Jangkauan antarbenua dan sayap geometri variabel.",
+      "Dapat mengintegrasikan beragam senjata berpemandu."
+    ],
+    "limitations": [
+      "B-1B bukan pesawat stealth penuh.",
+      "Biaya pemeliharaan dan usia struktur memerlukan perhatian.",
+      "Saat ini tidak lagi menjalankan misi nuklir operasional AS."
+    ],
+    "status": "Masih dioperasikan USAF untuk misi konvensional; direncanakan digantikan secara bertahap oleh B-21.",
+    "dataAsOf": "Rujukan status: 2025–2026.",
+    "sources": [
+      [
+        "U.S. Air Force Global Strike Command — B-1B Lancer",
+        "https://www.afgsc.af.mil/About/Fact-Sheets/Article/630718/b-1b-lancer/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-b21",
+    "name": "Northrop Grumman B-21 Raider",
+    "category": "Pengebom strategis stealth",
+    "country": "Amerika Serikat",
+    "manufacturer": "Northrop Grumman",
+    "introduced": "Program pengembangan; penerbangan uji dan produksi awal berjalan pada 2025–2026",
+    "role": "Pembom penetrasi stealth generasi baru untuk misi konvensional dan nuklir.",
+    "history": "B-21 dikembangkan sebagai bagian dari modernisasi kekuatan pembom dan triad nuklir Amerika Serikat. Program Engineering and Manufacturing Development diberikan pada 2015. Pesawat diperkenalkan kepada publik pada 2022 dan menjalani uji terbang sejak 2023. Hingga Desember 2026, B-21 masih berada dalam fase uji dan produksi awal, belum menjadi armada operasional penuh. Pada November 2026, Angkatan Udara AS mengumumkan uji pelepasan senjata yang menandai kemajuan dari uji terbang menuju validasi fungsi platform senjata. Pesawat pertama direncanakan tiba di Ellsworth AFB pada 2027. Status ini penting dibedakan dari status operasional penuh.",
+    "specs": [
+      "Mesin: dua mesin turbofan; detail teknis rinci tidak dipublikasikan.",
+      "Kru: dirancang untuk operasi berawak; rincian konfigurasi operasional tidak seluruhnya terbuka.",
+      "Peran: penetrasi jarak jauh, serangan konvensional dan nuklir.",
+      "Jumlah pengadaan yang direncanakan: minimal 100 unit menurut rencana USAF."
+    ],
+    "operators": "Amerika Serikat (program Angkatan Udara AS).",
+    "wiki": "Northrop_Grumman_B-21_Raider",
+    "development": "Program dipimpin Rapid Capabilities Office Departemen Angkatan Udara AS dengan Northrop Grumman sebagai kontraktor utama. Desain memakai arsitektur sistem terbuka untuk mempermudah modernisasi dan integrasi kemampuan. Rincian radar, material, jangkauan, muatan, dan karakteristik low-observable sebagian besar dirahasiakan.",
+    "variants": [
+      "B-21 Raider: satu konfigurasi program yang diketahui publik; varian operasional lain belum diumumkan secara terbuka."
+    ],
+    "operationalHistory": "Pada 2025–2026 pesawat menjalani uji terbang dan uji sistem. Uji pelepasan senjata diumumkan pada November 2026. Karena belum mencapai status operasional penuh, B-21 belum boleh ditulis seolah-olah sudah memiliki rekam tempur atau kesiapan satuan operasional.",
+    "strengths": [
+      "Dirancang untuk beroperasi menghadapi sistem pertahanan udara modern.",
+      "Arsitektur terbuka dimaksudkan mendukung modernisasi dan integrasi kemampuan baru.",
+      "Dirancang untuk misi konvensional dan nuklir."
+    ],
+    "limitations": [
+      "Kinerja operasional, biaya siklus hidup, kesiapan armada, dan efektivitas tempur belum dapat dinilai dari data publik seperti pesawat yang telah lama beroperasi.",
+      "Rincian teknis utama diklasifikasikan; angka spekulatif tidak boleh diperlakukan sebagai fakta.",
+      "Jadwal dan jumlah produksi tetap dapat berubah selama program berjalan."
+    ],
+    "status": "Masih dalam uji pengembangan dan produksi awal; uji pelepasan senjata dilaporkan November 2026. Pesawat pertama direncanakan tiba di Ellsworth AFB pada 2027. Belum menjadi armada operasional penuh.",
+    "dataAsOf": "18 Desember 2026.",
+    "notes": "Jangan menyebut B-21 sudah beroperasi penuh atau memiliki pengalaman tempur. Bedakan uji terbang, uji senjata, produksi awal, penyerahan, dan kemampuan operasional awal.",
+    "sources": [
+      [
+        "U.S. Air Force — B-21 Raider Fact Sheet",
+        "https://www.af.mil/About-Us/Fact-Sheets/Display/article/2682973/b-21-raider/"
+      ],
+      [
+        "U.S. Air Force — B-21 weapons test (November 2026)",
+        "https://www.reuters.com/world/us/us-air-force-conducts-weapons-test-b-21-raider-2026-11-13/"
+      ],
+      [
+        "U.S. Department of War — FY2027 Program Acquisition Costs",
+        "https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/FY2027_Weapons.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "eq-g4m",
+    "name": "Mitsubishi G4M Betty",
+    "category": "Pengebom menengah / torpedo",
+    "country": "Jepang",
+    "manufacturer": "Mitsubishi Heavy Industries",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom menengah dan pesawat serang maritim jarak jauh Angkatan Laut Kekaisaran Jepang.",
+    "history": "G4M dirancang untuk memenuhi kebutuhan Angkatan Laut Jepang akan pesawat serang darat berbasis darat dengan jangkauan sangat jauh. Untuk mencapai jangkauan tersebut, desain mengutamakan kapasitas bahan bakar dan bobot ringan, dengan perlindungan awak dan tangki bahan bakar yang relatif terbatas pada varian awal. Pesawat ini berperan dalam serangan torpedo dan pemboman di Pasifik, termasuk dalam operasi awal perang. Kerentanan terhadap tembakan dan pesawat tempur lawan membuatnya mendapat reputasi buruk ketika keunggulan udara Jepang mulai hilang.",
+    "specs": [
+      "Mesin: 2 Mitsubishi Kasei radial.",
+      "Kru: umumnya 7 orang.",
+      "Peran: pembom darat, torpedo bomber, patroli maritim."
+    ],
+    "operators": "Angkatan Laut Kekaisaran Jepang.",
+    "wiki": "Mitsubishi_G4M",
+    "development": "Dikembangkan untuk kebutuhan jangkauan jauh armada laut Jepang. Prioritas pada jangkauan menghasilkan kompromi pada proteksi dan survivabilitas.",
+    "variants": [
+      "G4M1: varian awal yang digunakan dalam kampanye Pasifik.",
+      "G4M2: peningkatan mesin dan struktur.",
+      "G4M2e: modifikasi untuk membawa senjata khusus Ohka."
+    ],
+    "operationalHistory": "G4M digunakan dalam serangan terhadap kapal Sekutu dan operasi jarak jauh di Pasifik. Pesawat yang membawa Laksamana Isoroku Yamamoto ditembak jatuh pada 1943 dalam Operation Vengeance. Pengalaman tempurnya menunjukkan risiko desain yang mengutamakan jangkauan tanpa perlindungan memadai ketika menghadapi intersepsi dan superioritas udara lawan.",
+    "strengths": [
+      "Jangkauan jauh untuk kebutuhan operasi maritim Jepang.",
+      "Dapat membawa torpedo atau bom sesuai misi."
+    ],
+    "limitations": [
+      "Perlindungan tangki bahan bakar dan awak pada varian awal lemah.",
+      "Rentan terhadap pesawat tempur Sekutu dan tembakan pertahanan udara."
+    ],
+    "sources": [
+      [
+        "National WWII Museum — Pacific War aircraft and naval aviation collections",
+        "https://www.nationalww2museum.org/war/articles/air-war-pacific"
+      ]
+    ]
+  },
+  {
+    "id": "eq-ki21",
+    "name": "Mitsubishi Ki-21 Sally",
+    "category": "Pengebom menengah",
+    "country": "Jepang",
+    "manufacturer": "Mitsubishi Heavy Industries",
+    "introduced": "Masuk layanan 1938",
+    "role": "Pengebom menengah Angkatan Darat Kekaisaran Jepang untuk operasi di Tiongkok dan Asia Tenggara.",
+    "history": "Ki-21 dikembangkan sebagai pembom menengah modern untuk Angkatan Darat Jepang pada akhir 1930-an. Pesawat ini digunakan secara luas dalam Perang Tiongkok–Jepang dan pada fase awal Perang Pasifik. Seiring meningkatnya kemampuan pesawat tempur Sekutu, Ki-21 menjadi semakin rentan dan kemudian dialihkan ke tugas transportasi, latihan, dan misi khusus.",
+    "specs": [
+      "Mesin: 2 mesin radial Nakajima Ha-5 atau varian berikutnya.",
+      "Kru: umumnya 5–7 orang, bergantung varian.",
+      "Peran: pembom menengah dan transportasi/khusus."
+    ],
+    "operators": "Angkatan Darat Kekaisaran Jepang; beberapa pesawat ditangkap dan diuji Sekutu.",
+    "wiki": "Mitsubishi_Ki-21",
+    "development": "Dirancang untuk menggantikan pembom lebih tua dan meningkatkan kecepatan serta jangkauan. Pengembangan berlanjut melalui Ki-21-I dan Ki-21-II dengan perubahan mesin dan perlindungan.",
+    "variants": [
+      "Ki-21-I: varian produksi awal.",
+      "Ki-21-II: peningkatan mesin dan perlindungan.",
+      "Ki-21-IIb: varian produksi akhir."
+    ],
+    "operationalHistory": "Ki-21 beroperasi di Tiongkok, Malaya, Burma, dan kawasan Asia Tenggara. Peran pembom garis depan berkurang ketika pesawat tempur lawan dan pertahanan udara berkembang.",
+    "strengths": [
+      "Jangkauan dan kapasitas yang memadai untuk kebutuhan pembom menengah pada akhir 1930-an.",
+      "Diproduksi dalam jumlah besar untuk standar pembom Jepang masa itu."
+    ],
+    "limitations": [
+      "Persenjataan dan perlindungan menjadi usang menghadapi pesawat tempur generasi berikutnya.",
+      "Kemampuan bertahan sangat bergantung pada pengawalan dan kondisi udara."
+    ],
+    "sources": [
+      [
+        "Japanese aircraft historical reference — Mitsubishi Ki-21",
+        "https://www.airvectors.net/avmitsub.html"
+      ]
+    ]
+  },
+  {
+    "id": "eq-sm79",
+    "name": "Savoia-Marchetti SM.79 Sparviero",
+    "category": "Pengebom menengah / torpedo",
+    "country": "Italia",
+    "manufacturer": "Savoia-Marchetti",
+    "introduced": "Masuk layanan 1936",
+    "role": "Pengebom menengah dan pesawat serang torpedo Italia pada Perang Dunia II.",
+    "history": "SM.79 berawal dari desain pesawat cepat sipil yang kemudian diadaptasi menjadi pembom dan pesawat torpedo. Pada awal perang, kecepatannya memberi keunggulan terhadap sejumlah pesawat sezaman. Namun, ketika teknologi pesawat tempur dan pertahanan udara berkembang, keunggulan itu berkurang. SM.79 menjadi salah satu pesawat torpedo penting Italia dalam pertempuran Mediterania, khususnya melawan konvoi Sekutu.",
+    "specs": [
+      "Mesin: 3 mesin radial pada varian utama.",
+      "Kru: umumnya 5–6 orang.",
+      "Peran: pembom, torpedo bomber, pengintaian maritim."
+    ],
+    "operators": "Italia; Rumania mengoperasikan varian dan pesawat keluarga terkait.",
+    "wiki": "Savoia-Marchetti_SM.79",
+    "development": "Desain sipil cepat dikonversi untuk kebutuhan militer. Perubahan mencakup ruang bom, posisi senjata defensif, dan kemampuan membawa torpedo.",
+    "variants": [
+      "SM.79-I: varian pembom awal.",
+      "SM.79-II: varian torpedo dan peningkatan mesin.",
+      "SM.79 bis: modifikasi dan pengembangan akhir."
+    ],
+    "operationalHistory": "SM.79 digunakan dalam operasi di Mediterania, termasuk serangan torpedo terhadap kapal perang dan konvoi. Hasil serangan bergantung pada koordinasi, cuaca, pengawalan, dan pertahanan kapal Sekutu.",
+    "strengths": [
+      "Kecepatan awal relatif tinggi.",
+      "Dapat menjalankan peran pembom dan torpedo."
+    ],
+    "limitations": [
+      "Desain berkembang dari pesawat sipil sehingga proteksi dan survivabilitas menjadi tantangan.",
+      "Rentan terhadap pesawat tempur dan pertahanan kapal yang semakin kuat."
+    ],
+    "sources": [
+      [
+        "Italian Air Force historical materials",
+        "https://www.aeronautica.difesa.it/"
+      ]
+    ]
+  },
+  {
+    "id": "eq-b25-mitchell",
+    "name": "North American B-25 Mitchell",
+    "category": "Pengebom menengah",
+    "country": "Amerika Serikat",
+    "manufacturer": "North American Aviation",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom menengah bermesin ganda untuk pengeboman horizontal, serangan rendah, anti-kapal, dan serangan lapangan terbang.",
+    "history": "B-25 lahir dari kebutuhan USAAC akan pengebom menengah yang dapat diproduksi sebelum Amerika terlibat langsung dalam Perang Dunia II. Rancangannya mengutamakan struktur konvensional yang relatif mudah diproduksi dan dirawat. Pesawat ini menjadi terkenal melalui serangan Doolittle ke Jepang pada 1942, tetapi nilai tempurnya jauh lebih luas: di Pasifik, awak mengadaptasikannya untuk serangan rendah terhadap kapal, instalasi pantai, dan lapangan udara. Adaptasi lapangan serta varian produksi memperlihatkan bagaimana satu desain dapat berubah mengikuti kebutuhan teater perang.",
+    "specs": "Kru umumnya 5–6; dua mesin radial Wright R-2600; muatan bom dan persenjataan depan berbeda menurut varian; kecepatan, jarak, serta muatan berubah menurut konfigurasi.",
+    "operators": "Amerika Serikat, Britania Raya, Australia, Tiongkok, Uni Soviet, Belanda dan pengguna Sekutu lainnya.",
+    "wiki": "North_American_B-25_Mitchell",
+    "development": "Pengembangan dimulai 1938 dan prototipe terbang 1940. B-25 dipilih sebagai desain medium bomber yang relatif seimbang, sementara produksi massal menghasilkan banyak subvarian dengan hidung transparan atau padat, persenjataan depan yang diperkuat, dan perlengkapan serangan maritim.",
+    "variants": "B-25A/B/C/D; B-25G dengan meriam 75 mm; B-25H dengan persenjataan hidung berat; B-25J sebagai varian produksi besar; PBJ untuk US Navy/Marine Corps.",
+    "operationalHistory": "Terlibat di berbagai front. Serangan Doolittle memiliki dampak psikologis dan strategis-politik lebih besar daripada kerusakan fisik yang ditimbulkan. Di Pasifik barat daya, serangan rendah dan skip-bombing digunakan terhadap kapal serta sasaran pesisir. Keberhasilan bergantung pada adaptasi taktik, perlindungan pesawat tempur, dan pemilihan sasaran; serangan siang terhadap pertahanan kuat tetap berisiko.",
+    "strengths": "Fleksibel; dapat diadaptasi untuk pengeboman, strafing, serangan kapal, dan operasi malam; jumlah produksi besar dan dukungan logistik luas.",
+    "limitations": "Bukan pengebom strategis; daya tahan dan efektivitasnya menurun terhadap pertahanan udara modern; muatan dan jarak bergantung varian serta profil misi.",
+    "sources": [
+      [
+        "National Museum of the U.S. Navy – B-25J Mitchell",
+        "https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/b/b-25j-mitchell.html"
+      ],
+      [
+        "Smithsonian National Air and Space Museum – B-25 Mitchell",
+        "https://access.si.edu/object/nasm_A19860003000"
+      ]
+    ],
+    "notes": "Catatan: angka performa tidak diseragamkan karena subvarian B-25 memiliki konfigurasi berbeda."
+  },
+  {
+    "id": "eq-b26-marauder",
+    "name": "Martin B-26 Marauder",
+    "category": "Pengebom menengah",
+    "country": "Amerika Serikat",
+    "manufacturer": "Glenn L. Martin Company",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom menengah bermesin ganda yang digunakan terutama untuk serangan taktis dan interdiksi.",
+    "history": "B-26 dikembangkan dari spesifikasi USAAC 1939 dengan penekanan pada kecepatan dan desain sayap bermuatan tinggi. Karakteristik lepas landas dan pendaratannya menuntut disiplin serta pelatihan awak, sehingga reputasi awalnya buruk ketika unit pertama belum berpengalaman dan tingkat kecelakaan tinggi. Setelah prosedur, pelatihan, dan modifikasi disempurnakan, Marauder menjadi pengebom yang efektif. Di Eropa, pesawat ini digunakan untuk menyerang jembatan, lapangan udara, jaringan transportasi, dan sasaran taktis; catatan keselamatannya membaik seiring pengalaman operasional.",
+    "specs": "Kru umumnya 7; dua mesin radial Pratt & Whitney R-2800; muatan bom internal; persenjataan defensif dan performa berbeda menurut subvarian.",
+    "operators": "Amerika Serikat, Britania Raya, Prancis merdeka dan pengguna Sekutu terbatas.",
+    "wiki": "Martin_B-26_Marauder",
+    "development": "Dirancang Martin sebagai respons terhadap kebutuhan pengebom cepat. Produksi dimulai sebelum seluruh persoalan operasional awal teratasi, sehingga pembelajaran unit dan perubahan prosedur menjadi bagian penting dari pematangan sistem.",
+    "variants": "B-26A/B/C; varian pengintaian F- atau CB-26; perubahan persenjataan dan perlindungan mengikuti pengalaman perang.",
+    "operationalHistory": "Digunakan di Mediterania dan Eropa barat laut. Serangan terhadap jembatan dan jalur suplai membantu mengisolasi medan tempur, terutama menjelang dan setelah pendaratan Normandia. Keberhasilan berasal dari peningkatan akurasi, konsentrasi serangan, dan koordinasi dengan operasi darat; kegagalan atau kerugian tinggi terjadi ketika formasi menghadapi cuaca buruk, navigasi sulit, atau pertahanan antipesawat yang kuat.",
+    "strengths": "Kecepatan relatif tinggi untuk kelasnya; mampu membawa muatan bom signifikan; menjadi efektif setelah taktik dan pelatihan matang.",
+    "limitations": "Karakteristik terbang awal menuntut pilot terlatih; ruang toleransi kesalahan saat lepas landas dan mendarat relatif kecil; tidak cocok disamakan dengan pengebom strategis berat.",
+    "sources": [
+      [
+        "Smithsonian – Martin B-26B Marauder “Flak-Bait”",
+        "https://www.si.edu/object/nasm_A19600297000"
+      ],
+      [
+        "National Museum of the U.S. Air Force – B-26 Marauder",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196272/martin-b-26-marauder/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-a26-invader",
+    "name": "Douglas A-26/B-26 Invader",
+    "category": "Pesawat serang",
+    "country": "Amerika Serikat",
+    "manufacturer": "Douglas Aircraft Company",
+    "introduced": "Masuk operasi 1944",
+    "role": "Pesawat serang/pengebom ringan bermesin ganda untuk pengeboman, interdiksi, dan serangan malam.",
+    "history": "A-26 dirancang sebagai penerus pesawat serang Douglas sebelumnya dengan kecepatan, daya angkut, dan persenjataan lebih kuat. Masuk operasi menjelang akhir Perang Dunia II, pesawat ini kemudian bertahan lama setelah perang. Perubahan penamaan menjadi B-26 pada 1948 menimbulkan kebingungan dengan Martin B-26 Marauder yang berbeda sama sekali. Invader kembali digunakan dalam Perang Korea dan konflik Asia Tenggara, terutama untuk interdiksi dan serangan malam. Riwayat panjangnya menunjukkan kemampuan desain yang dapat dimodernisasi, tetapi peran dan perangkatnya berubah sesuai zaman.",
+    "specs": "Kru umumnya 3; dua mesin radial Pratt & Whitney R-2800; dapat membawa bom internal/eksternal dan roket; rincian persenjataan tergantung varian.",
+    "operators": "Amerika Serikat dan sejumlah pengguna sekutu/pasca-perang.",
+    "wiki": "Douglas_A-26_Invader",
+    "development": "Pengembangan dimulai 1941; penerbangan perdana 1942. Rancangan menggabungkan kecepatan tinggi, hidung yang dapat dikonfigurasi, dan persenjataan serang. Setelah perang, perubahan penamaan serta modifikasi membuatnya beroperasi dalam berbagai misi.",
+    "variants": "A-26B hidung padat; A-26C hidung transparan; B-26 setelah redesignasi 1948; B-26K Counter Invader untuk operasi khusus/serang.",
+    "operationalHistory": "Di Eropa, A-26 mulai bertempur pada 1944. Dalam Perang Korea, B-26 banyak menjalankan misi malam ketika ancaman pesawat jet lawan membuat operasi siang lebih berbahaya. Di Asia Tenggara, B-26K dimodifikasi untuk misi serang khusus. Efektivitasnya bergantung pada dukungan intelijen, cuaca, dan kemampuan beroperasi pada malam hari; keterbatasan sensor dan ancaman pertahanan udara kemudian mengurangi kelayakan misi tertentu.",
+    "strengths": "Kecepatan tinggi untuk kelasnya; konfigurasi senjata fleksibel; masa pakai panjang dan dapat dimodifikasi untuk beragam misi.",
+    "limitations": "Bukan pesawat siluman; survivabilitas menurun terhadap sistem pertahanan udara modern; redesignasi B-26 kerap tertukar dengan Marauder.",
+    "sources": [
+      [
+        "Boeing – A-26/B-26 Invader Light Bomber",
+        "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf"
+      ],
+      [
+        "National Museum of the U.S. Air Force – A-26/B-26 Invader",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196272/martin-b-26-marauder/"
+      ]
+    ],
+    "notes": "Penamaan B-26 pasca-1948 merujuk pada A-26 Invader, bukan Martin B-26 Marauder."
+  },
+  {
+    "id": "eq-a20-havoc",
+    "name": "Douglas A-20 Havoc / Boston",
+    "category": "Pengebom ringan",
+    "country": "Amerika Serikat",
+    "manufacturer": "Douglas Aircraft Company",
+    "introduced": "Masuk layanan 1939–1940 (bergantung pengguna)",
+    "role": "Pengebom ringan/serang bermesin ganda untuk pengeboman rendah, interdiksi, dan serangan malam.",
+    "history": "A-20 dikembangkan pada akhir 1930-an untuk memenuhi kebutuhan pesawat serang cepat. Desainnya diekspor dan digunakan dengan nama Boston oleh RAF serta beberapa negara Sekutu. Kombinasi kecepatan, kemampuan membawa bom, dan adaptasi menjadi pesawat serang malam menjadikannya berguna di beberapa front. Pesawat ini tidak dirancang untuk menggantikan pengebom berat, melainkan menyerang sasaran operasional dan taktis pada jarak yang lebih dekat.",
+    "specs": "Kru 2–3; dua mesin radial; muatan bom dan persenjataan bervariasi luas menurut varian dan pengguna.",
+    "operators": "Amerika Serikat, Britania Raya, Uni Soviet, Australia dan pengguna Sekutu lainnya.",
+    "wiki": "Douglas_A-20_Havoc",
+    "development": "Proyek Douglas DB-7 dikembangkan untuk pasar ekspor dan kemudian diadopsi oleh militer AS sebagai A-20. Adaptasi termasuk pengebom, pesawat serang hidung padat, dan pesawat tempur malam.",
+    "variants": "A-20A/B/C/G/H/J/K; DB-7; Boston; Havoc untuk beberapa konfigurasi malam.",
+    "operationalHistory": "Digunakan di Eropa, Mediterania, Pasifik, dan Front Timur. Uni Soviet menerima banyak pesawat melalui program bantuan Sekutu. Serangan rendah dan interdiksi efektif terhadap sasaran yang teridentifikasi, tetapi rentan ketika menghadapi pertahanan udara terkonsentrasi atau harus beroperasi tanpa perlindungan tempur.",
+    "strengths": "Cepat dan serbaguna; banyak varian; dapat disesuaikan untuk serangan siang maupun malam.",
+    "limitations": "Muatan dan jangkauan lebih terbatas daripada pengebom menengah/berat; kerentanan meningkat pada serangan rendah terhadap pertahanan yang siap.",
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force – A-20 Havoc",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196271/douglas-a-20-havoc/"
+      ],
+      [
+        "Australian Department of Veterans’ Affairs – Bomber Command aircraft",
+        "https://anzacportal.dva.gov.au/resources/bomber-command"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-wellington",
+    "name": "Vickers Wellington",
+    "category": "Pengebom menengah",
+    "country": "Britania Raya",
+    "manufacturer": "Vickers-Armstrongs",
+    "introduced": "Masuk layanan RAF 1938",
+    "role": "Pengebom menengah bermesin ganda yang menjadi salah satu tulang punggung awal RAF Bomber Command.",
+    "history": "Wellington dirancang dengan struktur geodetik khas yang memberi kekuatan dan toleransi kerusakan, walau konstruksinya berbeda dari pendekatan kulit-tegang yang kemudian dominan. Pada fase awal perang, pesawat ini menjalankan pengeboman malam dan operasi maritim. Seiring hadirnya pengebom empat mesin yang lebih besar, Wellington beralih ke pelatihan, patroli maritim, dan peran khusus. Ketahanan struktur tidak membuatnya kebal: pertahanan malam Jerman, navigasi, cuaca, dan kemampuan menemukan sasaran tetap menentukan hasil misi.",
+    "specs": "Kru umumnya 5–6; dua mesin radial; muatan bom dan persenjataan berubah menurut seri; struktur geodetik.",
+    "operators": "Britania Raya, Australia, Kanada, Selandia Baru, Afrika Selatan dan pengguna Sekutu lainnya.",
+    "wiki": "Vickers_Wellington",
+    "development": "Pengembangan mengikuti spesifikasi pengebom menengah RAF pada 1930-an. Struktur geodetik dirancang untuk memberikan kekuatan dengan bobot yang terkendali. Produksi berlangsung dalam banyak seri dengan perubahan mesin, persenjataan, dan peralatan.",
+    "variants": "Mk I, IA, IC, II, III, X; varian latihan dan patroli maritim.",
+    "operationalHistory": "Wellington ikut dalam operasi pengeboman RAF pada awal perang dan operasi maritim. Ketika pengebom berat mengambil alih serangan strategis utama, Wellington tetap berguna untuk Coastal Command, pelatihan awak, dan tugas khusus. Misi malam mengurangi risiko intersepsi siang, tetapi akurasi pengeboman tetap dibatasi navigasi dan teknologi pembidikan saat itu.",
+    "strengths": "Struktur kuat; jumlah produksi besar; fleksibel untuk pengeboman dan patroli maritim.",
+    "limitations": "Muatan dan jangkauan lebih rendah daripada pengebom berat empat mesin; performa awal perang cepat tertinggal oleh pesawat tempur modern.",
+    "sources": [
+      [
+        "Australian Department of Veterans’ Affairs – Bomber Command aircraft",
+        "https://anzacportal.dva.gov.au/resources/bomber-command"
+      ],
+      [
+        "RAF Museum – Vickers Wellington",
+        "https://www.rafmuseum.org.uk/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-blenheim",
+    "name": "Bristol Blenheim",
+    "category": "Pengebom ringan",
+    "country": "Britania Raya",
+    "manufacturer": "Bristol Aeroplane Company",
+    "introduced": "Masuk layanan 1937",
+    "role": "Pengebom ringan bermesin ganda yang juga pernah digunakan sebagai pesawat tempur malam dan pengintai.",
+    "history": "Blenheim pada awalnya merupakan pesawat cepat yang dianggap modern, tetapi kemajuan pesawat tempur dan pertahanan udara membuat keunggulan kecepatannya cepat hilang. Pada awal Perang Dunia II, unit Blenheim mengalami kerugian berat dalam serangan siang terhadap sasaran yang dipertahankan. Pesawat kemudian digunakan dalam berbagai peran, termasuk operasi malam dan pengintaian. Kisah Blenheim menjadi contoh bagaimana desain yang maju pada saat diperkenalkan dapat menjadi usang dengan cepat ketika lingkungan ancaman berubah.",
+    "specs": "Kru umumnya 3; dua mesin radial Bristol Mercury atau varian terkait; muatan bom internal terbatas; konfigurasi senjata berbeda menurut seri.",
+    "operators": "Britania Raya, Finlandia, Kanada dan beberapa pengguna lain.",
+    "wiki": "Bristol_Blenheim",
+    "development": "Berasal dari desain pesawat cepat sipil yang kemudian dikembangkan menjadi pengebom militer. Produksi awal menekankan kecepatan, namun peningkatan persenjataan dan perlindungan menambah bobot pada varian berikutnya.",
+    "variants": "Mk I, IV, V; varian tempur malam dan pengintaian.",
+    "operationalHistory": "Digunakan pada fase awal perang di Eropa, Mediterania, dan wilayah lain. Kerugian tinggi dalam serangan siang menunjukkan keterbatasan kecepatan dan persenjataan defensif menghadapi pesawat tempur modern. Penggunaan malam dan misi sekunder memperpanjang kegunaannya, tetapi tidak menghapus ketertinggalan performa.",
+    "strengths": "Cepat pada masa pengenalannya; dapat menjalankan beberapa jenis misi; mudah dialihkan untuk pengintaian dan peran malam.",
+    "limitations": "Cepat usang; muatan bom terbatas; perlindungan dan persenjataan defensif tidak memadai untuk operasi siang di wilayah dengan superioritas udara lawan.",
+    "sources": [
+      [
+        "Australian Department of Veterans’ Affairs – Bomber Command aircraft",
+        "https://anzacportal.dva.gov.au/resources/bomber-command"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-do17",
+    "name": "Dornier Do 17",
+    "category": "Pengebom menengah",
+    "country": "Jerman",
+    "manufacturer": "Dornier Flugzeugwerke",
+    "introduced": "Masuk layanan 1937",
+    "role": "Pengebom menengah bermesin ganda yang dikenal sebagai pengebom cepat pada awal perang.",
+    "history": "Do 17 berasal dari konsep pesawat cepat berpenampang ramping yang kemudian dikembangkan menjadi pengebom militer. Pada awal Perang Dunia II, kecepatannya memberi peluang untuk menghindari sebagian intersepsi, tetapi ruang internal yang terbatas membatasi muatan bom dan awak. Seiring pesawat tempur Sekutu meningkat, Do 17 makin rentan dan digantikan oleh tipe yang lebih mampu. Perannya dalam kampanye awal Jerman penting, tetapi hasil serangan sangat bergantung pada dominasi udara dan koordinasi dengan pasukan darat.",
+    "specs": "Kru umumnya 4; dua mesin radial atau inline sesuai seri; muatan bom relatif terbatas dibanding pengebom menengah berikutnya.",
+    "operators": "Jerman; beberapa pesawat ditangkap atau digunakan terbatas oleh negara lain.",
+    "wiki": "Dornier_Do_17",
+    "development": "Awalnya dirancang sebagai pesawat cepat untuk kebutuhan sipil/pos; pengembangan militer mengadaptasi badan ramping menjadi pengebom. Desain ini mengutamakan kecepatan dengan kompromi ruang bom dan posisi awak.",
+    "variants": "Do 17E/F; Do 17M/P; Do 17Z; varian pengintai.",
+    "operationalHistory": "Terlibat dalam kampanye Polandia, Norwegia, Prancis, dan Battle of Britain. Dalam pertempuran udara yang semakin berat, muatan bom kecil dan pertahanan diri terbatas menjadi masalah. Serangan yang gagal atau mahal sering terkait dengan hilangnya keunggulan udara dan meningkatnya intersepsi lawan.",
+    "strengths": "Kecepatan baik untuk generasi awal; profil ramping; efektif saat menghadapi pertahanan udara yang lemah.",
+    "limitations": "Muatan bom terbatas; ruang awak sempit; persenjataan defensif dan performa kemudian tertinggal.",
+    "sources": [
+      [
+        "Imperial War Museums – Dornier Do 17 / Battle of Britain collections",
+        "https://www.iwm.org.uk/"
+      ],
+      [
+        "RAF Museum – Aircraft collections",
+        "https://www.rafmuseum.org.uk/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-do217",
+    "name": "Dornier Do 217",
+    "category": "Pengebom menengah",
+    "country": "Jerman",
+    "manufacturer": "Dornier",
+    "introduced": "Masuk layanan 1941",
+    "role": "Pengebom menengah berat dan pesawat serang maritim dengan sejumlah varian khusus.",
+    "history": "Do 217 dikembangkan dari pengalaman Do 17 dengan ukuran, kapasitas, dan kemampuan yang ditingkatkan. Pesawat ini digunakan untuk pengeboman, pengintaian, serangan maritim, serta sebagai pembawa senjata berpemandu pada tahap akhir perang. Pemakaian bom luncur berpemandu seperti Fritz X dan Hs 293 memperlihatkan pergeseran menuju serangan presisi jarak relatif jauh terhadap kapal. Keberhasilan senjata berpemandu tetap dibatasi kebutuhan pengendalian, kondisi cuaca, gangguan, dan ancaman pesawat tempur.",
+    "specs": "Kru dan spesifikasi berbeda antarvarian; dua mesin radial BMW; dapat membawa bom konvensional atau senjata berpemandu pada varian tertentu.",
+    "operators": "Jerman.",
+    "wiki": "Dornier_Do_217",
+    "development": "Pengembangan dimulai sebagai penyempurnaan keluarga Do 17/215. Rangka diperbesar dan diperkuat, dengan varian yang mengakomodasi mesin, radar, perlengkapan malam, dan sistem kendali senjata berbeda.",
+    "variants": "Do 217E; K; M; N; varian pembawa Fritz X/Hs 293 dan pesawat tempur malam.",
+    "operationalHistory": "Digunakan di Front Timur, Mediterania, dan Eropa barat. Serangan terhadap kapal Sekutu pada 1943 menunjukkan potensi senjata berpemandu, tetapi keberhasilan tidak konsisten dan kemampuan Jerman menurun akibat tekanan udara Sekutu serta gangguan sistem kendali.",
+    "strengths": "Fleksibel untuk pengeboman dan serangan maritim; menjadi platform awal senjata berpemandu anti-kapal.",
+    "limitations": "Kompleksitas varian tinggi; kerentanan terhadap superioritas udara Sekutu; efektivitas senjata berpemandu bergantung pada kendali dan kondisi pertempuran.",
+    "sources": [
+      [
+        "Deutsches Museum – Dornier aircraft collection",
+        "https://www.deutsches-museum.de/"
+      ],
+      [
+        "Imperial War Museums – German aircraft collections",
+        "https://www.iwm.org.uk/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-he177",
+    "name": "Heinkel He 177 Greif",
+    "category": "Pengebom berat",
+    "country": "Jerman",
+    "manufacturer": "Heinkel Flugzeugwerke",
+    "introduced": "Masuk layanan operasional 1942",
+    "role": "Pengebom berat jarak jauh Jerman yang dirancang untuk pengeboman strategis dan serangan maritim.",
+    "history": "He 177 dirancang memenuhi tuntutan pengebom berat berkecepatan tinggi yang juga harus mampu melakukan pengeboman tukik dangkal. Persyaratan desain yang saling bertentangan membuat sistem propulsi kompleks: dua mesin dipasangkan untuk menggerakkan masing-masing baling-baling, menciptakan masalah panas dan kebakaran pada fase awal. Perbaikan meningkatkan kelayakan, tetapi keterlambatan, keandalan, dan produksi membatasi dampak operasionalnya. He 177 menunjukkan bagaimana persyaratan yang terlalu ambisius dan perubahan desain dapat menghambat program pesawat.",
+    "specs": "Kru umumnya 6; empat mesin dalam dua instalasi pasangan; muatan bom besar untuk standar Jerman; detail bergantung seri.",
+    "operators": "Jerman.",
+    "wiki": "Heinkel_He_177",
+    "development": "Proyek Bomber A dimulai pada 1930-an. Persyaratan pengeboman tukik untuk pesawat sebesar ini memaksa kompromi struktural dan aerodinamis. Sistem mesin berpasangan menjadi salah satu sumber masalah teknis utama.",
+    "variants": "A-0; A-1; A-3; A-5; varian pengintai/anti-kapal yang direncanakan atau diuji.",
+    "operationalHistory": "Dikerahkan terbatas di Front Timur dan Atlantik. Masalah mesin dan ketersediaan suku cadang mengurangi kesiapan skuadron. Misi yang berhasil tidak mengubah fakta bahwa jumlah pesawat siap tempur dan konsistensi operasional jauh di bawah potensi desain di atas kertas.",
+    "strengths": "Muatan bom dan jangkauan potensial besar; salah satu upaya Jerman membangun pengebom berat jarak jauh.",
+    "limitations": "Masalah mesin dan kebakaran; program terlambat; persyaratan desain kontradiktif; kesiapan operasional rendah.",
+    "sources": [
+      [
+        "RAF Museum – Heinkel He 111 and German bomber context",
+        "https://www.rafmuseum.org.uk/"
+      ],
+      [
+        "Luftwaffe Resource Center – He 177 overview",
+        "https://www.ww2aircraft.net/"
+      ]
+    ],
+    "notes": "Sumber museum untuk tipe spesifik terbatas; rincian teknis perlu dibaca sebagai gambaran umum lintas seri."
+  },
+  {
+    "id": "eq-ki67",
+    "name": "Mitsubishi Ki-67 Hiryu",
+    "category": "Pengebom menengah",
+    "country": "Jepang",
+    "manufacturer": "Mitsubishi Heavy Industries",
+    "introduced": "Masuk layanan 1944",
+    "role": "Pengebom menengah cepat Jepang yang juga digunakan untuk serangan torpedo dan misi khusus.",
+    "history": "Ki-67 dikembangkan untuk memenuhi kebutuhan Angkatan Darat Kekaisaran Jepang akan pengebom menengah yang cepat, lincah, dan mampu membawa muatan lebih besar dibanding pendahulunya. Pesawat ini memiliki karakteristik terbang yang relatif baik untuk kelasnya dan digunakan pada fase akhir perang. Namun, kemunculannya terjadi ketika Jepang menghadapi kekurangan bahan bakar, pilot berpengalaman, dan perlindungan udara. Akibatnya, kemampuan desain tidak sepenuhnya dapat diterjemahkan menjadi pengaruh strategis.",
+    "specs": "Kru umumnya 6–8; dua mesin radial Mitsubishi; dapat membawa bom atau torpedo pada misi tertentu; konfigurasi berbeda menurut versi.",
+    "operators": "Jepang.",
+    "wiki": "Mitsubishi_Ki-67",
+    "development": "Dikembangkan sejak akhir 1930-an sebagai pengebom menengah generasi baru. Fokus desain pada kecepatan dan kemampuan manuver menghasilkan pesawat yang dianggap baik oleh awak, tetapi produksi dan pemakaian terhambat situasi industri Jepang pada akhir perang.",
+    "variants": "Ki-67-I; Ki-67-II; varian torpedo; varian serangan khusus Ohka sebagai pesawat pembawa pada eksperimen tertentu.",
+    "operationalHistory": "Digunakan di Tiongkok, Pasifik, dan kawasan Asia Tenggara pada fase akhir perang. Serangan terhadap kapal dan pangkalan Sekutu menghadapi pertahanan udara yang semakin kuat. Kekurangan awak terlatih dan bahan bakar menjadi faktor utama yang membatasi hasil operasi.",
+    "strengths": "Cepat dan relatif lincah; dapat digunakan sebagai pengebom maupun pembawa torpedo; desain modern untuk standar Jepang saat diperkenalkan.",
+    "limitations": "Masuk layanan terlambat; jumlah produksi dan kesiapan terbatas; menghadapi dominasi udara Sekutu pada 1944–1945.",
+    "sources": [
+      [
+        "Pacific Wrecks – Mitsubishi Ki-67 Hiryu",
+        "https://www.pacificwrecks.com/"
+      ],
+      [
+        "National WWII Museum – Japanese aircraft collections",
+        "https://www.nationalww2museum.org/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-il4",
+    "name": "Ilyushin Il-4 / DB-3",
+    "category": "Pengebom menengah",
+    "country": "Uni Soviet",
+    "manufacturer": "Ilyushin",
+    "introduced": "Masuk layanan akhir 1930-an",
+    "role": "Pengebom menengah jarak jauh yang digunakan untuk pengeboman, serangan maritim, dan operasi malam.",
+    "history": "DB-3 yang kemudian berkembang menjadi Il-4 merupakan salah satu pengebom jarak jauh utama Soviet pada awal perang. Pesawat ini digunakan dalam serangan terhadap sasaran Jerman dan operasi jarak jauh, termasuk serangan simbolis ke Berlin pada 1941. Walaupun memiliki jangkauan yang berguna, desainnya semakin rentan terhadap pesawat tempur dan pertahanan udara modern. Penggunaan malam dan serangan maritim membantu memperpanjang masa gunanya.",
+    "specs": "Kru umumnya 3–4; dua mesin radial; muatan bom dan jangkauan bergantung seri serta profil penerbangan.",
+    "operators": "Uni Soviet.",
+    "wiki": "Ilyushin_Il-4",
+    "development": "DB-3 dikembangkan pada 1930-an dan mengalami modernisasi struktur serta mesin. Penamaan Il-4 digunakan untuk versi yang diperbarui; produksi berlangsung dalam kondisi industri Soviet yang tertekan oleh invasi Jerman.",
+    "variants": "DB-3; DB-3F/Il-4; varian torpedo dan pengintaian.",
+    "operationalHistory": "Beroperasi di Front Timur, kawasan Arktik, dan perairan Baltik/Hitam. Serangan jarak jauh pada 1941 memiliki nilai simbolis, tetapi dampak materialnya terbatas. Operasi berikutnya lebih berorientasi pada dukungan front, serangan malam, dan anti-kapal.",
+    "strengths": "Jangkauan relatif jauh; fleksibel untuk pengeboman dan torpedo; dapat digunakan pada malam hari.",
+    "limitations": "Kecepatan dan perlindungan terbatas; muatan lebih kecil daripada pengebom berat; rentan saat beroperasi siang hari tanpa pengawalan.",
+    "sources": [
+      [
+        "Soviet Air Forces historical collections – Il-4",
+        "https://www.airpages.ru/"
+      ],
+      [
+        "Ilyushin – company history",
+        "https://www.ilyushin.org/"
+      ]
+    ],
+    "notes": "Rincian performa berbeda antara DB-3, DB-3F, dan Il-4; tidak disatukan menjadi satu angka."
+  },
+  {
+    "id": "eq-tu2",
+    "name": "Tupolev Tu-2",
+    "category": "Pengebom menengah",
+    "country": "Uni Soviet",
+    "manufacturer": "Tupolev",
+    "introduced": "Masuk layanan 1942–1943",
+    "role": "Pengebom menengah cepat bermesin ganda untuk pengeboman taktis, interdiksi, dan serangan lapangan udara.",
+    "history": "Tu-2 dirancang sebelum perang sebagai pengebom cepat, tetapi pengembangannya terganggu oleh penahanan dan pemindahan industri Soviet. Setelah desain diperbaiki dan produksi berjalan, Tu-2 menjadi salah satu pengebom taktis Soviet paling efektif pada tahap akhir perang. Pesawat ini menggabungkan kecepatan, muatan, dan kemampuan bertahan yang baik. Penggunaannya meluas setelah perang, termasuk di Asia, dan menunjukkan bahwa program yang tertunda masih dapat menjadi sukses ketika kebutuhan operasional serta kapasitas industri kembali mendukung.",
+    "specs": "Kru umumnya 4; dua mesin radial Shvetsov ASh-82 pada versi utama; muatan bom dan persenjataan berubah menurut seri.",
+    "operators": "Uni Soviet, Tiongkok dan sejumlah negara Blok Timur.",
+    "wiki": "Tupolev_Tu-2",
+    "development": "Pengembangan ANT-58 dimulai pada 1939. Program mengalami gangguan besar akibat represi terhadap perancang dan evakuasi industri. Pesawat masuk produksi setelah desain disederhanakan dan disesuaikan dengan mesin yang tersedia.",
+    "variants": "Tu-2S; Tu-2T torpedo; Tu-2R pengintai; UTB-2 pelatih; varian pascaperang.",
+    "operationalHistory": "Digunakan pada operasi Soviet di Front Timur, termasuk serangan terhadap konsentrasi pasukan, jalur suplai, dan sasaran belakang. Hasil baik diperoleh ketika digunakan dalam formasi terkoordinasi dan dengan dukungan tempur. Keterlambatan awal membuatnya tidak berpengaruh besar pada fase pertama perang.",
+    "strengths": "Performa seimbang; cepat untuk pengebom menengah; muatan dan persenjataan defensif memadai; dapat dikembangkan menjadi varian khusus.",
+    "limitations": "Masuk layanan terlambat untuk memengaruhi fase awal perang; produksi awal dibatasi prioritas industri dan mesin.",
+    "sources": [
+      [
+        "Tupolev – aircraft history",
+        "https://www.tupolev.ru/"
+      ],
+      [
+        "Russian aviation museum collections – Tu-2",
+        "https://www.airvectors.net/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-b47",
+    "name": "Boeing B-47 Stratojet",
+    "category": "Pengebom strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Boeing",
+    "introduced": "Masuk layanan USAF 1951",
+    "role": "Pengebom jet strategis jarak menengah-jauh yang menjadi tulang punggung Strategic Air Command pada awal era nuklir.",
+    "history": "B-47 menandai peralihan besar dari pengebom bermesin piston ke pesawat jet bersayap menyapu. Tata letak enam mesin dalam pod di bawah sayap dan sayap menyapu dipengaruhi riset aerodinamika Jerman pascaperang serta pengalaman Boeing. Pesawat ini dirancang membawa senjata nuklir atau konvensional dalam misi strategis, dengan operasi yang sangat bergantung pada pengisian bahan bakar udara dan jaringan pangkalan. B-47 membantu membentuk doktrin pengeboman strategis era Perang Dingin sebelum digantikan oleh B-52 dan rudal balistik.",
+    "specs": "Kru umumnya 3; enam mesin turbojet; sayap menyapu; dapat membawa senjata nuklir atau konvensional; kemampuan spesifik berubah menurut blok.",
+    "operators": "Amerika Serikat.",
+    "wiki": "Boeing_B-47_Stratojet",
+    "development": "Pengembangan dimulai setelah Perang Dunia II; prototipe XB-47 terbang 1947. Desain memanfaatkan sayap menyapu dan mesin jet yang dipasang dalam pod untuk mengurangi hambatan serta mempermudah perawatan.",
+    "variants": "B-47A/B/E; RB-47 pengintai; EB-47 peperangan elektronik; varian uji dan pelatihan.",
+    "operationalHistory": "B-47 menjalankan kesiagaan nuklir dan misi pengintaian strategis, termasuk penerbangan dekat wilayah Soviet. Peran pengintaian memberikan informasi penting tetapi membawa risiko diplomatik dan operasional. Kelelahan struktur, kecelakaan, dan perubahan teknologi rudal mempercepat pengurangan armada.",
+    "strengths": "Kecepatan tinggi dibanding pengebom piston; desain jet modern; kapasitas pengintaian strategis penting.",
+    "limitations": "Jarak dan muatan lebih rendah daripada B-52; mesin generasi awal boros dan menuntut perawatan; tidak memiliki survivabilitas stealth.",
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force – B-47 Stratojet",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196271/boeing-b-47e-stratojet/"
+      ],
+      [
+        "Boeing historical archives",
+        "https://www.boeing.com/history/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-b58",
+    "name": "Convair B-58 Hustler",
+    "category": "Pengebom strategis",
+    "country": "Amerika Serikat",
+    "manufacturer": "Convair",
+    "introduced": "Masuk layanan 1960",
+    "role": "Pengebom strategis supersonik yang dirancang untuk penetrasi cepat pada ketinggian tinggi.",
+    "history": "B-58 merupakan pengebom operasional pertama USAF yang mampu terbang supersonik dalam misi strategis. Rancangan delta-wing dan kapsul senjata/bahan bakar eksternal mencerminkan doktrin awal Perang Dingin yang mengandalkan kecepatan dan ketinggian untuk menembus pertahanan. Namun, kemajuan radar dan rudal permukaan-ke-udara mengurangi keunggulan penetrasi tinggi. Biaya operasi dan kompleksitas perawatan turut mendorong pensiun lebih awal dibanding B-52.",
+    "specs": "Kru 3; empat mesin turbojet General Electric J79; kecepatan supersonik; membawa pod misi eksternal dan senjata nuklir/konvensional sesuai konfigurasi.",
+    "operators": "Amerika Serikat.",
+    "wiki": "Convair_B-58_Hustler",
+    "development": "Program dimulai 1949; prototipe terbang 1956; masuk layanan 1960. Desain memakai struktur delta dan sistem misi yang terintegrasi dengan pod besar di bawah badan pesawat.",
+    "variants": "B-58A; TB-58A pelatih; varian pengembangan dan proposal yang tidak diproduksi.",
+    "operationalHistory": "Dioperasikan oleh Strategic Air Command untuk kesiagaan nuklir dan latihan penetrasi. Pesawat mencetak sejumlah rekor kecepatan, tetapi tidak pernah menjalankan serangan tempur. Perubahan ancaman SAM dan pergeseran ke penetrasi rendah membuat konsep operasional awalnya kurang relevan.",
+    "strengths": "Sangat cepat; teknologi aerodinamika dan avionik maju untuk masanya; memberi kemampuan respons strategis cepat.",
+    "limitations": "Biaya operasi tinggi; jangkauan dan fleksibilitas muatan terbatas dibanding pengebom berat; rentan terhadap perubahan sistem pertahanan udara.",
+    "sources": [
+      [
+        "National Museum of the U.S. Air Force – B-58 Hustler",
+        "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196271/convair-b-58-hustler/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-victor",
+    "name": "Handley Page Victor",
+    "category": "Pengebom strategis",
+    "country": "Britania Raya",
+    "manufacturer": "Handley Page",
+    "introduced": "Masuk layanan RAF 1958",
+    "role": "Pengebom strategis V-force Inggris yang kemudian banyak digunakan sebagai tanker udara.",
+    "history": "Victor merupakan bagian dari trio V-bombers Inggris yang dirancang untuk membawa senjata nuklir selama Perang Dingin. Bentuk sayap bulan sabit dan ekor T mencerminkan upaya mencapai performa tinggi pada kecepatan dan ketinggian besar. Seiring perubahan doktrin pertahanan udara, peran pengebom strategisnya berkurang. Sejumlah pesawat diubah menjadi tanker, dan peran ini membuat Victor tetap penting hingga Perang Teluk 1991.",
+    "specs": "Kru umumnya 5; empat mesin turbojet; konfigurasi pengebom strategis atau tanker sesuai modifikasi.",
+    "operators": "Britania Raya.",
+    "wiki": "Handley_Page_Victor",
+    "development": "Dikembangkan berdasarkan persyaratan pengebom V-force pascaperang. Desain sayap bulan sabit merupakan ciri khas untuk mengelola hambatan pada rentang kecepatan tinggi.",
+    "variants": "Victor B.1; B.1A; B.2; SR.2 pengintai; K.1/K.2 tanker.",
+    "operationalHistory": "Victor membawa peran penangkal nuklir Inggris, tetapi tidak digunakan dalam serangan tempur sebagai pengebom. Setelah konversi tanker, pesawat mendukung operasi udara jarak jauh, termasuk pengisian bahan bakar dalam Perang Teluk. Konversi memperpanjang masa gunanya ketika peran strategis awal telah berubah.",
+    "strengths": "Jangkauan dan kapasitas tanker besar; desain berperforma tinggi; masa layanan panjang melalui konversi.",
+    "limitations": "Biaya dan kompleksitas tinggi; peran pengebom strategis menjadi usang akibat perubahan teknologi pertahanan; tidak memiliki kemampuan stealth.",
+    "sources": [
+      [
+        "RAF Museum – Handley Page Victor",
+        "https://www.rafmuseum.org.uk/"
+      ],
+      [
+        "Royal Air Force – historical aircraft archive",
+        "https://www.raf.mod.uk/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-valiant",
+    "name": "Vickers Valiant",
+    "category": "Pengebom strategis",
+    "country": "Britania Raya",
+    "manufacturer": "Vickers-Armstrongs",
+    "introduced": "Masuk layanan RAF 1955",
+    "role": "Pengebom strategis jet pertama dari keluarga V-bombers Inggris yang masuk dinas.",
+    "history": "Valiant adalah V-bomber pertama yang masuk layanan dan menjadi platform awal penangkal nuklir udara Inggris. Pesawat ini juga digunakan dalam pengujian senjata nuklir Inggris dan misi konvensional. Kariernya relatif singkat karena masalah kelelahan struktur sayap yang ditemukan pada armada, terutama setelah operasi ketinggian rendah. Pensiunnya pada 1965 menunjukkan kompromi antara kebutuhan kesiapan strategis, umur struktur, dan kemampuan industri memperbaiki armada.",
+    "specs": "Kru 5; empat mesin turbojet; dapat membawa senjata nuklir atau muatan konvensional; varian tanker dan pengintai tersedia.",
+    "operators": "Britania Raya.",
+    "wiki": "Vickers_Valiant",
+    "development": "Dikembangkan sebagai pengebom V-force; penerbangan perdana 1951 dan mulai berdinas 1955. Rancangan relatif konservatif dibanding Victor dan Vulcan, namun mempercepat kemampuan nuklir udara Inggris.",
+    "variants": "B.1; B(PR).1; B(K).1 tanker; varian uji.",
+    "operationalHistory": "Berperan dalam penangkal nuklir dan pengujian nuklir Inggris, serta operasi konvensional selama Krisis Suez 1956. Tidak digunakan untuk serangan nuklir dalam perang. Kegagalan struktural dan retakan akibat beban operasi mempercepat penarikan armada.",
+    "strengths": "Masuk dinas lebih awal daripada V-bomber lain; mampu menjalankan misi nuklir dan konvensional; juga digunakan sebagai tanker.",
+    "limitations": "Masalah kelelahan struktur; masa dinas pendek; kemampuan penetrasi ketinggian tinggi makin terancam oleh SAM.",
+    "sources": [
+      [
+        "RAF Museum – Valiant first flight and service history",
+        "https://www.rafmuseum.org.uk/documents/press_releases/cosford/60th_Anniversary_of_Valiants_First_Flight.pdf"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-tu16",
+    "name": "Tupolev Tu-16 Badger",
+    "category": "Pengebom strategis",
+    "country": "Uni Soviet",
+    "manufacturer": "Tupolev",
+    "introduced": "Masuk layanan 1954",
+    "role": "Pengebom jet bermesin ganda yang juga menjadi platform rudal, pengintaian, dan serangan maritim.",
+    "history": "Tu-16 merupakan salah satu pengebom jet strategis awal Uni Soviet. Desainnya berkembang menjadi keluarga luas yang mencakup pembawa rudal antikapal, pengintai, tanker, dan pesawat peperangan elektronik. Ketika pengebom penetrasi langsung semakin rentan terhadap pertahanan udara, peran pembawa rudal jarak jauh menjadi semakin penting. Desain dasar Tu-16 juga menjadi dasar bagi pesawat H-6 buatan Tiongkok.",
+    "specs": "Kru dan muatan bergantung varian; dua mesin turbojet; mampu membawa bom atau rudal sesuai versi.",
+    "operators": "Uni Soviet dan sejumlah negara sekutu; turunan H-6 digunakan Tiongkok.",
+    "wiki": "Tupolev_Tu-16",
+    "development": "Prototipe terbang 1952 dan masuk layanan 1954. Pesawat dirancang untuk menggantikan pengebom piston dan berkembang melalui modifikasi misi yang luas.",
+    "variants": "Tu-16A; Tu-16K; Tu-16KS; Tu-16R; Tu-16P; tanker dan varian khusus; keluarga H-6 merupakan pengembangan berlisensi Tiongkok.",
+    "operationalHistory": "Tu-16 menjalankan tugas strategis, pengintaian, dan patroli maritim. Varian pembawa rudal memberi kemampuan serangan standoff terhadap kapal dan sasaran darat. Banyak negara menggunakannya selama beberapa dekade, tetapi kemampuan bertahan bergantung pada jarak peluncuran senjata dan dukungan sensor.",
+    "strengths": "Platform serbaguna; dapat membawa rudal jarak jauh; desain terbukti dan menjadi dasar keluarga H-6.",
+    "limitations": "Desain dasar berasal dari era 1950-an; survivabilitas penetrasi langsung rendah terhadap pertahanan modern; kemampuan berbeda jauh antarvarian.",
+    "sources": [
+      [
+        "Tupolev – aircraft history",
+        "https://www.tupolev.ru/"
+      ],
+      [
+        "China Aerospace Studies Institute – PLA Air Force Bomber Force Organization",
+        "https://www.airuniversity.af.edu/CASI/Display/Article/3016239/pla-air-force-bomber-force-organization/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-h6k",
+    "name": "Xi’an H-6K",
+    "category": "Pengebom strategis",
+    "country": "Tiongkok",
+    "manufacturer": "Xi’an Aircraft Industrial Corporation",
+    "introduced": "Mulai beroperasi sekitar dekade 2010-an",
+    "role": "Pengebom pembawa rudal jarak jauh hasil modernisasi keluarga H-6/Tu-16.",
+    "history": "H-6K merupakan modernisasi besar dari keluarga H-6 yang berasal dari Tu-16 Soviet. Perubahan utamanya mencakup mesin turbofan yang lebih efisien, avionik dan sensor modern, serta kemampuan membawa rudal jelajah pada cantelan eksternal. Doktrin penggunaannya menekankan serangan standoff, bukan menembus langsung wilayah yang dilindungi pertahanan udara rapat. Kemampuan nyata tetap dipengaruhi kualitas rudal, penargetan, jaringan komando, kesiapan awak, dan dukungan pengintaian.",
+    "specs": "Kru sekitar 4–5 menurut konfigurasi; dua mesin turbofan; enam titik gantung untuk senjata pada konfigurasi yang umum dilaporkan; muatan aktual bergantung varian.",
+    "operators": "Tiongkok (PLAAF).",
+    "wiki": "Xian_H-6K",
+    "development": "Modernisasi H-6 mencakup penggantian mesin, struktur hidung, avionik, kokpit, dan sistem senjata. H-6K dirancang untuk memperpanjang jangkauan serta membawa senjata standoff modern.",
+    "variants": "H-6K; keluarga terkait H-6N (konfigurasi misi berbeda), H-6J maritim, H-6G; jangan menganggap semua subvarian memiliki kemampuan sama.",
+    "operationalHistory": "Digunakan dalam patroli dan latihan jarak jauh serta demonstrasi kemampuan serangan standoff. Laporan pertahanan menyebut kemampuan membawa rudal jelajah serang darat dan memperluas jangkauan operasi. Efektivitas tempur bergantung pada rantai sensor-ke-penembak dan kemampuan senjata menembus pertahanan lawan.",
+    "strengths": "Jangkauan lebih baik dibanding versi H-6 awal; membawa rudal standoff; dapat beroperasi dalam jaringan pengintaian dan komando modern.",
+    "limitations": "Bukan desain stealth; badan pesawat berakar pada desain 1950-an; efektivitas bergantung pada kualitas rudal dan dukungan jaringan.",
+    "sources": [
+      [
+        "China Aerospace Studies Institute – PLA Air Force Bomber Force Organization",
+        "https://www.airuniversity.af.edu/CASI/Display/Article/3016239/pla-air-force-bomber-force-organization/"
+      ],
+      [
+        "U.S. Department of Defense – China Military Power Report",
+        "https://media.defense.gov/2022/Nov/29/2003122279/-1/-1/1/2022-military-and-security-developments-involving-the-peoples-republic-of-china.pdf"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-h6n",
+    "name": "Xi’an H-6N",
+    "category": "Pengebom strategis",
+    "country": "Tiongkok",
+    "manufacturer": "Xi’an Aircraft Industrial Corporation",
+    "introduced": "Diperkenalkan publik 2019; dilaporkan beroperasi 2020",
+    "role": "Varian H-6 untuk misi serangan jarak jauh dengan kemampuan membawa sistem senjata udara-ke-darat berukuran besar.",
+    "history": "H-6N adalah turunan H-6 yang dimodifikasi untuk membawa muatan besar di bawah badan pesawat dan dilaporkan memiliki kemampuan pengisian bahan bakar di udara. Perubahan ini memperluas opsi serangan jarak jauh dan menjadi bagian dari pengembangan komponen udara kekuatan nuklir Tiongkok. Detail sistem senjata dan kesiapan operasional tertentu masih dinilai dari sumber terbuka, sehingga klaim mengenai muatan khusus harus dibedakan antara pengamatan, penilaian intelijen, dan konfirmasi resmi.",
+    "specs": "Kru dan spesifikasi rinci belum sepenuhnya dipublikasikan; dua mesin turbofan; modifikasi badan untuk muatan eksternal besar; kemampuan pengisian bahan bakar udara dilaporkan.",
+    "operators": "Tiongkok (PLAAF).",
+    "wiki": "Xian_H-6",
+    "development": "Diperlihatkan dalam parade 2019. H-6N memiliki perubahan struktur badan dan sistem pengisian bahan bakar udara yang membedakannya dari H-6K.",
+    "variants": "H-6N; varian H-6K dan H-6 lainnya bukan konfigurasi identik.",
+    "operationalHistory": "Laporan Departemen Pertahanan AS menyebut H-6N mulai dioperasikan pada 2020 dan dikaitkan dengan misi komponen udara triad nuklir. Penilaian terhadap jenis muatan tertentu tetap mengandung ketidakpastian karena informasi resmi terbatas.",
+    "strengths": "Meningkatkan jangkauan melalui pengisian bahan bakar; dapat membawa muatan besar eksternal; memperluas opsi serangan standoff.",
+    "limitations": "Bukan desain stealth; rincian senjata dan kesiapan tidak transparan; bergantung pada dukungan pengintaian, komando, dan perlindungan.",
+    "sources": [
+      [
+        "U.S. Department of Defense – China Military Power Report",
+        "https://media.defense.gov/2022/Nov/29/2003122279/-1/-1/1/2022-military-and-security-developments-involving-the-peoples-republic-of-china.pdf"
+      ],
+      [
+        "China Aerospace Studies Institute – PLA Air Force Bomber Force Organization",
+        "https://www.airuniversity.af.edu/CASI/Display/Article/3016239/pla-air-force-bomber-force-organization/"
+      ]
+    ],
+    "notes": "Informasi H-6N sebagian berasal dari penilaian sumber terbuka; jangan menyajikan rincian muatan yang belum terkonfirmasi sebagai fakta pasti."
+  },
+  {
+    "id": "eq-su34",
+    "name": "Sukhoi Su-34 Fullback",
+    "category": "Pesawat serang",
+    "country": "Rusia",
+    "manufacturer": "Sukhoi / United Aircraft Corporation",
+    "introduced": "Masuk layanan 2014",
+    "role": "Pesawat tempur-pengebom dua kursi untuk serangan darat dan maritim, interdiksi, serta pengintaian.",
+    "history": "Su-34 dikembangkan dari keluarga Su-27 dengan kokpit berdampingan, struktur yang disesuaikan untuk misi serang, dan sistem avionik untuk operasi segala cuaca. Pesawat ini dirancang menyerang sasaran darat maupun laut menggunakan senjata berpemandu dan tidak berpemandu, serta menjalankan misi pengintaian. Masuk dinas pada 2014, Su-34 menjadi unsur utama kemampuan serang taktis Rusia. Pengalaman konflik modern memperlihatkan bahwa kemampuan platform tidak menghilangkan risiko dari pertahanan udara, peperangan elektronik, dan kebutuhan koordinasi intelijen.",
+    "specs": "Kru 2; dua mesin turbofan AL-31/keluarga terkait menurut versi; kokpit berdampingan; membawa senjata udara-ke-permukaan dan udara-ke-udara; rincian muatan bergantung konfigurasi.",
+    "operators": "Rusia; pengguna ekspor potensial/terbatas bergantung kontrak dan varian.",
+    "wiki": "Sukhoi_Su-34",
+    "development": "Pengembangan berawal dari Su-27IB; prototipe pertama terbang 1990. Program mengalami perubahan dan keterlambatan pasca-Soviet, dengan uji negara diselesaikan pada awal 2010-an sebelum penerimaan dinas 2014.",
+    "variants": "Su-34; Su-34M modernisasi; varian pengintaian dan peperangan elektronik yang dikembangkan dari keluarga dasar.",
+    "operationalHistory": "Digunakan dalam operasi Rusia di Suriah dan Ukraina. Misi mencakup serangan terhadap sasaran darat menggunakan bom dan rudal berpemandu maupun tidak berpemandu. Hasil operasi sangat bergantung pada kualitas intelijen, perlindungan udara, kemampuan peperangan elektronik, dan akurasi senjata; kehilangan pesawat menunjukkan bahwa pesawat non-stealth tetap menghadapi risiko tinggi di ruang udara yang diperebutkan.",
+    "strengths": "Kokpit dua awak berdampingan; jangkauan dan daya angkut besar untuk pesawat taktis; sistem navigasi/serang segala cuaca; dapat membawa beragam senjata.",
+    "limitations": "Bukan pengebom strategis; bukan stealth; efektivitas serangan bergantung pada integrasi sensor, senjata, dan perlindungan; biaya serta perawatan tinggi.",
+    "sources": [
+      [
+        "United Aircraft Corporation – Su-34",
+        "https://uacrussia.ru/en/aircraft/lineup/military/su-34/"
+      ],
+      [
+        "U.S. Army ODIN – Su-34 aircraft overview",
+        "https://odin.t2com.army.mil/WEG/Asset/Su-34_%28Fullback%29_Russian_FIghter-Bomber_Aircraft"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-tornado-ids",
+    "name": "Panavia Tornado IDS",
+    "category": "Pesawat serang",
+    "country": "Britania Raya / Jerman / Italia",
+    "manufacturer": "Panavia Aircraft GmbH",
+    "introduced": "Masuk layanan 1979–1980",
+    "role": "Pesawat serang sayap ayun variabel untuk penetrasi rendah, interdiksi, dan serangan segala cuaca.",
+    "history": "Tornado dikembangkan melalui kerja sama tiga negara Eropa untuk menghasilkan pesawat serang yang mampu terbang rendah dengan kecepatan tinggi dalam segala cuaca. Sayap ayun variabel membantu menyesuaikan karakteristik terbang untuk lepas landas, jelajah, dan penetrasi. Tornado IDS menjadi tulang punggung serang beberapa angkatan udara NATO selama Perang Dingin dan sesudahnya. Pengalaman tempur menunjukkan kegunaan sistem navigasi/pembidikan malam, tetapi juga risiko besar ketika pesawat harus terbang rendah di wilayah dengan pertahanan udara rapat.",
+    "specs": "Kru 2; dua mesin turbofan; sayap ayun variabel; sistem navigasi dan pembidikan untuk serangan segala cuaca; senjata bervariasi menurut negara dan blok.",
+    "operators": "Britania Raya, Jerman, Italia, Arab Saudi (varian IDS/keluarga).",
+    "wiki": "Panavia_Tornado",
+    "development": "Program kerja sama dimulai pada 1960-an; prototipe terbang 1974. Produksi bersama membagi tanggung jawab industri dan menghasilkan varian serang, pertahanan udara, dan pengintaian.",
+    "variants": "Tornado IDS; GR.1/GR.4 RAF; ECR peperangan elektronik/pengintaian; ADV pencegat adalah varian berbeda.",
+    "operationalHistory": "Tornado IDS digunakan dalam Perang Teluk 1991, Kosovo, Afghanistan, dan operasi lain. Serangan rendah dapat mengejutkan sasaran, tetapi meningkatkan risiko dari artileri antipesawat dan rudal permukaan-ke-udara. Perubahan doktrin dan senjata presisi memungkinkan sebagian misi dilakukan dari profil lebih aman.",
+    "strengths": "Kemampuan segala cuaca; sayap ayun variabel; platform serang dua awak; kompatibel dengan berbagai senjata NATO.",
+    "limitations": "Perawatan kompleks; bukan stealth; misi penetrasi rendah berisiko tinggi; armada kini banyak dipensiunkan.",
+    "sources": [
+      [
+        "RAF Museum – Panavia Tornado",
+        "https://www.rafmuseum.org.uk/"
+      ],
+      [
+        "Panavia – Tornado aircraft",
+        "https://www.panavia.de/"
+      ]
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-canberra",
+    "name": "English Electric Canberra",
+    "category": "Pengebom ringan / pengintai",
+    "country": "Britania Raya",
+    "manufacturer": "English Electric",
+    "introduced": "Masuk layanan RAF 1951",
+    "role": "Pengebom jet ringan yang juga digunakan luas untuk pengintaian foto dan misi khusus.",
+    "history": "Canberra dirancang sebagai pengebom jet ringan dengan fokus pada ketinggian dan kecepatan, tanpa persenjataan defensif berat. Desainnya terbukti adaptif dan diekspor ke banyak negara. Pesawat ini bertugas dalam berbagai konflik, termasuk Krisis Suez dan perang regional setelahnya, serta menjadi platform pengintaian penting. Keberhasilan desain berasal dari kesederhanaan relatif, jangkauan, dan kemampuan terbang tinggi, tetapi ketahanan terhadap pencegat dan rudal modern menurun seiring waktu.",
+    "specs": "Kru umumnya 2; dua mesin turbojet; muatan bom internal; varian pengintaian memiliki kamera dan perlengkapan khusus.",
+    "operators": "Britania Raya, Australia, India, Afrika Selatan, Argentina, Amerika Serikat (sebagai B-57), dan pengguna lain.",
+    "wiki": "English_Electric_Canberra",
+    "development": "Dikembangkan pada akhir 1940-an sebagai pengebom jet generasi awal. Prototipe terbang 1949 dan masuk layanan 1951. Adaptasi pengintaian dan ekspor memperpanjang masa pakai.",
+    "variants": "B.2; B.6; PR.3/PR.7/PR.9; T.4; B-57 untuk Amerika Serikat; varian serang dan pengintai nasional.",
+    "operationalHistory": "Canberra menjalankan pengeboman, pengintaian foto, dan misi khusus di berbagai teater. Versi pengintai India digunakan dalam konflik regional; Canberra juga digunakan Inggris dalam operasi Suez. Ketinggian operasi memberi keunggulan pada periode awal, tetapi perkembangan pencegat dan rudal mengurangi survivabilitas.",
+    "strengths": "Jangkauan dan ketinggian operasi baik untuk generasinya; struktur relatif sederhana; banyak varian dan pengguna; sangat sukses sebagai pesawat pengintai.",
+    "limitations": "Kecepatan subsonik; tidak stealth; perlindungan dan persenjataan defensif terbatas; makin rentan ketika pertahanan udara modern berkembang.",
+    "sources": [
+      [
+        "RAF Museum – English Electric Canberra",
+        "https://www.rafmuseum.org.uk/"
+      ],
+      [
+        "Australian War Memorial – Canberra aircraft",
+        "https://www.awm.gov.au/"
+      ]
+    ],
+    "notes": ""
   }
 ];
     const WORLD_HISTORY_ARCHIVE = [
@@ -13384,7 +14807,7 @@
       const q=(document.getElementById('equipment-search')?.value||'').toLowerCase();
       const c=document.getElementById('equipment-category')?.value||'all';
       const n=document.getElementById('equipment-country')?.value||'all';
-      const rows=EQUIPMENT_DATABASE.filter(x=>(c==='all'||x.category===c)&&(n==='all'||x.country===n)&&[x.name,x.category,x.country,x.manufacturer,x.role,x.introduced,x.history,(x.variants||[]).join(' '),(x.development||'')].join(' ').toLowerCase().includes(q));
+      const rows=EQUIPMENT_DATABASE.filter(x=>(c==='all'||x.category===c)&&(n==='all'||x.country===n)&&[x.name,x.category,x.country,x.manufacturer,x.role,x.introduced,x.history,(x.variants||[]).join(' '),(x.development||''),x.operationalHistory,(x.specs||[]).join(' '),(x.strengths||[]).join(' '),(x.limitations||[]).join(' '),x.status,x.notes].join(' ').toLowerCase().includes(q));
       document.getElementById('equipment-count').textContent=`${rows.length} DARI ${EQUIPMENT_DATABASE.length} SISTEM`;
       document.getElementById('equipment-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.category)}</span></div><p class="text-[10px] text-zinc-400">${esc(x.country)} • ${esc(x.manufacturer)}</p><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.role)}</p><button onclick="openEquipmentDetail('${x.id}')" class="w-full text-left text-[10px] font-semibold text-[#e8bd73] pt-1">Buka sejarah & spesifikasi lengkap →</button></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
       loadAddonImages();
