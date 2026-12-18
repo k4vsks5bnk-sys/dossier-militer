@@ -196,7 +196,7 @@
     <section id="tab-chokepoints" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🗺️ Chokepoint & Titik Rawan Dunia</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Jalur sempit laut & perbatasan strategis yang menjadi kunci ekonomi, energi, dan pertahanan global.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Jalur laut dan kawasan maritim strategis yang memengaruhi ekonomi, energi, dan pertahanan global. Label risiko bersifat penilaian editorial kualitatif, bukan probabilitas atau prediksi konflik.</p>
       </div>
       <div id="chokepoints-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
@@ -268,22 +268,22 @@
     <section id="tab-countries" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🏳️ Profil Kekuatan Militer Negara</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Postur, doktrin, kekuatan utama, tantangan, dan belanja militer berdasarkan sumber yang dapat diperiksa.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Postur, doktrin, kekuatan utama, tantangan, industri, dan belanja militer dengan konteks sumber serta batasan data.</p>
         <p class="text-[10px] font-mono-tech text-[#e8bd73] mt-2">BELANJA MILITER: TAHUN DATA 2025 (SIPRI, TERBIT APRIL 2026)</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <input id="country-profile-search" oninput="renderCountryProfiles()" placeholder="Cari negara..." class="flex-1 bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#d9a04a]/70" />
-        <select id="country-region-filter" onchange="renderCountryProfiles()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200"><option value="all">Semua kawasan</option><option>Amerika Utara</option><option>Eropa</option><option>Asia Timur</option><option>Asia Selatan</option><option>Asia Tenggara</option><option>Oseania</option></select>
+        <select id="country-region-filter" onchange="renderCountryProfiles()" class="bg-[#12171d] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-zinc-200"><option value="all">Semua kawasan</option><option>Amerika Utara</option><option>Amerika Selatan</option><option>Eropa</option><option>Asia Timur</option><option>Asia Selatan</option><option>Asia Tenggara</option><option>Asia Barat</option><option>Oseania</option></select>
       </div>
       <div id="country-profiles-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      <div class="rounded-xl p-3.5 bg-[#12171d] border border-white/10 text-[10px] text-zinc-400 leading-relaxed">Penting: belanja militer bukan ukuran otomatis “siapa menang perang”. Angka SIPRI menggunakan metodologi pengeluaran militer yang berbeda dari pos “fungsi pertahanan” dalam APBN Indonesia. Jumlah personel dan inventaris aktif sengaja tidak dipatok bila sumber terbuka tidak memberikan angka yang sebanding dan mutakhir.</div>
+      <div class="rounded-xl p-3.5 bg-[#12171d] border border-white/10 text-[10px] text-zinc-400 leading-relaxed">Metodologi: seluruh angka belanja yang ditampilkan merujuk tahun data 2025 dan publikasi SIPRI April 2026, dalam dolar AS berjalan kecuali disebut lain. Perubahan tahunan SIPRI dihitung secara riil dengan harga konstan 2024. Data bersumber terbuka dan dapat direvisi; cakupan belanja SIPRI berbeda dari fungsi pertahanan dalam APBN atau metodologi NATO. Belanja adalah ukuran input sumber daya, bukan ukuran langsung kemampuan tempur, kesiapan, atau prediksi hasil perang. Peringkat hanya ditampilkan jika didukung sumber yang digunakan. Personel dan inventaris tidak dipatok tanpa data yang sebanding.</div>
     </section>
 
     <!-- ================= ADD-ON: INDUSTRI PERTAHANAN ================= -->
     <section id="tab-industry" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🏭 Industri Pertahanan Indonesia</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Ekosistem DEFEND ID dan perusahaan strategis: platform darat, laut, udara, elektronika, dan dukungan pemeliharaan.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Ekosistem DEFEND ID Indonesia dan pembanding industri pertahanan internasional: platform darat, laut, udara, elektronika, bahan energetik, dan dukungan pemeliharaan.</p>
       </div>
       <div id="industry-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       <div class="rounded-xl p-3.5 bg-[#12171d] border border-white/10 text-[10px] text-zinc-400 leading-relaxed">Status produk harus dibaca secara hati-hati: “dipamerkan”, “dikembangkan”, “dikontrak”, “dalam produksi”, “diserahkan”, dan “operasional” adalah tahap yang berbeda. Kartu ini tidak menganggap setiap produk yang diumumkan otomatis sudah diterima atau digunakan TNI.</div>
@@ -293,7 +293,7 @@
     <section id="tab-technology" class="hidden space-y-4">
       <div class="rounded-2xl p-4 bg-gradient-to-br from-[#141a21] to-[#0e1217] border border-white/10">
         <h2 class="text-base sm:text-lg font-bold text-white">🛰️ Teknologi Pertahanan Modern</h2>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Penjelasan konsep, kegunaan, batasan, risiko, dan implikasi strategis. Fokus edukasi, bukan petunjuk operasional.</p>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Penjelasan konsep, kegunaan, batasan, risiko, kematangan teknologi, dan implikasi strategis. Fokus edukasi, bukan petunjuk operasional.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <input id="technology-search" oninput="renderTechnologies()" placeholder="Cari teknologi..." class="flex-1 bg-[#12171d] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#d9a04a]/70" />
@@ -2615,17 +2615,34 @@
 
     // === DATA TAMBAHAN: CHOKEPOINT, TIMELINE, GLOSARIUM ===
     const CHOKEPOINTS_DATA = [
-      { name: "Selat Malaka", region: "Asia Tenggara", risk: "Tinggi", icon: "🚢", players: "🇮🇩 Indonesia, 🇲🇾 Malaysia, 🇸🇬 Singapura, 🇨🇳 Tiongkok, 🇺🇸 AS", why: "Jalur tersibuk penghubung Samudra Hindia & Pasifik; dilewati sekitar sepertiga perdagangan laut dunia dan mayoritas pasokan minyak Asia Timur.", impact: "Jika tertutup atau terblokir, rantai pasok energi ke Tiongkok, Jepang, dan Korea Selatan langsung terganggu parah." },
-      { name: "Laut Natuna Utara", region: "Asia Tenggara / SCS", risk: "Tinggi", icon: "🌊", players: "🇮🇩 Indonesia, 🇨🇳 Tiongkok, 🇻🇳 Vietnam, 🇺🇸 AS", why: "Beranda depan ZEE Indonesia yang kaya perikanan & gas bumi sekaligus berada tepat di pinggir jalur strategis Laut China Selatan.", impact: "Kunci kedaulatan maritim Indonesia berdasarkan UNCLOS 1982." },
+      { name: "Selat Malaka", region: "Asia Tenggara", risk: "Tinggi", icon: "🚢", players: "🇮🇩 Indonesia, 🇲🇾 Malaysia, 🇸🇬 Singapura, 🇨🇳 Tiongkok, 🇺🇸 AS", why: "Menghubungkan Samudra Hindia dengan Laut China Selatan. UNCTAD memperkirakan Selat Malaka menangani 23,7% volume perdagangan laut global pada 2023; angka ini adalah data historis tahun 2023, bukan pengukuran real-time.", impact: "Jika tertutup atau terblokir, rantai pasok energi ke Tiongkok, Jepang, dan Korea Selatan langsung terganggu parah." },
+      { name: "Laut Natuna Utara", region: "Asia Tenggara / SCS", risk: "Tinggi", icon: "🌊", players: "🇮🇩 Indonesia, 🇨🇳 Tiongkok, 🇻🇳 Vietnam, 🇺🇸 AS", why: "Beranda depan ZEE Indonesia yang kaya perikanan & gas bumi sekaligus berada tepat di pinggir jalur strategis Laut China Selatan.", impact: "Indonesia memiliki hak berdaulat dan yurisdiksi tertentu di ZEE berdasarkan UNCLOS; ZEE tidak sama dengan kedaulatan penuh atas laut teritorial. Klaim dan batas maritim harus dibaca berdasarkan hukum laut dan delimitasi yang relevan." },
       { name: "Selat Taiwan", region: "Asia Timur", risk: "Sangat Tinggi", icon: "⚠️", players: "🇨🇳 Tiongkok, Taiwan, 🇺🇸 AS, 🇯🇵 Jepang", why: "Memisahkan Tiongkok daratan dengan Taiwan—pusat produksi semikonduktor paling canggih dunia serta jalur pelayaran utama Asia Timur.", impact: "Konflik di sini dapat melumpuhkan industri elektronik dan ekonomi global." },
-      { name: "Selat Hormuz", region: "Timur Tengah", risk: "Sangat Tinggi", icon: "🛢️", players: "🇮🇷 Iran, Oman, Arab Saudi, UEA, 🇺🇸 AS", why: "Pintu keluar utama minyak mentah dan LNG dari negara-negara Teluk Persia ke seluruh dunia.", impact: "Gangguan singkat saja sudah cukup membuat harga minyak dunia melonjak tajam." },
-      { name: "Terusan Suez & Bab el-Mandeb", region: "Mesir / Laut Merah", risk: "Tinggi", icon: "🧭", players: "Mesir, Yaman (Houthi), 🇺🇸 AS, negara Eropa", why: "Jalan pintas laut tercepat antara Asia dan Eropa tanpa harus memutar seluruh benua Afrika.", impact: "Ketegangan di Laut Merah memaksa kapal dagang memutar lewat Afrika Selatan sehingga biaya & waktu kirim melonjak." },
-      { name: "Selat Bosphorus & Dardanelles", region: "Turki / Laut Hitam", risk: "Sedang–Tinggi", icon: "⚓", players: "🇹🇷 Turki, 🇷🇺 Rusia, Ukraina, NATO", why: "Satu-satunya pintu keluar-masuk kapal perang dan ekspor gandum dari Laut Hitam menuju Laut Mediterania.", impact: "Diatur Konvensi Montreux (1936) yang memberi Turki wewenang besar membatasi kapal perang saat konflik." },
-      { name: "GIUK Gap", region: "Atlantik Utara", risk: "Sedang", icon: "🧊", players: "🇬🇧 Inggris, Islandia, Greenland, NATO vs 🇷🇺 Rusia", why: "Celah laut antara Greenland–Islandia–Inggris tempat NATO memantau pergerakan kapal selam nuklir Rusia menuju Samudra Atlantik.", impact: "Salah satu garis pertahanan bawah laut paling penting sejak era Perang Dingin hingga sekarang." },
+      { name: "Selat Hormuz", region: "Timur Tengah", risk: "Sangat Tinggi", icon: "🛢️", players: "🇮🇷 Iran, Oman, Arab Saudi, UEA, 🇺🇸 AS", why: "Pintu keluar utama energi dari Teluk Persia. UNCTAD mencatat Selat Hormuz menangani sekitar 11,1% volume perdagangan laut global pada 2023; persentase komoditas energi berbeda menurut jenis barang.", impact: "Gangguan singkat saja sudah cukup membuat harga minyak dunia melonjak tajam." },
+      { name: "Terusan Suez & Bab el-Mandeb", region: "Mesir / Laut Merah", risk: "Tinggi", icon: "🧭", players: "Mesir, Yaman (Houthi), 🇺🇸 AS, negara Eropa", why: "Suez menghubungkan Laut Merah dan Mediterania, sedangkan Bab el-Mandeb menghubungkan Laut Merah dengan Teluk Aden. Gangguan di kawasan ini dapat mendorong pengalihan rute melalui Tanjung Harapan.", impact: "Ketegangan di Laut Merah memaksa kapal dagang memutar lewat Afrika Selatan sehingga biaya & waktu kirim melonjak." },
+      { name: "Selat Bosphorus & Dardanelles", region: "Turki / Laut Hitam", risk: "Sedang–Tinggi", icon: "⚓", players: "🇹🇷 Turki, 🇷🇺 Rusia, Ukraina, NATO", why: "Rangkaian selat yang menghubungkan Laut Hitam dengan Laut Aegea dan Mediterania. Arus kapal dagang, termasuk komoditas energi dan pangan, dipengaruhi geografi serta ketentuan Konvensi Montreux.", impact: "Diatur Konvensi Montreux (1936) yang memberi Turki wewenang besar membatasi kapal perang saat konflik." },
+      { name: "GIUK Gap", region: "Atlantik Utara", risk: "Sedang", icon: "🧊", players: "🇬🇧 Inggris, Islandia, Greenland, NATO vs 🇷🇺 Rusia", why: "Kawasan lintasan strategis antara Greenland, Islandia, dan Britania Raya. Sejak Perang Dingin kawasan ini penting bagi pemantauan maritim Atlantik Utara; fungsinya kini juga terkait keamanan bawah laut dan jalur komunikasi.", impact: "Salah satu garis pertahanan bawah laut paling penting sejak era Perang Dingin hingga sekarang." },
       { name: "Terusan Panama", region: "Amerika Tengah", risk: "Rendah–Sedang", icon: "🏗️", players: "Panama, 🇺🇸 AS, Tiongkok", why: "Menghubungkan Samudra Atlantik dan Pasifik secara langsung, memangkas ribuan kilometer pelayaran.", impact: "Sangat vital bagi perdagangan AS antara Pantai Timur dan Pantai Barat serta proyeksi armada laut." }
     ];
+    // Referensi dan konteks data untuk chokepoint; angka diberi tahun sumber.
+    CHOKEPOINTS_DATA.forEach(c => {
+      if (c.name === "Selat Malaka") { c.dataNote = "UNCTAD Review of Maritime Transport 2024: 23,7% volume perdagangan laut global pada 2023. Angka ini bukan data real-time."; c.sources = [["UNCTAD – Review of Maritime Transport 2024", "https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]; }
+      if (c.name === "Laut Natuna Utara") { c.dataNote = "Catatan hukum: ZEE memberikan hak berdaulat dan yurisdiksi atas sumber daya serta yurisdiksi tertentu, bukan kedaulatan penuh seperti laut teritorial."; c.sources = [["UNCLOS – Part V, Exclusive Economic Zone", "https://www.un.org/Depts/los/convention_agreements/texts/unclos/part5.htm"]]; }
+      if (c.name === "Selat Taiwan") { c.dataNote = "Pentingnya jalur ini bersifat maritim, ekonomi, dan keamanan; risiko tidak sama dengan kepastian konflik."; c.sources = [["UNCTAD – Review of Maritime Transport", "https://unctad.org/publication/review-maritime-transport-2024"]]; }
+      if (c.name === "Selat Hormuz") { c.dataNote = "UNCTAD mencatat sekitar 11,1% volume perdagangan laut global pada 2023 melewati Selat Hormuz."; c.sources = [["UNCTAD – Review of Maritime Transport 2024", "https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]; }
+      if (c.name === "Terusan Suez & Bab el-Mandeb") { c.dataNote = "UNCTAD 2024 menyebut sekitar 10% perdagangan laut global menurut volume dan 22% lalu lintas kontainer global melewati Terusan Suez pada tahun rujukan laporan."; c.sources = [["UNCTAD – Review of Maritime Transport 2024", "https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]; }
+      if (c.name === "Selat Bosphorus & Dardanelles") { c.dataNote = "Rezim lintas kapal perang diatur oleh Konvensi Montreux 1936; penerapannya bergantung pada status damai/perang dan ketentuan konvensi."; c.sources = [["UNCTAD – Review of Maritime Transport 2024", "https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]; }
+      if (c.name === "GIUK Gap") { c.dataNote = "Nilai strategisnya berkaitan dengan jalur Atlantik Utara, pemantauan maritim, dan keamanan bawah laut; tidak ada satu angka risiko yang berlaku permanen."; c.sources = [["NATO – Maritime Security", "https://www.nato.int/cps/en/natohq/topics_7077.htm"]]; }
+      if (c.name === "Terusan Panama") { c.dataNote = "UNCTAD mencatat Terusan Panama menangani sekitar 2,16% volume perdagangan laut global pada 2023; kekeringan dan keterbatasan air dapat memengaruhi kapasitas transit."; c.sources = [["UNCTAD – Review of Maritime Transport 2024", "https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]; }
+    });
+    CHOKEPOINTS_DATA.push(
+      {name:"Selat Gibraltar",region:"Eropa Barat / Afrika Utara",risk:"Sedang–Tinggi",icon:"🌊",players:"Spanyol, Maroko, Britania Raya (Gibraltar), negara NATO dan pelayaran internasional",why:"Menghubungkan Samudra Atlantik dengan Laut Mediterania dan menjadi lintasan utama kapal dagang, energi, serta lalu lintas militer antara dua kawasan.",impact:"Gangguan besar dapat memaksa pengalihan pelayaran dan memengaruhi akses maritim ke Mediterania. Status wilayah dan yurisdiksi di sekitar selat memiliki konteks hukum-politik tersendiri.",dataNote:"UNCTAD mengidentifikasi selat ini sebagai penghubung penting Mediterania–Atlantik dan jalur energi serta infrastruktur lintas kawasan.",sources:[["UNCTAD – Review of Maritime Transport 2024","https://unctad.org/system/files/official-document/rmt2024_en.pdf"]]},
+      {name:"Selat Lombok & ALKI II",region:"Indonesia / Asia Tenggara",risk:"Sedang",icon:"🧭",players:"Indonesia, pelayaran internasional, negara pengguna jalur Indo-Pasifik",why:"Jalur perairan dalam yang menjadi salah satu rute alternatif pelayaran antara Samudra Hindia dan kawasan Pasifik melalui perairan kepulauan Indonesia.",impact:"Gangguan dapat menambah tekanan pada rute alternatif, pelabuhan, keselamatan pelayaran, dan pengelolaan lalu lintas laut Indonesia.",dataNote:"ALKI merupakan jalur lintas alur laut kepulauan yang ditetapkan menurut kerangka hukum laut; Selat Lombok bukan satu-satunya jalur alternatif dan tidak boleh disamakan dengan Selat Malaka.",sources:[["UNCLOS – Part IV, Archipelagic States","https://www.un.org/Depts/los/convention_agreements/texts/unclos/part4.htm"]]}
+    );
 
     const TIMELINE_DATA = [
+
+    
   {
     "year": "1939",
     "era": "WWII",
@@ -3027,7 +3044,7 @@
             </div>
             <p class="text-xs text-zinc-200 leading-relaxed"><strong class="text-[#e8bd73]">Kenapa vital:</strong> ${esc(c.why)}</p>
             <p class="text-xs text-zinc-300 leading-relaxed"><strong class="text-sky-300">Pemain utama:</strong> ${esc(c.players)}</p>
-            <p class="text-[11px] text-zinc-400 border-t border-white/5 pt-2"><strong class="text-rose-300">Dampak jika terganggu:</strong> ${esc(c.impact)}</p>
+            <p class="text-[11px] text-zinc-400 border-t border-white/5 pt-2"><strong class="text-rose-300">Dampak jika terganggu:</strong> ${esc(c.impact)}</p>${c.dataNote?`<p class="text-[10px] text-zinc-400 leading-relaxed"><strong class="text-zinc-200">Data & catatan:</strong> ${esc(c.dataNote)}</p>`:''}${c.sources?`<div class="text-[10px]">${sourceLinks(c.sources)}</div>`:''}
           </div>`;
       }).join("");
     };
@@ -4113,8 +4130,8 @@
     "region": "Oseania",
     "wiki": "Australian_Defence_Force",
     "spend": "US$35,3 miliar",
-    "rank": "15 dunia",
-    "spendNote": "SIPRI 2025; naik 3% secara riil.",
+    "rank": "17 dunia",
+    "spendNote": "SIPRI 2025; angka 2025 current US$; perubahan riil naik sekitar 3% dari 2024.",
     "doctrine": "Pertahanan maritim dan udara, keamanan Indo-Pasifik, serta interoperabilitas dengan mitra.",
     "strength": "Geografi strategis, kemampuan laut dan udara, intelijen, serta kerja sama keamanan yang kuat.",
     "limits": "Jarak geografis, kebutuhan pengadaan jangka panjang, dan keterbatasan basis industri domestik pada beberapa sistem.",
@@ -4176,9 +4193,9 @@
     "name": "Turki",
     "region": "Eropa / Asia Barat",
     "wiki": "Turkish_Armed_Forces",
-    "spend": "Tidak ditampilkan tanpa tahun dan metodologi yang sebanding",
-    "rank": "Tidak diperingkat di sini",
-    "spendNote": "Angka harus memakai sumber dan tahun yang sama ketika dibandingkan dengan negara lain.",
+    "spend": "US$30,0 miliar",
+    "rank": "18 dunia",
+    "spendNote": "SIPRI 2025; naik 7,2% secara riil dari 2024.",
     "doctrine": "Pertahanan nasional, keamanan perbatasan, operasi lintas batas, dan pengembangan industri pertahanan domestik.",
     "strength": "Industri drone, kendaraan darat, kapal, sistem elektronik, posisi strategis, dan pengalaman operasi regional.",
     "limits": "Ketergantungan pada komponen tertentu, tekanan ekonomi, serta kompleksitas hubungan dengan sekutu dan negara tetangga.",
@@ -4200,9 +4217,9 @@
     "name": "Israel",
     "region": "Asia Barat",
     "wiki": "Israel_Defense_Forces",
-    "spend": "Tidak ditampilkan tanpa tahun dan metodologi yang sebanding",
-    "rank": "Tidak diperingkat di sini",
-    "spendNote": "Angka belanja harus memperhatikan bantuan militer eksternal dan perbedaan klasifikasi.",
+    "spend": "US$48,3 miliar",
+    "rank": "11 dunia",
+    "spendNote": "SIPRI 2025; turun 4,9% secara riil dari 2024, tetapi masih 97% di atas 2022.",
     "doctrine": "Mobilisasi cadangan, keunggulan intelijen, pertahanan berlapis, pencegahan, dan kemampuan operasi cepat.",
     "strength": "Integrasi intelijen dan teknologi, industri pertahanan, pertahanan udara berlapis, serta mobilisasi cadangan.",
     "limits": "Kedalaman strategis terbatas, ketergantungan mobilisasi, tekanan keamanan berkelanjutan, dan konsekuensi politik serta kemanusiaan operasi.",
@@ -4224,9 +4241,9 @@
     "name": "Pakistan",
     "region": "Asia Selatan",
     "wiki": "Pakistan_Armed_Forces",
-    "spend": "Tidak ditampilkan tanpa tahun dan metodologi yang sebanding",
-    "rank": "Tidak diperingkat di sini",
-    "spendNote": "Anggaran resmi dan estimasi eksternal memiliki perbedaan cakupan; selalu cantumkan tahun.",
+    "spend": "US$11,9 miliar",
+    "rank": "31 dunia",
+    "spendNote": "SIPRI 2025; naik 11% secara riil dari 2024.",
     "doctrine": "Pencegahan terhadap India, pertahanan wilayah, kemampuan nuklir, dan operasi kontra-pemberontakan.",
     "strength": "Kemampuan nuklir, rudal, kekuatan darat besar, serta pengalaman operasi di lingkungan pegunungan dan perbatasan.",
     "limits": "Tekanan fiskal, tantangan keamanan internal, ketergantungan impor, dan kesenjangan modernisasi antar-matra.",
@@ -4240,6 +4257,256 @@
       [
         "SIPRI – Military Expenditure",
         "https://www.sipri.org/databases/milex"
+      ]
+    ]
+  },
+  {
+    "id": "ukraine-profile",
+    "name": "Ukraina",
+    "region": "Eropa",
+    "wiki": "Armed_Forces_of_Ukraine",
+    "spend": "US$84,1 miliar",
+    "rank": "7 dunia",
+    "spendNote": "SIPRI 2025; naik 20% secara riil; setara sekitar 40% PDB menurut estimasi SIPRI. Angka sangat dipengaruhi perang skala penuh.",
+    "doctrine": "Pertahanan negara, mempertahankan integritas teritorial, adaptasi pertahanan berlapis, serta integrasi bantuan dan produksi domestik.",
+    "strength": "Pengalaman tempur kontemporer, adaptasi teknologi, jaringan pertahanan udara dan drone yang terus berkembang, serta dukungan mitra internasional.",
+    "limits": "Ketergantungan pada bantuan eksternal untuk sejumlah kemampuan, tekanan personel dan amunisi, kerusakan infrastruktur, serta kebutuhan rekonstruksi jangka panjang.",
+    "branches": "Angkatan Darat, Angkatan Udara, Angkatan Laut, Pasukan Serbu Udara, Pasukan Operasi Khusus, dan unsur pertahanan teritorial.",
+    "alliance": "Bukan anggota NATO; menerima dukungan keamanan dari sejumlah negara dan memiliki hubungan kerja sama dengan Uni Eropa serta NATO.",
+    "strategicContext": "Postur pertahanan Ukraina dibentuk oleh perang yang sedang berlangsung. Data kekuatan, kesiapan, dan wilayah kendali berubah cepat; angka inventaris tidak boleh diperlakukan sebagai gambaran statis.",
+    "sources": [
+      [
+        "SIPRI – Military Expenditure 2025",
+        "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+      ],
+      [
+        "Ministry of Defence of Ukraine",
+        "https://mod.gov.ua/en"
+      ]
+    ]
+  },
+  {
+    "id": "saudi-profile",
+    "name": "Arab Saudi",
+    "region": "Asia Barat",
+    "wiki": "Armed_Forces_of_Saudi_Arabia",
+    "spend": "US$83,2 miliar",
+    "rank": "8 dunia",
+    "spendNote": "SIPRI 2025; naik 1,4% secara riil dari 2024. Angka merupakan estimasi SIPRI.",
+    "doctrine": "Pertahanan wilayah dan infrastruktur energi, pencegahan regional, modernisasi kekuatan gabungan, serta penguatan kemampuan industri domestik.",
+    "strength": "Belanja pertahanan besar, akses pada sistem modern dari beberapa pemasok, kemampuan udara yang signifikan, dan program pengembangan industri pertahanan.",
+    "limits": "Ketergantungan pada pemasok asing untuk platform dan dukungan tertentu, kebutuhan integrasi sistem lintas pemasok, serta lingkungan keamanan regional yang kompleks.",
+    "branches": "Royal Saudi Land Forces, Royal Saudi Air Force, Royal Saudi Naval Forces, Air Defense Forces, Strategic Missile Force, dan National Guard.",
+    "alliance": "Kerja sama keamanan bilateral dengan Amerika Serikat dan mitra lain; anggota Gulf Cooperation Council (GCC).",
+    "strategicContext": "Kebijakan pertahanan dipengaruhi keamanan Teluk, perlindungan fasilitas energi, hubungan dengan Iran, konflik Yaman, dan agenda diversifikasi industri.",
+    "sources": [
+      [
+        "SIPRI – Military Expenditure 2025",
+        "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+      ],
+      [
+        "Saudi Ministry of Defense",
+        "https://www.mod.gov.sa/"
+      ]
+    ]
+  },
+  {
+    "id": "spain-profile",
+    "name": "Spanyol",
+    "region": "Eropa",
+    "wiki": "Spanish_Armed_Forces",
+    "spend": "US$40,2 miliar",
+    "rank": "15 dunia",
+    "spendNote": "SIPRI 2025; naik 50% secara riil. Angka dan perubahan mengikuti definisi SIPRI, bukan otomatis ukuran kesiapan militer.",
+    "doctrine": "Pertahanan wilayah nasional, kontribusi pada NATO dan Uni Eropa, keamanan maritim, serta operasi multinasional.",
+    "strength": "Industri kapal dan kedirgantaraan, kekuatan laut dengan kapal amfibi dan kapal selam, serta interoperabilitas NATO.",
+    "limits": "Kesiapan dan skala kemampuan perlu dilihat per matra; angka belanja agregat tidak menggambarkan ketersediaan unit atau stok amunisi.",
+    "branches": "Ejército de Tierra, Armada, Ejército del Aire y del Espacio, dan Unidad Militar de Emergencias.",
+    "alliance": "Anggota NATO dan Uni Eropa.",
+    "strategicContext": "Posisi Spanyol menghubungkan Atlantik, Mediterania, Selat Gibraltar, dan wilayah kepulauan; prioritas keamanan dipengaruhi lingkungan Eropa dan Afrika Utara.",
+    "sources": [
+      [
+        "SIPRI – Military Expenditure 2025",
+        "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+      ],
+      [
+        "Spanish Ministry of Defence",
+        "https://www.defensa.gob.es/"
+      ]
+    ]
+  },
+  {
+    "id": "taiwan-profile",
+    "name": "Taiwan",
+    "region": "Asia Timur",
+    "wiki": "Republic_of_China_Armed_Forces",
+    "spend": "US$18,2 miliar",
+    "rank": "22 dunia",
+    "spendNote": "SIPRI 2025; naik 14% secara riil; sekitar 2,1% PDB menurut SIPRI. Status politik internasional Taiwan diperselisihkan.",
+    "doctrine": "Pertahanan pulau, daya tangkal, ketahanan masyarakat dan infrastruktur, serta kemampuan asimetris dan pertahanan berlapis.",
+    "strength": "Basis teknologi dan semikonduktor maju, kemampuan pertahanan pesisir, jaringan sensor, serta kapasitas industri teknologi tinggi.",
+    "limits": "Ketimpangan ukuran sumber daya terhadap Tiongkok, kerentanan jalur laut dan udara, serta kebutuhan kesiapan cadangan dan ketahanan sipil.",
+    "branches": "Angkatan Darat, Angkatan Laut, Angkatan Udara, dan unsur pendukung/komando gabungan.",
+    "alliance": "Bukan anggota NATO; memiliki hubungan keamanan tidak resmi dengan Amerika Serikat dan mitra lain.",
+    "strategicContext": "Profil ini menggunakan istilah Taiwan secara geografis dan administratif. Status kedaulatan dan pengakuan diplomatiknya memiliki konteks politik internasional yang kompleks.",
+    "sources": [
+      [
+        "SIPRI – Military Expenditure 2025",
+        "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+      ],
+      [
+        "Taiwan Ministry of National Defense",
+        "https://www.mnd.gov.tw/English/"
+      ]
+    ]
+  },
+  {
+    "id": "iran-profile",
+    "name": "Iran",
+    "region": "Asia Barat",
+    "wiki": "Islamic_Republic_of_Iran_Armed_Forces",
+    "spend": "US$7,4 miliar",
+    "rank": "37 dunia",
+    "spendNote": "SIPRI 2025; turun 5,6% secara riil. SIPRI memperingatkan angka resmi kemungkinan tidak mencakup seluruh sumber pembiayaan militer di luar anggaran.",
+    "doctrine": "Pertahanan berlapis, pencegahan regional, kemampuan rudal dan drone, serta jaringan mitra dan aktor non-negara di kawasan.",
+    "strength": "Pengembangan domestik sejumlah rudal dan drone, pengalaman menghadapi sanksi panjang, serta geografi yang memberi kedalaman strategis.",
+    "limits": "Sanksi dan tekanan ekonomi, keterbatasan akses pada beberapa teknologi modern, serta kesenjangan antara sistem lama dan baru.",
+    "branches": "Islamic Republic of Iran Army (Artesh), Islamic Revolutionary Guard Corps (IRGC), dan Law Enforcement Command.",
+    "alliance": "Bukan anggota NATO atau pakta pertahanan kolektif regional yang sebanding; menjalin kemitraan strategis dengan sejumlah negara.",
+    "strategicContext": "Angka belanja perlu dibaca hati-hati karena inflasi tinggi dan dugaan pembiayaan di luar anggaran. Data SIPRI adalah estimasi berbasis sumber terbuka.",
+    "sources": [
+      [
+        "SIPRI – Military Expenditure 2025",
+        "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+      ],
+      [
+        "Iran Ministry of Defence and Armed Forces Logistics",
+        "https://www.mod.gov.ir/"
+      ]
+    ]
+  },
+  {
+    "id": "poland-profile",
+    "name": "Polandia",
+    "region": "Eropa",
+    "wiki": "Polish_Armed_Forces",
+    "spend": "US$46,8 miliar",
+    "rank": "14 dunia",
+    "spendNote": "SIPRI 2025; naik tajam dalam konteks ancaman keamanan Eropa Timur. Angka dalam dolar AS berjalan.",
+    "doctrine": "Pertahanan wilayah dan pencegahan di sayap timur NATO, modernisasi cepat, serta penguatan kemampuan darat dan pertahanan udara.",
+    "strength": "Posisi geografis strategis, peningkatan investasi, modernisasi platform darat, dan integrasi dengan struktur NATO.",
+    "limits": "Modernisasi cepat menimbulkan tantangan pelatihan, pemeliharaan, integrasi sistem dari beragam pemasok, dan kesinambungan anggaran.",
+    "branches": "Land Forces, Air Force, Navy, Special Forces, Territorial Defence Forces, dan Military Police.",
+    "alliance": "Anggota NATO dan Uni Eropa.",
+    "strategicContext": "Postur Polandia sangat dipengaruhi perang Rusia–Ukraina dan kebutuhan pertahanan kolektif NATO di Eropa Timur.",
+    "sources": [
+      [
+        "SIPRI – World Military Expenditure 2025",
+        "https://www.sipri.org/sites/default/files/Military%20Expenditure%202025.pdf"
+      ],
+      [
+        "Polish Ministry of National Defence",
+        "https://www.gov.pl/web/national-defence"
+      ]
+    ]
+  },
+  {
+    "id": "canada-profile",
+    "name": "Kanada",
+    "region": "Amerika Utara",
+    "wiki": "Canadian_Armed_Forces",
+    "spend": "US$37,5 miliar",
+    "rank": "16 dunia",
+    "spendNote": "SIPRI 2025; angka belanja militer dalam dolar AS berjalan.",
+    "doctrine": "Pertahanan wilayah dan pendekatan utara/Arktik, pertahanan kolektif NATO, serta kerja sama pertahanan Amerika Utara melalui NORAD.",
+    "strength": "Wilayah strategis Atlantik-Pasifik-Arktik, kemampuan interoperabilitas, industri kedirgantaraan, dan kemitraan intelijen serta pertahanan.",
+    "limits": "Jarak geografis, kebutuhan modernisasi armada dan sistem, serta tantangan kesiapan dan pengadaan jangka panjang.",
+    "branches": "Canadian Army, Royal Canadian Navy, dan Royal Canadian Air Force.",
+    "alliance": "NATO, NORAD bersama Amerika Serikat, serta Five Eyes sebagai kemitraan intelijen.",
+    "strategicContext": "Arktik, keamanan Atlantik Utara, pertahanan benua, dan hubungan dengan Amerika Serikat membentuk prioritas pertahanan Kanada.",
+    "sources": [
+      [
+        "SIPRI – World Military Expenditure 2025",
+        "https://www.sipri.org/sites/default/files/Military%20Expenditure%202025.pdf"
+      ],
+      [
+        "Government of Canada – National Defence",
+        "https://www.canada.ca/en/department-national-defence.html"
+      ]
+    ]
+  },
+  {
+    "id": "brazil-profile",
+    "name": "Brasil",
+    "region": "Amerika Selatan",
+    "wiki": "Brazilian_Armed_Forces",
+    "spend": "US$23,9 miliar",
+    "rank": "21 dunia",
+    "spendNote": "SIPRI 2025; angka dalam dolar AS berjalan.",
+    "doctrine": "Pertahanan wilayah luas, pengawasan Amazon dan Atlantik Selatan, perlindungan sumber daya, serta diplomasi pertahanan regional.",
+    "strength": "Kedalaman geografis, industri kedirgantaraan dan pertahanan, pengalaman operasi penjagaan perdamaian, serta program kapal selam.",
+    "limits": "Keterbatasan anggaran relatif terhadap luas wilayah, tantangan pengadaan dan kesinambungan program, serta kebutuhan pemeliharaan lintas matra.",
+    "branches": "Brazilian Army, Brazilian Navy, dan Brazilian Air Force.",
+    "alliance": "Bukan anggota aliansi pertahanan kolektif global; aktif dalam kerja sama regional dan multilateral.",
+    "strategicContext": "Prioritas pertahanan Brasil terkait keamanan perbatasan, Amazon, sumber daya lepas pantai, dan jalur laut Atlantik Selatan.",
+    "sources": [
+      [
+        "SIPRI – World Military Expenditure 2025",
+        "https://www.sipri.org/sites/default/files/Military%20Expenditure%202025.pdf"
+      ],
+      [
+        "Brazilian Ministry of Defence",
+        "https://www.gov.br/defesa/pt-br"
+      ]
+    ]
+  },
+  {
+    "id": "vietnam-profile",
+    "name": "Vietnam",
+    "region": "Asia Tenggara",
+    "wiki": "People%27s_Army_of_Vietnam",
+    "spend": "US$10,5 miliar",
+    "rank": "32 dunia",
+    "spendNote": "SIPRI 2025; estimasi belanja dalam dolar AS berjalan dan harus dibaca sesuai metodologi SIPRI.",
+    "doctrine": "Pertahanan nasional, perlindungan kedaulatan dan kepentingan maritim, serta prinsip pertahanan rakyat dan diplomasi pertahanan yang beragam.",
+    "strength": "Pengalaman historis pertahanan, kekuatan darat yang besar, perhatian pada pertahanan pesisir, dan modernisasi bertahap.",
+    "limits": "Kebutuhan modernisasi lintas matra, keterbatasan sumber daya dibanding kekuatan besar, serta tantangan pemeliharaan dan diversifikasi pemasok.",
+    "branches": "Vietnam People's Army mencakup angkatan darat, angkatan laut, pertahanan udara/angkatan udara, penjaga perbatasan, dan unsur terkait.",
+    "alliance": "Bukan anggota pakta pertahanan kolektif; menjalankan kebijakan pertahanan dan kemitraan internasional dengan prinsip independensi dan diversifikasi.",
+    "strategicContext": "Laut China Selatan, keamanan maritim, hubungan dengan negara tetangga, dan keseimbangan diplomatik menjadi faktor utama perencanaan pertahanan.",
+    "sources": [
+      [
+        "SIPRI – World Military Expenditure 2025",
+        "https://www.sipri.org/sites/default/files/Military%20Expenditure%202025.pdf"
+      ],
+      [
+        "Vietnam Ministry of National Defence",
+        "https://mod.gov.vn/en"
+      ]
+    ]
+  },
+  {
+    "id": "philippines-profile",
+    "name": "Filipina",
+    "region": "Asia Tenggara",
+    "wiki": "Armed_Forces_of_the_Philippines",
+    "spend": "US$6,4 miliar",
+    "rank": "40 dunia",
+    "spendNote": "SIPRI 2025; angka dibulatkan dari sekitar US$6,38 miliar dalam tabel 40 negara pembelanja terbesar.",
+    "doctrine": "Pertahanan teritorial kepulauan, keamanan maritim, modernisasi angkatan bersenjata, dan kerja sama pertahanan dengan mitra.",
+    "strength": "Geografi kepulauan strategis, pengalaman operasi keamanan internal, serta akses pada kerja sama dan latihan dengan mitra pertahanan.",
+    "limits": "Kesenjangan modernisasi lintas matra, kebutuhan pengawasan wilayah maritim luas, dan keterbatasan anggaran serta dukungan logistik.",
+    "branches": "Philippine Army, Philippine Navy (termasuk Marine Corps), dan Philippine Air Force.",
+    "alliance": "Perjanjian Pertahanan Bersama dengan Amerika Serikat; kerja sama keamanan dengan Jepang, Australia, dan mitra lainnya.",
+    "strategicContext": "Keamanan Laut China Selatan, perlindungan ZEE, jalur laut, dan ketahanan bencana merupakan bagian penting dari lingkungan keamanan Filipina.",
+    "sources": [
+      [
+        "SIPRI – World Military Expenditure 2025",
+        "https://www.sipri.org/sites/default/files/Military%20Expenditure%202025.pdf"
+      ],
+      [
+        "Philippine Department of National Defense",
+        "https://www.dnd.gov.ph/"
       ]
     ]
   }
@@ -4381,6 +4648,130 @@
       [
         "Dassault Aviation",
         "https://www.dassault-aviation.com/"
+      ]
+    ]
+  },
+  {
+    "id": "dahana",
+    "name": "PT Dahana",
+    "role": "Bahan energetik, bahan peledak komersial dan pertahanan",
+    "wiki": "Dahana",
+    "products": "Bahan peledak pertahanan dan komersial, layanan peledakan, propelan dan dukungan bahan energetik sesuai portofolio perusahaan.",
+    "detail": "PT Dahana merupakan salah satu anggota holding DEFEND ID dengan fokus pada bahan energetik. Peran industrinya perlu dibedakan dari produsen platform: kapasitas bahan baku, keselamatan fasilitas, sertifikasi, rantai pasok, dan kepatuhan regulasi merupakan unsur penting. Rincian produk serta status kontrak harus merujuk katalog dan laporan perusahaan terbaru.",
+    "statusNote": "Anggota DEFEND ID; status proyek dan kapasitas produksi perlu diperiksa pada laporan perusahaan per tahun.",
+    "source": [
+      [
+        "PT Dahana – Situs Resmi",
+        "https://dahana.id/"
+      ],
+      [
+        "Kemhan RI – Holding BUMN Industri Pertahanan",
+        "https://www.kemhan.go.id/pothan/2023/02/04/analisis-swot-terhadap-pembentukan-holding-bumn-industri-pertahanan-dalam-rangka-memperkuat-pertahanan-negara.html"
+      ]
+    ]
+  },
+  {
+    "id": "industry-bae",
+    "name": "BAE Systems",
+    "role": "Kendaraan tempur, kapal perang, pesawat, sensor, dan sistem elektronik",
+    "wiki": "BAE_Systems",
+    "products": "Kendaraan tempur, kapal selam dan kapal permukaan, sistem artileri, avionik, radar, serta dukungan dan pemeliharaan.",
+    "detail": "BAE Systems merupakan kelompok industri pertahanan Inggris dengan portofolio lintas-domain. Bisnisnya mencakup pembangunan kapal, kendaraan darat, sistem elektronik, dan program kedirgantaraan. Portofolio aktual berbeda menurut negara, entitas usaha, kontrak, dan aturan ekspor.",
+    "statusNote": "Perusahaan pertahanan multinasional; kontrak dan jadwal pengiriman berbeda per program.",
+    "source": [
+      [
+        "BAE Systems – Official",
+        "https://www.baesystems.com/en/home"
+      ]
+    ]
+  },
+  {
+    "id": "industry-thales",
+    "name": "Thales Group",
+    "role": "Radar, sensor, avionik, komunikasi, siber, dan sistem pertahanan",
+    "wiki": "Thales_Group",
+    "products": "Radar pertahanan udara, sensor maritim, avionik, komunikasi aman, sistem komando, dan solusi keamanan siber.",
+    "detail": "Thales beroperasi pada persimpangan teknologi sipil dan pertahanan. Nilai strategisnya berada pada sensor, komunikasi, sistem digital, dan integrasi. Penilaian kemampuan harus melihat produk spesifik dan integrasinya, bukan menyamaratakan seluruh portofolio perusahaan.",
+    "statusNote": "Portofolio mencakup sektor pertahanan dan sipil; tidak semua produk merupakan sistem senjata.",
+    "source": [
+      [
+        "Thales – Official",
+        "https://www.thalesgroup.com/en"
+      ]
+    ]
+  },
+  {
+    "id": "industry-saab",
+    "name": "Saab",
+    "role": "Pesawat tempur, sensor, sistem maritim, dan pertahanan",
+    "wiki": "Saab_AB",
+    "products": "Gripen, GlobalEye, radar, sistem peperangan elektronik, sistem bawah laut, dan senjata pendukung.",
+    "detail": "Saab merupakan perusahaan pertahanan dan keamanan asal Swedia. Portofolionya menonjol pada pesawat tempur, sensor, radar, sistem maritim, serta solusi pertahanan terintegrasi. Ekspor dan penggunaan sistemnya mengikuti peraturan pemerintah dan ketentuan pengguna akhir.",
+    "statusNote": "Program ekspor tunduk pada persetujuan pemerintah dan kontrol ekspor Swedia.",
+    "source": [
+      [
+        "Saab – Official",
+        "https://www.saab.com/"
+      ]
+    ]
+  },
+  {
+    "id": "industry-hanwha",
+    "name": "Hanwha Aerospace",
+    "role": "Mesin pesawat, artileri, kendaraan darat, dan sistem pertahanan",
+    "wiki": "Hanwha_Aerospace",
+    "products": "K9 Thunder, Chunmoo, mesin pesawat, kendaraan darat, serta sistem dan dukungan pertahanan.",
+    "detail": "Hanwha Aerospace merupakan salah satu pelaku utama industri pertahanan Korea Selatan. Ekspansi ekspornya memperlihatkan pentingnya kapasitas produksi, transfer teknologi, dukungan jangka panjang, dan jaringan pemeliharaan di negara pengguna.",
+    "statusNote": "Setiap kontrak ekspor perlu dibaca menurut jumlah pesanan, jadwal produksi, opsi, dan paket dukungan yang benar-benar disepakati.",
+    "source": [
+      [
+        "Hanwha Aerospace – Official",
+        "https://www.hanwhaaerospace.com/eng/"
+      ]
+    ]
+  },
+  {
+    "id": "industry-navalgroup",
+    "name": "Naval Group",
+    "role": "Kapal selam, kapal permukaan, sistem tempur laut, dan MRO",
+    "wiki": "Naval_Group",
+    "products": "Kapal selam konvensional dan nuklir, fregat, kapal permukaan, sistem tempur, serta layanan pemeliharaan.",
+    "detail": "Naval Group merupakan perusahaan pertahanan maritim Prancis. Kemampuan desain kapal, integrasi sistem tempur, dukungan sepanjang siklus hidup, dan kerja sama teknologi menjadi bagian penting dari portofolionya. Transfer teknologi harus dibedakan dari produksi lokal penuh.",
+    "statusNote": "Program internasional memiliki tahapan desain, kontrak, konstruksi, uji, penyerahan, dan dukungan yang berbeda.",
+    "source": [
+      [
+        "Naval Group – Official",
+        "https://www.naval-group.com/en"
+      ]
+    ]
+  },
+  {
+    "id": "industry-kai",
+    "name": "Korea Aerospace Industries (KAI)",
+    "role": "Pesawat tempur, pesawat latih, helikopter, dan struktur pesawat",
+    "wiki": "Korea_Aerospace_Industries",
+    "products": "T-50/FA-50, KF-21, KUH-1 Surion, dan komponen pesawat.",
+    "detail": "KAI merupakan perusahaan kedirgantaraan Korea Selatan yang berperan dalam pengembangan pesawat militer dan sipil. Program pesawat harus dinilai menurut tahap pengembangan, sertifikasi, produksi serial, dan status pengiriman kepada pengguna.",
+    "statusNote": "Program KF-21 dan keluarga T-50 memiliki jadwal, konfigurasi, dan status produksi yang berbeda.",
+    "source": [
+      [
+        "KAI – Official",
+        "https://www.koreaaero.com/EN/"
+      ]
+    ]
+  },
+  {
+    "id": "industry-aselsan",
+    "name": "ASELSAN",
+    "role": "Elektronika pertahanan, radar, komunikasi, sensor, dan sistem kendali",
+    "wiki": "ASELSAN",
+    "products": "Radar, komunikasi, sistem elektro-optik, peperangan elektronik, sistem kendali, dan elektronik platform.",
+    "detail": "ASELSAN merupakan perusahaan teknologi pertahanan Turki yang banyak beroperasi pada subsistem dan integrasi elektronik. Kinerja sistem bergantung pada integrasi dengan platform, pengujian, sertifikasi, dan dukungan pemeliharaan.",
+    "statusNote": "Klaim performa harus dirujuk pada spesifikasi produk dan hasil uji yang dipublikasikan, bukan materi promosi semata.",
+    "source": [
+      [
+        "ASELSAN – Official",
+        "https://www.aselsan.com/en"
       ]
     ]
   }
@@ -4536,8 +4927,124 @@
     "summary": "Logistik mencakup perencanaan, pengadaan, penyimpanan, transportasi, pemeliharaan, kesehatan, dan distribusi personel serta material untuk mempertahankan operasi.",
     "value": "Kapasitas logistik menentukan tempo operasi, kesiapan, daya tahan, dan kemampuan memperbaiki kerugian.",
     "limits": "Jalur suplai rentan terhadap cuaca, jarak, infrastruktur, serangan, birokrasi, dan ketergantungan pada industri. Kekuatan tempur tanpa sustainment cepat kehilangan efektivitas."
+  },
+  {
+    "id": "tech-space-warning",
+    "title": "Peringatan Dini Berbasis Antariksa",
+    "domain": "Antariksa",
+    "wiki": "Space-Based_Infrared_System",
+    "summary": "Jaringan sensor satelit yang mendeteksi tanda awal peluncuran rudal melalui pengamatan inframerah dan mengirimkan informasi peringatan kepada jaringan komando. Sistem ini merupakan salah satu lapisan dalam arsitektur peringatan dini strategis.",
+    "value": "Memperluas cakupan pengamatan lintas kawasan dan memberi waktu tambahan bagi pengambil keputusan untuk menilai peringatan.",
+    "limits": "Deteksi awal bukan identifikasi sempurna atau jaminan pencegatan. Kinerja bergantung pada sensor, orbit, komunikasi, pemrosesan data, dan prosedur verifikasi; alarm palsu tetap menjadi risiko.",
+    "context": "Sistem peringatan dini harus dipadukan dengan sensor darat dan laut serta proses validasi manusia. Informasi operasional rinci tidak selalu tersedia untuk publik.",
+    "source": [
+      [
+        "U.S. Space Force – Space-Based Infrared System",
+        "https://www.spaceforce.mil/About-Us/Fact-Sheets/Article/2197770/space-based-infrared-system/"
+      ]
+    ]
+  },
+  {
+    "id": "tech-pnt",
+    "title": "Navigasi, Penentuan Posisi & Waktu (PNT)",
+    "domain": "Lintas-domain",
+    "wiki": "Global_Positioning_System",
+    "summary": "Layanan penentuan posisi, navigasi, dan waktu yang mendukung penerbangan, pelayaran, sinkronisasi jaringan, logistik, serta sistem sipil dan militer. GPS merupakan salah satu konstelasi GNSS, bukan satu-satunya sistem global.",
+    "value": "Menyediakan referensi waktu dan posisi yang luas serta mendukung koordinasi berbagai sistem modern.",
+    "limits": "Sinyal satelit dapat terganggu, dipalsukan, atau tidak tersedia di lingkungan tertentu. Ketahanan memerlukan cadangan navigasi, prosedur manual, dan sumber waktu alternatif.",
+    "context": "Ketergantungan PNT adalah isu ketahanan nasional karena gangguan dapat berdampak ke transportasi, energi, telekomunikasi, dan layanan keuangan sipil.",
+    "source": [
+      [
+        "GPS.gov – GPS Overview",
+        "https://www.gps.gov/systems/gps/"
+      ]
+    ]
+  },
+  {
+    "id": "tech-directed-energy",
+    "title": "Senjata Energi Terarah",
+    "domain": "Lintas-domain",
+    "wiki": "Directed-energy_weapon",
+    "summary": "Istilah payung untuk sistem yang menyalurkan energi terarah, termasuk laser berenergi tinggi dan gelombang mikro berdaya tinggi, untuk fungsi pertahanan atau penanggulangan ancaman tertentu.",
+    "value": "Berpotensi menawarkan biaya per keterlibatan yang berbeda dari pencegat konvensional dan respons cepat terhadap sasaran tertentu.",
+    "limits": "Efektivitas dipengaruhi cuaca, debu, jarak, garis pandang, kebutuhan daya dan pendinginan, serta karakteristik sasaran. Sistem ini tidak menggantikan seluruh jenis pertahanan konvensional.",
+    "context": "Banyak program masih berada pada tahap uji, demonstrasi, atau penggunaan terbatas. Klaim pemasaran harus dibedakan dari kemampuan operasional yang telah dibuktikan.",
+    "source": [
+      [
+        "Congressional Research Service – Directed Energy Weapons",
+        "https://www.congress.gov/crs-product/IF11882"
+      ]
+    ]
+  },
+  {
+    "id": "tech-quantum",
+    "title": "Teknologi Kuantum untuk Pertahanan",
+    "domain": "Lintas-domain",
+    "wiki": "Quantum_technology",
+    "summary": "Bidang riset yang mencakup komputasi kuantum, sensor kuantum, komunikasi kuantum, dan material terkait. Potensi pertahanan berbeda-beda menurut tingkat kematangan tiap aplikasi.",
+    "value": "Dalam jangka panjang dapat memengaruhi sensor presisi, pemrosesan masalah tertentu, sinkronisasi, dan keamanan komunikasi.",
+    "limits": "Sebagian besar aplikasi masih menghadapi kendala stabilitas, skala, biaya, koreksi kesalahan, dan kesiapan industri. Tidak tepat menganggap semua kemampuan kuantum sudah tersedia secara operasional.",
+    "context": "Kebijakan teknologi kuantum perlu dibaca sebagai peta riset dan investasi jangka panjang, bukan daftar senjata siap pakai.",
+    "source": [
+      [
+        "NATO – Emerging and Disruptive Technologies",
+        "https://www.nato.int/cps/en/natohq/topics_184303.htm"
+      ]
+    ]
+  },
+  {
+    "id": "tech-bmd",
+    "title": "Pertahanan Rudal Balistik",
+    "domain": "Udara",
+    "wiki": "Ballistic_missile_defense",
+    "summary": "Arsitektur sensor, komando, dan pencegat untuk mendeteksi, melacak, mengklasifikasikan, dan dalam kondisi tertentu mencoba mencegat ancaman rudal balistik. Sistem biasanya dibangun berlapis menurut fase penerbangan dan jenis ancaman.",
+    "value": "Dapat mengurangi risiko dari sebagian ancaman rudal dan melindungi aset atau wilayah prioritas jika sistem terintegrasi dan ancaman berada dalam cakupan kemampuan.",
+    "limits": "Tidak ada perisai yang menjamin perlindungan mutlak. Hasil dipengaruhi jumlah dan jenis ancaman, geometri, sensor, kecepatan keputusan, stok pencegat, dan biaya.",
+    "context": "Klaim tingkat keberhasilan harus selalu menyebut kondisi pengujian, jenis sasaran, dan definisi keberhasilan; angka uji tidak otomatis setara dengan hasil dalam perang.",
+    "source": [
+      [
+        "NATO – Ballistic Missile Defence",
+        "https://www.nato.int/cps/en/natohq/topics_49635.htm"
+      ]
+    ]
+  },
+  {
+    "id": "tech-c4isr",
+    "title": "C4ISR dan Integrasi Data Lintas-Matra",
+    "domain": "Lintas-domain",
+    "wiki": "C4ISR",
+    "summary": "Kerangka komando, kendali, komunikasi, komputer, intelijen, pengawasan, dan pengintaian yang menghubungkan sensor, pengambil keputusan, serta unsur pelaksana. Tujuannya membangun gambaran situasi bersama dan koordinasi lintas matra.",
+    "value": "Mengurangi fragmentasi informasi, mendukung koordinasi, dan membantu organisasi memahami situasi secara lebih konsisten.",
+    "limits": "Integrasi meningkatkan ketergantungan pada jaringan, standar data, keamanan siber, kualitas sensor, dan tata kelola informasi. Data yang salah atau terlambat dapat menyebar cepat.",
+    "context": "Kualitas C4ISR tidak hanya ditentukan perangkat keras, tetapi juga interoperabilitas, pelatihan, doktrin, keamanan, dan prosedur verifikasi.",
+    "source": [
+      [
+        "NATO – Digital Transformation",
+        "https://www.nato.int/cps/en/natohq/topics_184303.htm"
+      ]
+    ]
   }
 ];
+
+    const TECHNOLOGY_REFERENCE_NOTES = {
+      uav: {source:[["U.S. Air Force – MQ-9 Reaper Fact Sheet","https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104470/mq-9-reaper/"]],context:"Kemampuan UAS sangat beragam menurut ukuran, daya tahan, sensor, konektivitas, dan tujuan. Istilah drone tidak menunjuk satu kelas kemampuan yang seragam."},
+      counteruas: {source:[["U.S. Army – Counter-UAS Strategy","https://www.army.mil/article/242241/army_announces_release_of_dod_counter_small_uas_strategy"]],context:"C-UAS memerlukan pendekatan berlapis dan koordinasi dengan keselamatan penerbangan, otoritas sipil, serta aturan penggunaan kekuatan."},
+      stealth: {source:[["U.S. Air Force – F-22 Raptor Fact Sheet","https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104506/f-22-raptor/"]],context:"Low observable mengurangi peluang deteksi pada kondisi tertentu; stealth bukan berarti tidak terlihat atau kebal terhadap semua sensor."},
+      ew: {source:[["NATO – Electromagnetic Warfare","https://www.nato.int/en/what-we-do/deterrence-and-defence/electromagnetic-warfare"]],context:"Peperangan elektromagnetik berbeda dari operasi siber, walaupun keduanya dapat beririsan melalui ketergantungan jaringan dan sistem elektronik."},
+      cyber: {source:[["NATO – Cyber Defence","https://www.nato.int/en/what-we-do/deterrence-and-defence/cyber-defence"]],context:"Keamanan siber pertahanan mencakup perlindungan jaringan sendiri, ketahanan layanan, tata kelola, respons insiden, dan kerja sama dengan sektor sipil."},
+      satellite: {source:[["U.S. Space Force – Space-Based Infrared System","https://www.spaceforce.mil/About-Us/Fact-Sheets/Article/2197770/space-based-infrared-system/"]],context:"Satelit militer bergantung pada infrastruktur peluncuran, stasiun bumi, jaringan komunikasi, dan layanan komersial; domain antariksa juga digunakan secara sipil."},
+      airdefense: {source:[["NATO – Integrated Air and Missile Defence","https://www.nato.int/en/what-we-do/deterrence-and-defence/nato-integrated-air-and-missile-defence"]],context:"Pertahanan udara terpadu menggabungkan pengawasan, komando, pesawat, sistem darat/laut, dan prosedur identifikasi; tidak ada satu sistem yang menutup semua ancaman."},
+      submarine: {source:[["U.S. Navy – Attack Submarines Fact File","https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/article/2169558/attack-submarines-ssn/"]],context:"Kinerja kapal selam dipengaruhi jenis propulsi, akustik, sensor, pelatihan, dukungan pangkalan, dan lingkungan operasi; angka kedalaman atau kecepatan sering tidak dipublikasikan."},
+      ai: {source:[["NATO – Revised Artificial Intelligence Strategy","https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2024/07/10/summary-of-natos-revised-artificial-intelligence-ai-strategy"]],context:"Penggunaan AI di pertahanan memerlukan akuntabilitas manusia, pengujian, keamanan data, keterjelasan tujuan, mitigasi bias, dan kepatuhan hukum."},
+      navalnetwork: {source:[["NATO – Innovation and Technology","https://www.nato.int/en/what-we-do/deterrence-and-defence/emerging-and-disruptive-technologies"]],context:"Jaringan komando maritim membutuhkan interoperabilitas antarsistem, kualitas data, ketahanan komunikasi, dan prosedur ketika jaringan terganggu."},
+      "tech-radar": {source:[["NATO – Integrated Air and Missile Defence","https://www.nato.int/en/what-we-do/deterrence-and-defence/nato-integrated-air-and-missile-defence"]],context:"Radar memiliki batas cakupan, horizon, resolusi, clutter, dan kerentanan gangguan; pengamatan yang andal biasanya menggabungkan beberapa jenis sensor."},
+      "tech-sonar": {source:[["U.S. Navy – Submarine Facts","https://www.sublant.usff.navy.mil/About-Us/Submarine-Facts/"]],context:"Sonar pasif dan aktif memiliki fungsi serta konsekuensi berbeda. Kondisi akustik laut, suhu, salinitas, kedalaman, dan kebisingan memengaruhi hasil pengamatan."},
+      "tech-precision": {source:[["U.S. Department of Defense – Precision Strike and Joint Fires","https://www.jcs.mil/Doctrine/Joint-Doctrine-Pubs/3-0-Operations-Series/"]],context:"Presisi senjata tidak menghapus risiko salah identifikasi, kegagalan teknis, kerusakan tambahan, atau kewajiban hukum humaniter internasional."},
+      "tech-nuclear": {source:[["SIPRI – World Nuclear Forces","https://www.sipri.org/research/armament-and-disarmament/biological-chemical-and-nuclear-weapons/world-nuclear-forces"]],context:"Pencegahan nuklir berkaitan dengan kredibilitas, komunikasi krisis, kendali senjata, stabilitas strategis, dan risiko eskalasi; inventaris terbuka adalah estimasi."},
+      "tech-logistics": {source:[["U.S. Army – Army Sustainment","https://www.army.mil/ArmySustainment"]],context:"Sustainment mencakup logistik, personel, kesehatan, pemeliharaan, transportasi, dan dukungan finansial. Ketahanan pasokan membatasi tempo dan durasi operasi."}
+    };
+    TECHNOLOGY_DATA.forEach(t => { const n=TECHNOLOGY_REFERENCE_NOTES[t.id]; if(n){ if(!t.source)t.source=n.source; if(!t.context)t.context=n.context; } });
+;
 
     const ALLIANCE_DATA = [
       {id:'nato',name:'NATO',kind:'Aliansi pertahanan kolektif',wiki:'NATO',members:'32 negara anggota (berdasarkan daftar resmi NATO yang tersedia)',purpose:'Aliansi politik-militer transatlantik yang dibentuk pada 1949. Pasal 5 menyatakan serangan bersenjata terhadap satu anggota dipandang sebagai serangan terhadap semua, dengan tiap anggota mengambil tindakan yang dianggap perlu; respons tidak otomatis berarti semua anggota harus menggunakan kekuatan militer.',note:'Swedia menjadi anggota ke-32 pada 2024. NATO bukan organisasi global dan keanggotaan terbatas pada negara yang memenuhi ketentuan Perjanjian Atlantik Utara.',sources:[['NATO – Member Countries','https://www.nato.int/en/about-us/organization/nato-member-countries'],['NATO – Article 5','https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5']]},
@@ -4545,7 +5052,12 @@
       {id:'aukus',name:'AUKUS',kind:'Kemitraan keamanan dan teknologi',wiki:'AUKUS',members:'Australia, Britania Raya, dan Amerika Serikat',purpose:'Kemitraan yang diumumkan pada 2021. Pilar I berfokus pada dukungan kemampuan kapal selam bertenaga nuklir bersenjata konvensional bagi Australia; Pilar II mencakup kerja sama teknologi canggih seperti AI, kuantum, siber, dan kemampuan bawah laut.',note:'AUKUS bukan aliansi dengan klausul pertahanan kolektif seperti Pasal 5 NATO. Kapal selam Australia dirancang bertenaga nuklir, bukan membawa senjata nuklir.',sources:[['AUKUS – Official UK Government','https://www.gov.uk/government/collections/aukus']]},
       {id:'quad',name:'Quad',kind:'Forum kemitraan strategis',wiki:'Quadrilateral_Security_Dialogue',members:'Australia, India, Jepang, dan Amerika Serikat',purpose:'Forum diplomatik untuk kerja sama Indo-Pasifik terbuka, termasuk keamanan maritim, teknologi, infrastruktur, kesehatan, dan ketahanan rantai pasok.',note:'Quad bukan pakta pertahanan kolektif dan tidak memiliki klausul otomatis saling membantu secara militer.',sources:[['U.S. Department of State – The Quad','https://www.state.gov/the-quad/']]},
       {id:'csto',name:'CSTO',kind:'Organisasi perjanjian keamanan kolektif',wiki:'Collective_Security_Treaty_Organization',members:'Armenia, Belarus, Kazakhstan, Kyrgyzstan, Rusia, dan Tajikistan tercantum sebagai anggota dalam periode keanggotaan yang relevan; status politik partisipasi dapat berubah.',purpose:'Organisasi keamanan regional Eurasia yang berlandaskan Collective Security Treaty. Perjanjian memuat prinsip pertahanan kolektif, konsultasi, dan kerja sama keamanan.',note:'Armenia mengumumkan pembekuan partisipasinya pada 2024; karena itu, status keanggotaan formal dan tingkat partisipasi politik perlu dibedakan serta diperiksa melalui pernyataan terbaru.',sources:[['CSTO – Official','https://en.odkb-csto.org/']]},
-      {id:'un',name:'Perserikatan Bangsa-Bangsa (PBB)',kind:'Organisasi internasional',wiki:'United_Nations',members:'193 negara anggota',purpose:'Menjaga perdamaian dan keamanan internasional, mengembangkan kerja sama, serta menjadi forum diplomasi. Dewan Keamanan PBB dapat menetapkan tindakan sesuai Piagam PBB.',note:'PBB bukan aliansi militer. Operasi penjaga perdamaian berjalan berdasarkan mandat dan prinsip yang berbeda dari perang antarnegara.',sources:[['United Nations – Member States','https://www.un.org/en/about-us/member-states'],['UN Peacekeeping','https://peacekeeping.un.org/']]}
+      {id:'un',name:'Perserikatan Bangsa-Bangsa (PBB)',kind:'Organisasi internasional',wiki:'United_Nations',members:'193 negara anggota',purpose:'Menjaga perdamaian dan keamanan internasional, mengembangkan kerja sama, serta menjadi forum diplomasi. Dewan Keamanan PBB dapat menetapkan tindakan sesuai Piagam PBB.',note:'PBB bukan aliansi militer. Operasi penjaga perdamaian berjalan berdasarkan mandat dan prinsip yang berbeda dari perang antarnegara.',sources:[['United Nations – Member States','https://www.un.org/en/about-us/member-states'],['UN Peacekeeping','https://peacekeeping.un.org/']]},
+      {id:'fpda',name:'Five Power Defence Arrangements (FPDA)',kind:'Pengaturan konsultasi dan kerja sama pertahanan',wiki:'Five_Power_Defence_Arrangements',members:'Australia, Malaysia, Selandia Baru, Singapura, dan Britania Raya',purpose:'Pengaturan pertahanan yang dibentuk pada 1971. Jika terjadi serangan atau ancaman serangan terhadap Malaysia atau Singapura, para anggota akan berkonsultasi untuk memutuskan tindakan bersama atau terpisah.',note:'FPDA bukan klausul otomatis bahwa seluruh anggota wajib berperang. Nilai utamanya adalah konsultasi, latihan, interoperabilitas, dan kerja sama pertahanan kawasan.',sources:[['Australian Department of Defence – FPDA','https://www.defence.gov.au/news-events/releases/2026-04-14/australia-strengthens-relationships-through-exercise-bersama-shield']]},
+      {id:'eu-csdp',name:'Uni Eropa – Common Security and Defence Policy (CSDP)',kind:'Kerangka kebijakan keamanan dan pertahanan regional',wiki:'Common_Security_and_Defence_Policy',members:'Negara anggota Uni Eropa',purpose:'Kerangka bagi Uni Eropa untuk menjalankan misi sipil dan operasi militer, membangun kapasitas, serta mengembangkan kerja sama keamanan dan pertahanan.',note:'CSDP bukan pengganti NATO dan tidak berarti semua negara anggota Uni Eropa memiliki kewajiban pertahanan yang identik. Klausul bantuan timbal balik berasal dari Pasal 42(7) Perjanjian Uni Eropa dan memiliki konteks hukum tersendiri.',sources:[['European External Action Service – CSDP','https://www.eeas.europa.eu/eeas/common-security-and-defence-policy_en']]},
+      {id:'sco',name:'Shanghai Cooperation Organisation (SCO)',kind:'Organisasi regional politik, keamanan, dan ekonomi',wiki:'Shanghai_Cooperation_Organisation',members:'Anggota penuh mencakup Tiongkok, Rusia, India, Pakistan, Iran, Belarus, Kazakhstan, Kyrgyzstan, Tajikistan, dan Uzbekistan.',purpose:'Forum kerja sama regional yang mencakup keamanan, kontra-terorisme, ekonomi, konektivitas, dan hubungan politik di Eurasia.',note:'SCO bukan aliansi pertahanan kolektif dengan mekanisme setara Pasal 5 NATO. Keanggotaan dan kepentingan para anggotanya beragam, bahkan dapat saling bersaing.',sources:[['Shanghai Cooperation Organisation – Official','https://eng.sectsco.org/']]},
+      {id:'gcc',name:'Gulf Cooperation Council (GCC)',kind:'Organisasi regional dengan kerja sama keamanan',wiki:'Gulf_Cooperation_Council',members:'Bahrain, Kuwait, Oman, Qatar, Arab Saudi, dan Uni Emirat Arab',purpose:'Dibentuk pada 1981 untuk memperkuat koordinasi, integrasi, dan kerja sama di antara negara-negara Teluk, termasuk isu ekonomi, politik, dan keamanan.',note:'GCC memiliki kerja sama pertahanan dan perjanjian keamanan, tetapi perbedaan kebijakan luar negeri antaranggota tetap memengaruhi tingkat koordinasi. Jangan menyamakan semua mekanismenya dengan NATO.',sources:[['GCC Secretariat General – Official','https://www.gcc-sg.org/en/']]}
+
     ];
 
     const GALLERY_DATA = [
@@ -12945,13 +13457,13 @@
     }
     function renderCountryProfiles(){
       const q=(document.getElementById('country-profile-search')?.value||'').toLowerCase();const r=document.getElementById('country-region-filter')?.value||'all';
-      const rows=COUNTRY_PROFILES.filter(x=>(r==='all'||x.region===r)&&[x.name,x.region,x.doctrine,x.alliance].join(' ').toLowerCase().includes(q));
-      document.getElementById('country-profiles-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.region)}</span></div><div class="rounded-lg bg-zinc-950/70 border border-white/10 p-2.5"><p class="text-[9px] font-mono-tech text-zinc-500 uppercase">Belanja militer / peringkat SIPRI 2025</p><p class="text-sm font-bold text-white">${esc(x.spend)} <span class="text-xs text-[#e8bd73]">• ${esc(x.rank)}</span></p><p class="text-[10px] text-zinc-500 mt-1">${esc(x.spendNote)}</p></div><div class="space-y-1.5 text-[11px] text-zinc-300 leading-relaxed"><p><b class="text-zinc-100">Doktrin:</b> ${esc(x.doctrine)}</p><p><b class="text-emerald-300">Keunggulan:</b> ${esc(x.strength)}</p><p><b class="text-rose-300">Tantangan:</b> ${esc(x.limits)}</p><p><b class="text-zinc-100">Organisasi:</b> ${esc(x.branches)}</p><p><b class="text-zinc-100">Kemitraan:</b> ${esc(x.alliance)}</p></div><div class="pt-1 text-[10px]">${sourceLinks(x.sources)}</div></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
+      const rows=COUNTRY_PROFILES.filter(x=>(r==='all'||x.region===r)&&[x.name,x.region,x.doctrine,x.alliance,x.strategicContext,x.strength,x.limits].join(' ').toLowerCase().includes(q));
+      document.getElementById('country-profiles-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.region)}</span></div><div class="rounded-lg bg-zinc-950/70 border border-white/10 p-2.5"><p class="text-[9px] font-mono-tech text-zinc-500 uppercase">Belanja militer / peringkat SIPRI 2025</p><p class="text-sm font-bold text-white">${esc(x.spend)} <span class="text-xs text-[#e8bd73]">• ${esc(x.rank)}</span></p><p class="text-[10px] text-zinc-500 mt-1">${esc(x.spendNote)}</p></div><div class="space-y-1.5 text-[11px] text-zinc-300 leading-relaxed"><p><b class="text-zinc-100">Doktrin:</b> ${esc(x.doctrine)}</p><p><b class="text-emerald-300">Keunggulan:</b> ${esc(x.strength)}</p><p><b class="text-rose-300">Tantangan:</b> ${esc(x.limits)}</p><p><b class="text-zinc-100">Organisasi:</b> ${esc(x.branches)}</p><p><b class="text-zinc-100">Kemitraan:</b> ${esc(x.alliance)}</p>${x.strategicContext?`<p><b class="text-zinc-100">Konteks strategis:</b> ${esc(x.strategicContext)}</p>`:''}</div><div class="pt-1 text-[10px]">${sourceLinks(x.sources)}</div></article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';
       loadAddonImages();
     }
-    function renderIndustry(){document.getElementById('industry-container').innerHTML=INDUSTRY_DATA.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><p class="text-[10px] font-mono-tech text-[#e8bd73]">${esc(x.role)}</p><p class="text-[11px] text-zinc-300 leading-relaxed"><b class="text-zinc-100">Portofolio:</b> ${esc(x.products)}</p><p class="text-[11px] text-zinc-400 leading-relaxed">${esc(x.detail)}</p><div class="text-[10px]">${sourceLinks(x.source)}</div></article>`).join('');loadAddonImages();}
-    function renderTechnologies(){const q=(document.getElementById('technology-search')?.value||'').toLowerCase();const f=document.getElementById('technology-filter')?.value||'all';const rows=TECHNOLOGY_DATA.filter(x=>(f==='all'||x.domain===f)&&[x.title,x.summary,x.domain].join(' ').toLowerCase().includes(q));document.getElementById('technology-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.title)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.title)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.domain)}</span></div><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.summary)}</p><p class="text-[11px] text-emerald-300/90 leading-relaxed"><b>Manfaat:</b> ${esc(x.value)}</p><p class="text-[11px] text-rose-300/90 leading-relaxed"><b>Batasan & risiko:</b> ${esc(x.limits)}</p>${x.source?`<div class="text-[10px]">${sourceLinks(x.source)}</div>`:''}</article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';loadAddonImages();}
-    function renderAlliances(){document.getElementById('alliances-container').innerHTML=ALLIANCE_DATA.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><p class="text-[10px] font-mono-tech text-[#e8bd73]">${esc(x.kind)}</p><p class="text-[11px] text-zinc-300"><b class="text-zinc-100">Anggota / peserta:</b> ${esc(x.members)}</p><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.purpose)}</p><p class="text-[11px] text-zinc-400 leading-relaxed">${esc(x.note)}</p><div class="text-[10px]">${sourceLinks(x.sources)}</div></article>`).join('');loadAddonImages();}
+    function renderIndustry(){document.getElementById('industry-container').innerHTML=INDUSTRY_DATA.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><p class="text-[10px] font-mono-tech text-[#e8bd73]">${esc(x.role)}</p><p class="text-[11px] text-zinc-300 leading-relaxed"><b class="text-zinc-100">Portofolio:</b> ${esc(x.products)}</p><p class="text-[11px] text-zinc-400 leading-relaxed">${esc(x.detail)}</p>${x.statusNote?`<p class="text-[10px] text-amber-200/80 leading-relaxed"><b>Status/catatan:</b> ${esc(x.statusNote)}</p>`:''}<div class="text-[10px]">${sourceLinks(x.source)}</div></article>`).join('');loadAddonImages();}
+    function renderTechnologies(){const q=(document.getElementById('technology-search')?.value||'').toLowerCase();const f=document.getElementById('technology-filter')?.value||'all';const rows=TECHNOLOGY_DATA.filter(x=>(f==='all'||x.domain===f)&&[x.title,x.summary,x.domain,x.value,x.limits,x.context].join(' ').toLowerCase().includes(q));document.getElementById('technology-container').innerHTML=rows.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.title)}<div class="flex items-start justify-between gap-2"><h3 class="text-sm font-bold text-white">${esc(x.title)}</h3><span class="text-[9px] rounded-md px-2 py-1 bg-zinc-900 border border-white/10 text-[#e8bd73]">${esc(x.domain)}</span></div><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.summary)}</p><p class="text-[11px] text-emerald-300/90 leading-relaxed"><b>Manfaat:</b> ${esc(x.value)}</p><p class="text-[11px] text-rose-300/90 leading-relaxed"><b>Batasan & risiko:</b> ${esc(x.limits)}</p>${x.context?`<p class="text-[11px] text-zinc-400 leading-relaxed"><b>Konteks:</b> ${esc(x.context)}</p>`:''}${x.source?`<div class="text-[10px]">${sourceLinks(x.source)}</div>`:''}</article>`).join('')||'<p class="text-xs text-zinc-500">Tidak ada hasil yang cocok.</p>';loadAddonImages();}
+    function renderAlliances(){document.getElementById('alliances-container').innerHTML=ALLIANCE_DATA.map(x=>`<article class="dossier-card rounded-2xl p-3.5 space-y-2.5">${addOnImage(x.id,x.wiki,x.name)}<h3 class="text-sm font-bold text-white">${esc(x.name)}</h3><p class="text-[10px] font-mono-tech text-[#e8bd73]">${esc(x.kind)}</p><p class="text-[11px] text-zinc-300"><b class="text-zinc-100">Anggota / peserta:</b> ${esc(x.members)}</p><p class="text-[11px] text-zinc-300 leading-relaxed">${esc(x.purpose)}</p><p class="text-[11px] text-zinc-400 leading-relaxed">${esc(x.note)}</p>${x.commitment?`<p class="text-[11px] text-zinc-300 leading-relaxed"><b>Komitmen:</b> ${esc(x.commitment)}</p>`:''}<div class="text-[10px]">${sourceLinks(x.sources)}</div></article>`).join('');loadAddonImages();}
     function renderGallery(){document.getElementById('gallery-container').innerHTML=GALLERY_DATA.map(x=>`<article class="dossier-card rounded-xl p-2 space-y-1.5">${addOnImage(x.id,x.wiki,x.title)}<p class="text-[10px] font-bold text-zinc-100">${esc(x.title)}</p><p class="text-[9px] text-zinc-500">${esc(x.type)}</p></article>`).join('');loadAddonImages();}
 
 
